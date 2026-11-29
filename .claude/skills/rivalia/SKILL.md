@@ -64,6 +64,7 @@ Rivalia usa il combat model 7.4 classico. Formule estratte dal JS del calculator
   - `99` = roll massimo. Il roll reale fa la media di due valori 0–99% → **danno medio ≈ metà del max** (il calc usa 49.5 per la media).
 - **Danno medio** = `⌊(5 × skill + 50) × value × stance × 49.5 / 10000⌋`
 - **Armor mitigation** (danno fisico subito): `⌊arm/2⌋ + rand(0…⌊arm/2⌋−1)`. ⚠️ **Armor dispari è sprecato** — tieni sempre armor pari.
+  - **Cosa mitiga l'armor (ricerca 29 nov 2026, TibiaWiki Formulae/Damage/Physical Damage):** SOLO danno **fisico** (melee e distance fisico di mostri/player + i pochi incantesimi fisici tipo Explosion); gli attacchi magici/elementali (fire, energy, ice, poison, death, life/mana drain) NON sono ridotti dall'armor — per quelli esistono solo le resistenze %. Riduzione per colpo: min `⌊t/2⌋`, max `2·⌊t/2⌋−1` (media ≈ 0,75·t, es. armor 39 → 19-37, media 28; armor 40 → 20-39); si applica solo al danno che supera lo scudo (block prima, armor dopo). Il "Mitigation" di TibiaWiki è una meccanica 2023+, NON esiste su un 7.4. Su Rivalia (GitBook): l'attribute **Slash** ignora l'armor del bersaglio, **Physical Resistance** (% separata) protegge dal fisico, le resistenze elementali dal resto. ⚠️ Che Rivalia applichi esattamente la regola vanilla non è confermato da un documento Rivalia né in-game.
 - **Shield defense**: valori 7.4 di riferimento (best-effort sulla wiki).
 
 ### Tabella danno SPEAR (Attack 30), Full Attack stance — calcolata con la formula ufficiale
