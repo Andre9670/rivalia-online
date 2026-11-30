@@ -7,8 +7,10 @@ import json,os
 #  - (102,102,102) dark grey  = ALWAYS non-walkable (mountains on surface, rock/walls underground).
 #    It's the same RGB for cave-floor artifacts, but treating it as wall matches the game everywhere.
 WALK_BASE={(0,204,0),(0,102,0),(0,255,0),(255,204,153),(153,153,153),(153,102,51),
-      (255,255,255),(153,51,0),(255,102,0),(255,255,0),
+      (153,51,0),(255,102,0),(255,255,0),
       (204,255,255)}   # ice/snow floor: 792 Hunt Finder spawn centres sit on it (added 30 Nov 2026; it was missing)
+# (255,255,255) white is deliberately NOT walkable (Andrea 30 Nov: the route A out of Nivarya crossed a 12-tile white diagonal; it is the
+# cliff/ridge edge line of the raised floors: 14k tiles, mostly floors 4-7, only 2 spawn centres of 12.5k sit on it). Same role as the dark grey (102,102,102) outlines.
 # (51,51,51) is deliberately NOT walkable: it is the solid rock around the caves (110k tiles on floor 8, 20k on floor 9; no spawn ever
 # sits on it). It used to be in this set, which let paths cross solid rock between cave pockets (removed 30 Nov 2026).
 def is_walk_col(fl,col):
