@@ -7,7 +7,8 @@ import json,os
 #  - (102,102,102) dark grey  = ALWAYS non-walkable (mountains on surface, rock/walls underground).
 #    It's the same RGB for cave-floor artifacts, but treating it as wall matches the game everywhere.
 WALK_BASE={(0,204,0),(0,102,0),(0,255,0),(255,204,153),(153,153,153),(153,102,51),
-      (255,255,255),(51,51,51),(153,51,0),(255,102,0),(255,255,0)}
+      (255,255,255),(51,51,51),(153,51,0),(255,102,0),(255,255,0),
+      (204,255,255)}   # ice/snow floor: 792 Hunt Finder spawn centres sit on it (added 30 Nov 2026; it was missing)
 def is_walk_col(fl,col):
     return col in WALK_BASE   # (102,102,102) dark grey deliberately excluded on ALL floors
 YELLOW=(255,255,0); NF=16; B=1   # block=1 → 1 minimap pixel = 1 game tile (no downsampling; avoids false walls)
@@ -30,53 +31,74 @@ def rle(s):
 grid_rle={'block':B,'gw':GW,'gh':GH,'w':W,'h':H,'floors':[[rle(r) for r in g] for g in grids]}
 json.dump(grid_rle,open('pathdata-grid.json','w'),separators=(',',':'))
 
-# transizioni: connected components giallo, size>=2, validate su piano adiacente walkable (+-2px block)
-def yellow_comps(fl):
+# ---------------------------------------------------------------------------------------------
+# TRANSITIONS v2 (30 Nov 2026) -- rebuilt from Andrea's reading of the yellow dots:
+#   * a yellow dot = a floor-change tile (stairs / ladder / rope spot / hole), 1 minimap pixel = 1 tile
+#   * dots that COINCIDE on two adjacent floors  -> a passage between them (stairs)            kind 0
+#   * a dot ONLY on the lower floor (nothing yellow above) -> a hidden hole/ladder above it     kind 1
+#   * a dot ONLY on the upper floor (nothing yellow below) -> a hole down onto an ordinary tile kind 2
+# Findings that drove this (see PATHFINDER notes in the rivalia-map skill):
+#   - the old rule dropped 1-pixel dots (comp size >= 2) but ~80% of the underground dots are single pixels
+#   - yellow blobs bigger than MAXCOMP px are building outlines / decoration, not stairs
+#   - 85% of coinciding dots are at offset (0,0); a 1-tile offset covers the rest
+# Measured on the 12.5k Hunt Finder spawns: old rule connected 31% of them to a surface landmass, this one 87%.
+# The rest are teleport/quest-gated areas (Souleater cave, hidden Black Knight respawn, Glacial Wyrm, Shadow Drake...).
+MAXCOMP=4   # yellow blobs bigger than this are not stairs
+NEAR=1      # max offset (tiles) between the two dots of a pair
+LAND=1      # how far (tiles) the landing tile may be from the dot for inferred holes
+def yellow_pixels(fl):
     px=PX[fl];ys=set()
     for y in range(H):
         for x in range(W):
             if px[x,y]==YELLOW: ys.add((x,y))
-    visited=set();comps=[]
-    for s in list(ys):
-        if s in visited:continue
-        st=[s];visited.add(s);c=[]
+    seen=set();keep=set()
+    for s in ys:
+        if s in seen:continue
+        st=[s];seen.add(s);c=[]
         while st:
             x,y=st.pop();c.append((x,y))
             for dx in(-1,0,1):
                 for dy in(-1,0,1):
                     n=(x+dx,y+dy)
-                    if n in ys and n not in visited:visited.add(n);st.append(n)
-        cx=sum(p[0] for p in c)//len(c);cy=sum(p[1] for p in c)//len(c)
-        comps.append((cx,cy,len(c)))
-    return comps
-def gblock_walk(fl,gx,gy):
-    if fl<0 or fl>=NF or gx<0 or gy<0 or gx>=GW or gy>=GH:return False
-    return grids[fl][gy][gx]=='1'
-# precompute a per-floor set of yellow-marker blocks (for the yellow<->yellow rule)
-yellow_blocks=[set() for _ in range(NF)]
+                    if n in ys and n not in seen:seen.add(n);st.append(n)
+        if len(c)<=MAXCOMP: keep.update(c)
+    return keep
+def walk_at(fl,x,y): return 0<=fl<NF and 0<=x<W and 0<=y<H and is_walk_col(fl,PX[fl][x,y])
+def landing(fl,x,y,r):
+    if walk_at(fl,x,y): return (x,y)
+    best=None;bd=99
+    for dx in range(-r,r+1):
+        for dy in range(-r,r+1):
+            if walk_at(fl,x+dx,y+dy):
+                d=dx*dx+dy*dy
+                if d<bd:bd=d;best=(x+dx,y+dy)
+    return best
+def near_dot(P,fl,x,y):
+    """nearest yellow dot of floor fl within NEAR tiles of (x,y) (exact first)"""
+    if not 0<=fl<NF:return None
+    best=None;bd=99
+    for dx in range(-NEAR,NEAR+1):
+        for dy in range(-NEAR,NEAR+1):
+            if (x+dx,y+dy) in P[fl]:
+                d=dx*dx+dy*dy
+                if d<bd:bd=d;best=(x+dx,y+dy)
+    return best
+YP=[yellow_pixels(fl) for fl in range(NF)]
+trans=set();cnt={0:0,1:0,2:0}
 for fl in range(NF):
-    for cx,cy,size in yellow_comps(fl):
-        if size>=2: yellow_blocks[fl].add((cx//B,cy//B))
-def gblock_yellow(fl,gx,gy):
-    if fl<0 or fl>=NF:return False
-    return (gx,gy) in yellow_blocks[fl]
-trans=[]; recovered=0
-for fl in range(NF):
-    for cx,cy,size in yellow_comps(fl):
-        if size<2:continue
-        gx=cx//B;gy=cy//B
-        # a transition is valid if the ADJACENT floor is walkable at the landing point (original rule)
-        # OR it also has an aligned yellow marker (Andrea's insight: two aligned dots = a passage,
-        #   e.g. shovel/rope holes whose landing tile isn't painted walkable on the minimap)
-        up_w=any(gblock_walk(fl-1,gx+dx,gy+dy) for dx in(-1,0,1) for dy in(-1,0,1))
-        dn_w=any(gblock_walk(fl+1,gx+dx,gy+dy) for dx in(-1,0,1) for dy in(-1,0,1))
-        up_y=any(gblock_yellow(fl-1,gx+dx,gy+dy) for dx in(-1,0,1) for dy in(-1,0,1))
-        dn_y=any(gblock_yellow(fl+1,gx+dx,gy+dy) for dx in(-1,0,1) for dy in(-1,0,1))
-        up=up_w or up_y; dn=dn_w or dn_y
-        typ='both' if(up and dn) else('up' if up else('down' if dn else None))
-        if not typ:continue
-        if (up and not up_w) or (dn and not dn_w): recovered+=1
-        trans.append([gx,gy,fl,{'up':0,'down':1,'both':2}[typ]])  # compact: [gx,gy,floor,typecode]
-json.dump(trans,open('pathdata-trans.json','w'),separators=(',',':'))
-print("grid:",os.path.getsize('pathdata-grid.json')//1024,"KB | transitions:",len(trans),
-      f"({recovered} via yellow<->yellow)", os.path.getsize('pathdata-trans.json')//1024,"KB")
+    for (x,y) in YP[fl]:
+        if not walk_at(fl,x,y):continue
+        q_up=near_dot(YP,fl-1,x,y); q_dn=near_dot(YP,fl+1,x,y)
+        if q_dn and walk_at(fl+1,q_dn[0],q_dn[1]):                       # coinciding dots (stairs): stored once, usable both ways
+            e=(fl,x,y,fl+1,q_dn[0],q_dn[1],0)
+            if e not in trans:trans.add(e);cnt[0]+=1
+        if fl>0 and not q_up:                                            # lone dot below -> hidden hole above
+            L=landing(fl-1,x,y,LAND)
+            if L: trans.add((fl,x,y,fl-1,L[0],L[1],1));cnt[1]+=1
+        if fl<NF-1 and not q_dn:                                         # lone dot above -> hole down
+            L=landing(fl+1,x,y,LAND)
+            if L: trans.add((fl,x,y,fl+1,L[0],L[1],2));cnt[2]+=1
+trans=sorted(trans)
+# compact: [floor,x,y,toFloor,toX,toY,kind]   kind 0 = coinciding dots (both ways), 1 = hidden hole above, 2 = hole down
+json.dump([list(e) for e in trans],open('pathdata-trans.json','w'),separators=(',',':'))
+print('transitions:',len(trans),'| stairs(coinciding dots)',cnt[0],'| hidden hole above',cnt[1],'| hole down',cnt[2])

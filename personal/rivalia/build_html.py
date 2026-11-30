@@ -10,7 +10,7 @@ imgs = open('img-b64.json').read()
 stats = open('stats-all.json').read()
 _spr = json.load(open('creatures/_index.json'))   # slug -> filename (e.g. "amazon":"amazon.gif")
 pathgrid = open('pathdata-grid.json').read()       # RLE walkability (block=4, 100% walkable)
-pathtrans = open('pathdata-trans.json').read()     # [[gx,gy,floor,typecode]] typecode 0=up 1=down 2=both
+pathtrans = open('pathdata-trans.json').read()     # [[floor,x,y,toFloor,toX,toY,kind]] kind 0=coinciding dots (stairs), 1=hidden hole above, 2=hole down
 insights = open('insights-data.json').read()       # loot-value / quests / farm / hunt areas (from build_insights.py)
 pkmap = open('pk-map-data.json').read()
 pkworld = json.loads(pkmap).get('world') or 'Aeternum'   # label used in the PK / Relations UI             # who-kills-who PK graph for the world in its "world" field (from scrape_pk.py + aggregation)
@@ -801,7 +801,7 @@ const IMGS = __IMGS__;
 const STATS = __STATS__;
 const SPRITES = __SPRITES__;   // slug -> filename in creatures/
 const PATHGRID = __PATHGRID__; // RLE walkability {block,gw,gh,w,h,floors:[[runs]]}
-const PATHTRANS = __PATHTRANS__; // [[gx,gy,floor,typecode]] 0=up 1=down 2=both
+const PATHTRANS = __PATHTRANS__; // [[floor,x,y,toFloor,toX,toY,kind]] 0=stairs (coinciding yellow dots) 1=hidden hole above (lone dot below) 2=hole down (lone dot above)
 const INS = __INSIGHTS__;       // insights: {char,avg_hit,max_hit,loot_value,quests,farm,areas,cities,routes}
 const PKMAP = __PKMAP__;        // PK graph: {n_profiles_scanned,players:{name->{...,victims}}}
 const RELS = __RELS__;          // relationship graph: {players:{name->meta}, edges:[{a,b,type,w,guild?}]}
@@ -1610,12 +1610,15 @@ function buildDanger(){
 }
 function dangerAt(fl,x,y){ if(!dangerAvoid||!DANGER[fl])return 0; return DANGER[fl].get(y*PGW+x)||0; }
 // transizioni: mappa "fl,gx,gy" -> array di piani raggiungibili
+// chiave "fl,x,y" -> [[toFl,toX,toY,cost,kind]]. kind: 0 stairs (coinciding dots, both ways) | 1 hidden hole above, taken UP |
+// 2 hole down, taken DOWN | 3 hidden hole above, taken DOWN (inferred) | 4 hole down, climbed back UP (rope)
 const PTRANS=new Map();
-for(const [gx,gy,fl,tc] of PATHTRANS){
-  const k=fl+','+gx+','+gy; let arr=PTRANS.get(k); if(!arr){arr=[];PTRANS.set(k,arr);}
-  if(tc===0||tc===2) arr.push(fl-1);   // up
-  if(tc===1||tc===2) arr.push(fl+1);   // down
+function addTr(fl,x,y,tf,tx,ty,cost,kind){ const key=fl+','+x+','+y; let a=PTRANS.get(key); if(!a){a=[];PTRANS.set(key,a);} a.push([tf,tx,ty,cost,kind]); }
+for(const [fl,x,y,tf,tx,ty,k] of PATHTRANS){
+  addTr(fl,x,y,tf,tx,ty, k===0?8:10, k);                      // direction the dot points to
+  addTr(tf,tx,ty,fl,x,y, k===0?8:(k===1?14:24), k===0?0:(k===1?3:4));   // the way back (rope / known hole): costs more
 }
+function trKind(a,b){ const arr=PTRANS.get(a[0]+','+a[1]+','+a[2]); if(!arr) return -1; for(const e of arr) if(e[0]===b[0]&&e[1]===b[1]&&e[2]===b[2]) return e[4]; return -1; }
 // pixel-mappa (Leaflet lat/lng) -> blocco griglia. lng=x(px 0..W), lat=IMGH-py -> py=IMGH-lat
 function llToBlock(fl,ll){ const px=Math.round(ll.lng), py=Math.round(IMGH-ll.lat); return [fl, Math.floor(px/PB), Math.floor(py/PB)]; }
 function blockToLL(fl,gx,gy){ const px=gx*PB+PB/2, py=gy*PB+PB/2; return [IMGH-py, px]; }  // [lat,lng]
@@ -1657,14 +1660,9 @@ function findPath(start,goal,cap=1500000){
       if(ng<(g.get(nk)??Infinity)){ g.set(nk,ng); came.set(nk,[ck,fl,x,y]); open.push([ng+h(fl,nx,ny),ng,fl,nx,ny]); }
     }
     const tr=PTRANS.get(fl+','+x+','+y);
-    if(tr) for(const toFl of tr){
-      // aggancia al tile walkable più vicino sul piano destinazione (il pixel giallo può non essere
-      // esattamente allineato al pavimento dell'altro piano — cerca entro ±2)
-      let dst=null;
-      if(pwalk(toFl,x,y)) dst=[x,y];
-      else{ let bd=99; for(let dx=-2;dx<=2;dx++)for(let dy=-2;dy<=2;dy++){ if(pwalk(toFl,x+dx,y+dy)){const d=dx*dx+dy*dy;if(d<bd){bd=d;dst=[x+dx,y+dy];}} } }
-      if(dst){ const nk=key(toFl,dst[0],dst[1]),ng=gc+8;   // costo cambio-piano: scoraggia zig-zag inutili
-        if(ng<(g.get(nk)??Infinity)){ g.set(nk,ng); came.set(nk,[ck,fl,x,y]); open.push([ng+h(toFl,dst[0],dst[1]),ng,toFl,dst[0],dst[1]]); } } }
+    if(tr) for(const [toFl,tx,ty,cst] of tr){
+      const nk=key(toFl,tx,ty),ng=gc+cst;   // costo cambio-piano (>=8): scoraggia zig-zag inutili e preferisce le scale certe
+      if(ng<(g.get(nk)??Infinity)){ g.set(nk,ng); came.set(nk,[ck,fl,x,y]); open.push([ng+h(toFl,tx,ty),ng,toFl,tx,ty]); } }
   }
   return null;
 }
@@ -1674,8 +1672,8 @@ function clearRoute(){ routeLayers.forEach(l=>map.removeLayer(l)); routeLayers=[
 function segmentsByFloor(path){ // spezza il path in tratti per piano + punti transizione
   const segs=[]; let cur=null;
   for(let i=0;i<path.length;i++){ const [fl,gx,gy]=path[i];
-    if(!cur||cur.fl!==fl){ if(cur)segs.push(cur); cur={fl,pts:[]}; }
-    cur.pts.push(blockToLL(fl,gx,gy)); }
+    if(!cur||cur.fl!==fl){ if(cur)segs.push(cur); cur={fl,pts:[],nodes:[]}; }
+    cur.pts.push(blockToLL(fl,gx,gy)); cur.nodes.push([fl,gx,gy]); }
   if(cur)segs.push(cur); return segs;
 }
 function drawRoute(path){
@@ -1701,7 +1699,9 @@ function routeSteps(path){
   const segs=segmentsByFloor(path); const steps=[];
   segs.forEach((seg,si)=>{
     if(si===0) steps.push(`Start from <b>floor ${seg.fl}</b>`);
-    else{ const up=seg.fl<segs[si-1].fl; steps.push(`${up?'⬆ Go up (rope/ladder)':'⬇ Go down (hole/ladder)'} to <b>floor ${seg.fl}</b>`); }
+    else{ const up=seg.fl<segs[si-1].fl; const pv=segs[si-1].nodes, k=trKind(pv[pv.length-1],seg.nodes[0]);
+      const note=k>=1?' <span style="color:var(--dim)">(inferred passage: '+(k===1?'hidden hole/ladder above this dot':k===2?'hole down':k===3?'hidden hole, not marked on the upper floor':'climb back with a rope')+')</span>':'';
+      steps.push(`${up?'⬆ Go up (rope/ladder)':'⬇ Go down (hole/ladder)'} to <b>floor ${seg.fl}</b>${note}`); }
   });
   return steps;
 }
