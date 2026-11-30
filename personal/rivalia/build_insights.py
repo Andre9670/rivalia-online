@@ -204,7 +204,7 @@ CITIES = [
     {"name": "Ankrahmun",   "px": 1402, "py": 2115, "z": 7},
     {"name": "Port Hope",   "px": 885,  "py": 2068, "z": 7},
     {"name": "Fibula",      "px": 517,  "py": 1684, "z": 7},
-    {"name": "Svargrond",   "px": 534,  "py": 445,  "z": 7},
+    {"name": "Nivarya",     "px": 534,  "py": 445,  "z": 7},
     {"name": "Liberty Bay", "px": 565,  "py": 2093, "z": 7},
     {"name": "Yalahar",     "px": 1061, "py": 533,  "z": 7},
 ]
