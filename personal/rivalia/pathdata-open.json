@@ -1,4 +1,50 @@
 [
-  {"floor": 7, "x": 33201, "y": 32195, "reason": "Andrea, 30 Nov 2026: the thin dark-grey pillar at the west edge of the mountain north of Darashia (dragon ridge) can be passed under; it is the entrance to the inner cave (comp with a dragon spawn)"},
-  {"floor": 7, "x": 33201, "y": 32196, "reason": "same pillar, second tile"}
+ {
+  "floor": 7,
+  "x": 33201,
+  "y": 32195,
+  "reason": "Andrea, 30 Nov 2026: the thin dark-grey pillar at the west edge of the mountain north of Darashia (dragon ridge) can be passed under; it is the entrance to the inner cave (comp with a dragon spawn)"
+ },
+ {
+  "floor": 7,
+  "x": 33201,
+  "y": 32196,
+  "reason": "same pillar, second tile"
+ },
+ {
+  "floor": 10,
+  "x": 33256,
+  "y": 32194,
+  "reason": "Andrea, 30 Nov 2026: thin dark-grey roof/column piece between the green column right of the stair block (33253-33254,32195-32196) and the room to its right; it can be passed, then the yellow dot at (33264,32196) goes down to floor 11"
+ },
+ {
+  "floor": 10,
+  "x": 33256,
+  "y": 32195,
+  "reason": "Andrea, 30 Nov 2026: thin dark-grey roof/column piece between the green column right of the stair block (33253-33254,32195-32196) and the room to its right; it can be passed, then the yellow dot at (33264,32196) goes down to floor 11"
+ },
+ {
+  "floor": 10,
+  "x": 33256,
+  "y": 32196,
+  "reason": "Andrea, 30 Nov 2026: thin dark-grey roof/column piece between the green column right of the stair block (33253-33254,32195-32196) and the room to its right; it can be passed, then the yellow dot at (33264,32196) goes down to floor 11"
+ },
+ {
+  "floor": 10,
+  "x": 33259,
+  "y": 32194,
+  "reason": "Andrea, 30 Nov 2026: the thin red piece (roof column) just before the cave floor with the yellow dot at (33264,32196) can be passed"
+ },
+ {
+  "floor": 10,
+  "x": 33259,
+  "y": 32195,
+  "reason": "Andrea, 30 Nov 2026: the thin red piece (roof column) just before the cave floor with the yellow dot at (33264,32196) can be passed"
+ },
+ {
+  "floor": 10,
+  "x": 33259,
+  "y": 32196,
+  "reason": "Andrea, 30 Nov 2026: the thin red piece (roof column) just before the cave floor with the yellow dot at (33264,32196) can be passed"
+ }
 ]
