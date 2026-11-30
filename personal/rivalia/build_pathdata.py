@@ -35,8 +35,8 @@ json.dump(grid_rle,open('pathdata-grid.json','w'),separators=(',',':'))
 # TRANSITIONS v2 (30 Nov 2026) -- rebuilt from Andrea's reading of the yellow dots:
 #   * a yellow dot = a floor-change tile (stairs / ladder / rope spot / hole), 1 minimap pixel = 1 tile
 #   * dots that COINCIDE on two adjacent floors  -> a passage between them (stairs)            kind 0
-#   * a dot ONLY on the lower floor (nothing yellow above) -> a hidden hole/ladder above it     kind 1
-#   * a dot ONLY on the upper floor (nothing yellow below) -> a hole down onto an ordinary tile kind 2
+#   * an ORPHAN dot (no partner on the floor above NOR below) with ground above it -> a hidden hole above  kind 1
+#   * an orphan dot with no ground above -> a hole down onto an ordinary tile                           kind 2
 # Findings that drove this (see PATHFINDER notes in the rivalia-map skill):
 #   - the old rule dropped 1-pixel dots (comp size >= 2) but ~80% of the underground dots are single pixels
 #   - yellow blobs bigger than MAXCOMP px are building outlines / decoration, not stairs
@@ -84,6 +84,11 @@ def near_dot(P,fl,x,y):
                 if d<bd:bd=d;best=(x+dx,y+dy)
     return best
 YP=[yellow_pixels(fl) for fl in range(NF)]
+# Andrea's refinement (30 Nov 2026): a dot that already has a partner on the floor BELOW is a stair, nothing is implied above.
+# A dot with NO partner on either side ("orphan": e.g. nothing on floor 6, a dot on 7, nothing on 8) can only be a ladder/rope
+# spot going UP, so there is probably a hidden hole at the same spot on the floor above (think of Thais' sewer grates):
+# you may DESCEND through it even though the upper floor has no yellow dot there.
+# If the floor above has no walkable tile there (e.g. open ground on the surface), the orphan is a hole going down instead.
 trans=set();cnt={0:0,1:0,2:0}
 for fl in range(NF):
     for (x,y) in YP[fl]:
@@ -92,12 +97,12 @@ for fl in range(NF):
         if q_dn and walk_at(fl+1,q_dn[0],q_dn[1]):                       # coinciding dots (stairs): stored once, usable both ways
             e=(fl,x,y,fl+1,q_dn[0],q_dn[1],0)
             if e not in trans:trans.add(e);cnt[0]+=1
-        if fl>0 and not q_up:                                            # lone dot below -> hidden hole above
-            L=landing(fl-1,x,y,LAND)
-            if L: trans.add((fl,x,y,fl-1,L[0],L[1],1));cnt[1]+=1
-        if fl<NF-1 and not q_dn:                                         # lone dot above -> hole down
-            L=landing(fl+1,x,y,LAND)
-            if L: trans.add((fl,x,y,fl+1,L[0],L[1],2));cnt[2]+=1
+        if not q_up and not q_dn:                                        # orphan dot
+            L=landing(fl-1,x,y,LAND) if fl>0 else None
+            if L: trans.add((fl,x,y,fl-1,L[0],L[1],1));cnt[1]+=1          # hidden hole above (both ways)
+            elif fl<NF-1:
+                L=landing(fl+1,x,y,LAND)
+                if L: trans.add((fl,x,y,fl+1,L[0],L[1],2));cnt[2]+=1      # hole down (one way: climbing back needs an unmarked rope spot)
 trans=sorted(trans)
 # compact: [floor,x,y,toFloor,toX,toY,kind]   kind 0 = coinciding dots (both ways), 1 = hidden hole above, 2 = hole down
 json.dump([list(e) for e in trans],open('pathdata-trans.json','w'),separators=(',',':'))

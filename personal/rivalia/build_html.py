@@ -1586,7 +1586,6 @@ function pwalk(fl,gx,gy){ if(fl<0||fl>=PWALK.length||gx<0||gy<0||gx>=PGW||gy>=PG
 // RISCHIOSO some; the A* then prefers to skirt them, like the hand-drawn routes do.
 let DANGER=[];           // DANGER[fl] = Map(blockIndex -> extraCost)
 let dangerAvoid=true;    // toggle
-let allowHidden=false;   // route option: also use hidden holes at tiles WITHOUT a yellow dot (inferred; off by default)
 function buildDanger(){
   DANGER=PWALK.map(()=>new Map());
   const risk={}; // ci -> cost
@@ -1612,12 +1611,12 @@ function buildDanger(){
 function dangerAt(fl,x,y){ if(!dangerAvoid||!DANGER[fl])return 0; return DANGER[fl].get(y*PGW+x)||0; }
 // transizioni: mappa "fl,gx,gy" -> array di piani raggiungibili
 // chiave "fl,x,y" -> [[toFl,toX,toY,cost,kind]]. kind: 0 stairs (coinciding dots, both ways) | 1 hidden hole above, taken UP |
-// 2 hole down, taken DOWN | 3 hidden hole above, taken DOWN (inferred) | 4 hole down, climbed back UP (rope)
+// 2 hole down, taken DOWN (one-way) | 3 hidden hole above, taken DOWN (inferred from an orphan dot below)
 const PTRANS=new Map();
 function addTr(fl,x,y,tf,tx,ty,cost,kind){ const key=fl+','+x+','+y; let a=PTRANS.get(key); if(!a){a=[];PTRANS.set(key,a);} a.push([tf,tx,ty,cost,kind]); }
 for(const [fl,x,y,tf,tx,ty,k] of PATHTRANS){
   addTr(fl,x,y,tf,tx,ty, k===0?8:10, k);                      // direction the dot points to
-  addTr(tf,tx,ty,fl,x,y, k===0?8:(k===1?14:24), k===0?0:(k===1?3:4));   // the way back (rope / known hole): costs more
+  if(k!==2) addTr(tf,tx,ty,fl,x,y, k===0?8:14, k===0?0:3);   // the way back: stairs both ways; a hidden hole above (k1) can also be taken DOWN (kind 3, costs more). A hole down (k2) is one-way.
 }
 function trKind(a,b){ const arr=PTRANS.get(a[0]+','+a[1]+','+a[2]); if(!arr) return -1; for(const e of arr) if(e[0]===b[0]&&e[1]===b[1]&&e[2]===b[2]) return e[4]; return -1; }
 // pixel-mappa (Leaflet lat/lng) -> blocco griglia. lng=x(px 0..W), lat=IMGH-py -> py=IMGH-lat
@@ -1662,7 +1661,6 @@ function findPath(start,goal,cap=1500000){
     }
     const tr=PTRANS.get(fl+','+x+','+y);
     if(tr) for(const [toFl,tx,ty,cst,kd] of tr){
-      if(!allowHidden&&(kd===3||kd===4)) continue;   // by default a passage may only START on a yellow dot
       const nk=key(toFl,tx,ty),ng=gc+cst;   // costo cambio-piano (>=8): scoraggia zig-zag inutili e preferisce le scale certe
       if(ng<(g.get(nk)??Infinity)){ g.set(nk,ng); came.set(nk,[ck,fl,x,y]); open.push([ng+h(toFl,tx,ty),ng,toFl,tx,ty]); } }
   }
@@ -1702,7 +1700,7 @@ function routeSteps(path){
   segs.forEach((seg,si)=>{
     if(si===0) steps.push(`Start from <b>floor ${seg.fl}</b>`);
     else{ const up=seg.fl<segs[si-1].fl; const pv=segs[si-1].nodes, k=trKind(pv[pv.length-1],seg.nodes[0]);
-      const note=(k===1||k===3||k===4)?' <span style="color:var(--dim)">('+(k===1?'ladder/rope spot: the floor above has no yellow dot':k===3?'hidden hole — no yellow dot here, only a dot on the floor below hints it':'climb back with a rope — this spot is not marked')+')</span>':'';
+      const note=(k===1||k===3)?' <span style="color:var(--dim)">('+(k===1?'ladder/rope spot: the floor above has no yellow dot':'probable hidden hole (like the Thais sewer grates): no yellow dot here, but an unmatched dot on the floor below')+')</span>':'';
       steps.push(`${up?'⬆ Go up (rope/ladder)':'⬇ Go down (hole/ladder)'} to <b>floor ${seg.fl}</b>${note}`); }
   });
   return steps;
@@ -1716,7 +1714,7 @@ function computeRoute(goalFl,goalLL){
   document.getElementById('verdict').classList.add('show');
   if(!sb||!gb){ box.innerHTML='<div class="empty">Start or destination is not on known walkable ground.</div>'; return; }
   const res=findPath(sb,gb);
-  if(!res){ box.innerHTML=`<div class="empty">🚫 No route found.<br><span style="color:var(--dim)">The minimap has sparse coverage in depth: some areas are separated by unmapped void or require passages (boat/teleport) that aren't tracked.</span></div><br><label class="ins-check" style="margin-top:6px"><input type="checkbox" id="hiddenChk" ${allowHidden?'checked':''}/> Also allow hidden holes (inferred, no yellow dot at the entry)</label>`; clearRoute(); return; }
+  if(!res){ box.innerHTML=`<div class="empty">🚫 No route found.<br><span style="color:var(--dim)">The minimap has sparse coverage in depth: some areas are separated by unmapped void or require passages (boat/teleport) that aren't tracked.</span></div>`; clearRoute(); return; }
   drawRoute(res.path);
   const steps=routeSteps(res.path);
   const floors=[...new Set(res.path.map(p=>p[0]))];
@@ -1724,15 +1722,12 @@ function computeRoute(goalFl,goalLL){
     `<div class="cfg-note" style="margin-top:6px">${res.path.length} steps · ${floors.length} floors (${floors.join(', ')})</div></div>`+
     `<ol class="rsteps">`+steps.map(s=>`<li>${s}</li>`).join('')+`</ol>`+
     `<label class="ins-check" style="margin-top:6px"><input type="checkbox" id="dangerChk" ${dangerAvoid?'checked':''}/> Avoid mobs lethal for my char (safer route, not the shortest)</label>`+
-    `<label class="ins-check" style="margin-top:6px"><input type="checkbox" id="hiddenChk" ${allowHidden?'checked':''}/> Also allow hidden holes (inferred, no yellow dot at the entry)</label>`+
     `<div class="cfg-note">Green trail on the current floor; faint segments = other floors. ⬆/⬇ = transition points. The route avoids walls/water/lava; with the option on it also weighs mobs 🔴 lethal for you (lesson from the fandom routes). A guide, not a guarantee: the map has unmapped areas, and action-gated passages (dig/lever/parcels) aren't tracked.</div>`;
 }
 
 // danger-avoid toggle inside the route result → recompute the same route
 document.getElementById('verdictbody').addEventListener('change',e=>{
   if(e.target.id==='dangerChk'){ dangerAvoid=e.target.checked;
-    if(lastRouteArgs) computeRoute(lastRouteArgs[0],lastRouteArgs[1]); }
-  if(e.target.id==='hiddenChk'){ allowHidden=e.target.checked;
     if(lastRouteArgs) computeRoute(lastRouteArgs[0],lastRouteArgs[1]); }
 });
 // route mode wiring
