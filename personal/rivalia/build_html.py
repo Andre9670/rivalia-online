@@ -1637,32 +1637,41 @@ Heap.prototype.pop=function(){const a=this.a;const top=a[0];const last=a.pop();
 Heap.prototype.size=function(){return this.a.length;};
 // A* 3D — chiave numerica compatta (fl*W*H + y*W + x) per Map veloci
 function findPath(start,goal,cap=1500000){
+  // A* 3D. A YELLOW tile is a floor-change tile (Andrea, 30 Nov 2026): it is not part of the walkable grid, you can never walk ACROSS it.
+  // Stepping onto it means taking one of its transitions, so the path is: ...walkable tile -> yellow tile (dot node) -> landing on the other floor.
+  // State key = (floor,x,y,arr): arr=1 when we stand on a yellow tile because we ARRIVED there (then normal moves are allowed).
   const NW=PGW, NWH=PGW*PGH;
-  const key=(fl,x,y)=>fl*NWH + y*NW + x;
+  const key=(fl,x,y,arr)=>fl*NWH + y*NW + x + (arr?16*NWH:0);
+  const base=(fl,x,y)=>fl*NWH + y*NW + x;
   const h=(fl,x,y)=>Math.abs(x-goal[1])+Math.abs(y-goal[2])+Math.abs(fl-goal[0])*8;  // ≤ costo transizione → euristica ammissibile
   const open=new Heap(); const came=new Map(), g=new Map(); let exp=0;
-  const sk=key(start[0],start[1],start[2]); g.set(sk,0); open.push([h(start[0],start[1],start[2]),0,start[0],start[1],start[2]]);
-  const gk=key(goal[0],goal[1],goal[2]);
+  const sk=key(start[0],start[1],start[2],0); g.set(sk,0); open.push([h(start[0],start[1],start[2]),0,start[0],start[1],start[2],0]);
+  const gb=base(goal[0],goal[1],goal[2]);
   const moves=[[1,0,1],[-1,0,1],[0,1,1],[0,-1,1],[1,1,1.4142],[1,-1,1.4142],[-1,1,1.4142],[-1,-1,1.4142]];
+  const relax=(ck,fl,x,y,nfl,nx,ny,narr,ng)=>{ const nk=key(nfl,nx,ny,narr);
+    if(ng<(g.get(nk)??Infinity)){ g.set(nk,ng); came.set(nk,[ck,fl,x,y]); open.push([ng+h(nfl,nx,ny),ng,nfl,nx,ny,narr]); } };
   while(open.size()){
-    const [f,gc,fl,x,y]=open.pop();
-    const ck=key(fl,x,y);
+    const [f,gc,fl,x,y,arr]=open.pop();
+    const ck=key(fl,x,y,arr);
     if(gc>(g.get(ck)??Infinity)) continue;   // voce obsoleta nell'heap
-    if(ck===gk){ const out=[[fl,x,y]]; let kk=ck;
+    if(base(fl,x,y)===gb){ const out=[[fl,x,y]]; let kk=ck;
       while(came.has(kk)){ const pv=came.get(kk); out.push([pv[1],pv[2],pv[3]]); kk=pv[0]; }
       out.reverse(); return {path:out,exp}; }
     if(++exp>cap) return null;
-    for(const [dx,dy,cost] of moves){
-      const nx=x+dx,ny=y+dy;
-      if(!pwalk(fl,nx,ny))continue;
-      if(dx&&dy&&!(pwalk(fl,x+dx,y)&&pwalk(fl,x,y+dy)))continue;   // no corner-cutting
-      const nk=key(fl,nx,ny),ng=gc+cost+dangerAt(fl,nx,ny);
-      if(ng<(g.get(nk)??Infinity)){ g.set(nk,ng); came.set(nk,[ck,fl,x,y]); open.push([ng+h(fl,nx,ny),ng,fl,nx,ny]); }
+    const onDot=!arr && !pwalk(fl,x,y);      // we walked onto a floor-change tile: the only thing left is to take it
+    if(!onDot){
+      for(const [dx,dy,cost] of moves){
+        const nx=x+dx,ny=y+dy;
+        if(dx&&dy&&!(pwalk(fl,x+dx,y)&&pwalk(fl,x,y+dy)))continue;   // no corner-cutting
+        if(pwalk(fl,nx,ny)) relax(ck,fl,x,y,fl,nx,ny,0,gc+cost+dangerAt(fl,nx,ny));
+        else if(PTRANS.has(fl+','+nx+','+ny)) relax(ck,fl,x,y,fl,nx,ny,0,gc+cost);   // step onto a stair tile (dot node)
+      }
     }
     const tr=PTRANS.get(fl+','+x+','+y);
     if(tr) for(const [toFl,tx,ty,cst,kd] of tr){
-      const nk=key(toFl,tx,ty),ng=gc+cst;   // costo cambio-piano (>=8): scoraggia zig-zag inutili e preferisce le scale certe
-      if(ng<(g.get(nk)??Infinity)){ g.set(nk,ng); came.set(nk,[ck,fl,x,y]); open.push([ng+h(toFl,tx,ty),ng,toFl,tx,ty]); } }
+      if(onDot ? kd===3 : kd!==3) continue;   // on a dot: its own transitions; on a normal tile: only the optional hidden-hole descents (kind 3)
+      relax(ck,fl,x,y,toFl,tx,ty,pwalk(toFl,tx,ty)?0:1,gc+cst);   // costo cambio-piano (>=8): scoraggia zig-zag inutili e preferisce le scale certe
+    }
   }
   return null;
 }

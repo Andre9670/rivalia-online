@@ -7,8 +7,10 @@ import json,os
 #  - (102,102,102) dark grey  = ALWAYS non-walkable (mountains on surface, rock/walls underground).
 #    It's the same RGB for cave-floor artifacts, but treating it as wall matches the game everywhere.
 WALK_BASE={(0,204,0),(0,102,0),(0,255,0),(255,204,153),(153,153,153),(153,102,51),
-      (153,51,0),(255,102,0),(255,255,0),
+      (153,51,0),(255,102,0),
       (204,255,255)}   # ice/snow floor: 792 Hunt Finder spawn centres sit on it (added 30 Nov 2026; it was missing)
+# (255,255,0) yellow is NOT in the grid either (Andrea, 30 Nov): a yellow tile changes floor as soon as you step on it, so you can never walk
+# ACROSS one. It is only reachable through its transition (see PATHTRANS); the route drawn before this fix walked straight over stairs.
 # (255,255,255) white is deliberately NOT walkable (Andrea 30 Nov: the route A out of Nivarya crossed a 12-tile white diagonal; it is the
 # cliff/ridge edge line of the raised floors: 14k tiles, mostly floors 4-7, only 2 spawn centres of 12.5k sit on it). Same role as the dark grey (102,102,102) outlines.
 # (51,51,51) is deliberately NOT walkable: it is the solid rock around the caves (110k tiles on floor 8, 20k on floor 9; no spawn ever
@@ -112,9 +114,8 @@ YP=[yellow_pixels(fl) for fl in range(NF)]
 trans=set();cnt={0:0,1:0,2:0}
 for fl in range(NF):
     for (x,y) in YP[fl]:
-        if not walk_at(fl,x,y):continue
         q_up=near_dot(YP,fl-1,x,y); q_dn=near_dot(YP,fl+1,x,y)
-        if q_dn and walk_at(fl+1,q_dn[0],q_dn[1]):                       # coinciding dots (stairs): stored once, usable both ways
+        if q_dn:                                                         # coinciding dots (stairs): stored once, usable both ways
             e=(fl,x,y,fl+1,q_dn[0],q_dn[1],0)
             if e not in trans:trans.add(e);cnt[0]+=1
         if not q_up and not q_dn:                                        # orphan dot
