@@ -123,6 +123,16 @@ for fl in range(NF):
             elif fl<NF-1:
                 L=landing(fl+1,x,y,LAND)
                 if L: trans.add((fl,x,y,fl+1,L[0],L[1],2));cnt[2]+=1      # hole down (one way: climbing back needs an unmarked rope spot)
+# in-game knowledge the minimap cannot encode (closed doors, dead-end stairs...): pathdata-blocked.json drops every transition that departs from
+# or arrives at a tile within r of a listed (floor, x, y) (world coordinates). Add entries here instead of special-casing places in the code.
+if os.path.exists('pathdata-blocked.json'):
+    blocked=json.load(open('pathdata-blocked.json'))
+    def is_blocked(fl,x,y):
+        wx,wy=x+31744,y+30701
+        return any(b['floor']==fl and abs(wx-b['x'])<=b.get('r',0) and abs(wy-b['y'])<=b.get('r',0) for b in blocked)
+    n0=len(trans)
+    trans={e for e in trans if not is_blocked(e[0],e[1],e[2]) and not is_blocked(e[3],e[4],e[5])}
+    print('blocked by pathdata-blocked.json:',n0-len(trans),'transitions')
 trans=sorted(trans)
 # compact: [floor,x,y,toFloor,toX,toY,kind]   kind 0 = coinciding dots (both ways), 1 = hidden hole above, 2 = hole down
 json.dump([list(e) for e in trans],open('pathdata-trans.json','w'),separators=(',',':'))
