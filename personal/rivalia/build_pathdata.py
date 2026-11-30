@@ -13,6 +13,12 @@ import json,os
 # Yellow (255,255,0) is a floor-change tile: it is not in the grid either, you can never walk ACROSS one (Andrea, 30 Nov).
 # Andrea's ground truth on the greys: (153,153,153) light grey = stone floor (Thais streets, dungeons) -> walkable; (102,102,102) dark grey = ALWAYS a wall.
 WALK_BASE={(0,204,0),(255,204,153),(153,153,153),(153,102,51),(204,255,255)}
+# pathdata-open.json = tiles that are NOT walkable by colour but can be passed (Andrea: a thin dark-grey piece of mountain can be a pillar you walk UNDER,
+# e.g. the entrance of the dragon cave north of Darashia). Not deducible from the colour: the thin dark-grey outlines are everywhere. Entries are
+# world coordinates {floor,x,y,reason}; candidates can be proposed from spawn evidence (a spawn-bearing area walled off by ONE dark-grey tile) and approved by hand.
+OPEN=set()
+if os.path.exists('pathdata-open.json'):
+    for o in json.load(open('pathdata-open.json')): OPEN.add((o['floor'],o['x']-31744,o['y']-30701))
 def is_walk_col(fl,col):
     return col in WALK_BASE   # (102,102,102) dark grey deliberately excluded on ALL floors
 YELLOW=(255,255,0); NF=16; B=1   # block=1 → 1 minimap pixel = 1 game tile (no downsampling; avoids false walls)
@@ -22,7 +28,7 @@ def is_walk_px(fl,x,y): return 0<=fl<NF and 0<=x<W and 0<=y<H and is_walk_col(fl
 def build(fl):
     px=PX[fl];rows=[]
     for y in range(H):
-        row=[('1' if is_walk_col(fl,px[x,y]) else '0') for x in range(W)]
+        row=[('1' if (is_walk_col(fl,px[x,y]) or (fl,x,y) in OPEN) else '0') for x in range(W)]
         rows.append(''.join(row))
     return rows
 grids=[build(fl) for fl in range(NF)]
@@ -67,7 +73,7 @@ def yellow_pixels(fl):
                     if n in ys and n not in seen:seen.add(n);st.append(n)
         keep.update(c)   # Andrea (30 Nov): more than one yellow pixel together = stairs (e.g. the two 2x9 bars of Nivarya), never decoration
     return keep
-def walk_at(fl,x,y): return 0<=fl<NF and 0<=x<W and 0<=y<H and is_walk_col(fl,PX[fl][x,y])
+def walk_at(fl,x,y): return 0<=fl<NF and 0<=x<W and 0<=y<H and (is_walk_col(fl,PX[fl][x,y]) or (fl,x,y) in OPEN)
 def landing(fl,x,y,r):
     if walk_at(fl,x,y): return (x,y)
     best=None;bd=99
