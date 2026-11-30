@@ -6,15 +6,13 @@ import json,os
 #  - (153,153,153) light grey = stone floor (Thais streets, dungeons) → WALKABLE
 #  - (102,102,102) dark grey  = ALWAYS non-walkable (mountains on surface, rock/walls underground).
 #    It's the same RGB for cave-floor artifacts, but treating it as wall matches the game everywhere.
-WALK_BASE={(0,204,0),(0,102,0),(0,255,0),(255,204,153),(153,153,153),(153,102,51),
-      (153,51,0),(255,102,0),
-      (204,255,255)}   # ice/snow floor: 792 Hunt Finder spawn centres sit on it (added 30 Nov 2026; it was missing)
-# (255,255,0) yellow is NOT in the grid either (Andrea, 30 Nov): a yellow tile changes floor as soon as you step on it, so you can never walk
-# ACROSS one. It is only reachable through its transition (see PATHTRANS); the route drawn before this fix walked straight over stairs.
-# (255,255,255) white is deliberately NOT walkable (Andrea 30 Nov: the route A out of Nivarya crossed a 12-tile white diagonal; it is the
-# cliff/ridge edge line of the raised floors: 14k tiles, mostly floors 4-7, only 2 spawn centres of 12.5k sit on it). Same role as the dark grey (102,102,102) outlines.
-# (51,51,51) is deliberately NOT walkable: it is the solid rock around the caves (110k tiles on floor 8, 20k on floor 9; no spawn ever
-# sits on it). It used to be in this set, which let paths cross solid rock between cave pockets (removed 30 Nov 2026).
+# Walkable colours = the ones monsters actually stand on (Hunt Finder spawn centres per colour, 30 Nov 2026), nothing else:
+#   grass (0,204,0) 1814 spawns | stone floor (153,153,153) 4504 | cave/dirt floor (153,102,51) 5205 | sand (255,204,153) 118 | ice (204,255,255) 792
+# NOT walkable (0 or 1 spawn centre on hundreds of thousands of tiles): trees (0,102,0) 130k tiles, orange (255,102,0) 124k, (153,51,0) 316k,
+# light green (0,255,0) 38k, solid rock (51,51,51) 136k, white (255,255,255) cliff/ridge lines, dark grey (102,102,102) walls, red (255,51,0) walls, water.
+# Yellow (255,255,0) is a floor-change tile: it is not in the grid either, you can never walk ACROSS one (Andrea, 30 Nov).
+# Andrea's ground truth on the greys: (153,153,153) light grey = stone floor (Thais streets, dungeons) -> walkable; (102,102,102) dark grey = ALWAYS a wall.
+WALK_BASE={(0,204,0),(255,204,153),(153,153,153),(153,102,51),(204,255,255)}
 def is_walk_col(fl,col):
     return col in WALK_BASE   # (102,102,102) dark grey deliberately excluded on ALL floors
 YELLOW=(255,255,0); NF=16; B=1   # block=1 → 1 minimap pixel = 1 game tile (no downsampling; avoids false walls)
@@ -42,15 +40,15 @@ json.dump(grid_rle,open('pathdata-grid.json','w'),separators=(',',':'))
 #   * a yellow dot = a floor-change tile (stairs / ladder / rope spot / hole), 1 minimap pixel = 1 tile
 #   * dots that COINCIDE on two adjacent floors  -> a passage between them (stairs)            kind 0
 #   * an ORPHAN dot (no partner on the floor above NOR below) with ground above it -> a hidden hole above  kind 1
-#   * an orphan dot with no ground above -> a hole down onto an ordinary tile                           kind 2
+#   * an orphan dot with no ground above: nothing is inferred (a stair going up into unmapped space); kind 2 is no longer produced
 # Findings that drove this (see PATHFINDER notes in the rivalia-map skill):
 #   - the old rule dropped 1-pixel dots (comp size >= 2) but ~80% of the underground dots are single pixels
 #   - multi-pixel yellow blocks are stairs too (Andrea), so no size filter
 #   - 85% of coinciding dots are at offset (0,0); a 1-tile offset covers the rest
-# Measured on the 12.5k Hunt Finder spawns: old rule connected 31% of them to a surface landmass, this one 87%.
-# The rest are teleport/quest-gated areas (Souleater cave, hidden Black Knight respawn, Glacial Wyrm, Shadow Drake...).
+# Measured on the 12.5k Hunt Finder spawns (connected to a surface landmass): old rule 31%, this one 62% with only the walkable colours spawns stand on
+# (earlier, looser versions reached 67-88% only by walking through cave walls / rock / trees). The rest are teleport/quest-gated areas and islands.
 NEAR=1      # max offset (tiles) between the two dots of a pair
-LAND=1      # how far (tiles) the landing tile may be from the dot for holes down
+LAND=1      # how far (tiles) the landing tile may be from the dot (fallback when no odd-coloured pixel is found)
 HID=3       # hidden hole above an orphan dot: it may sit up to 3 tiles away (Demona 2, Edron Bog Raider 3, Nivarya 3 in the documented cases)
 def yellow_pixels(fl):
     px=PX[fl];ys=set()
@@ -121,9 +119,7 @@ for fl in range(NF):
         if not q_up and not q_dn:                                        # orphan dot
             L=hidden_landing(fl-1,x,y) if fl>0 else None
             if L: trans.add((fl,x,y,fl-1,L[0],L[1],1));cnt[1]+=1          # hidden hole above (both ways)
-            elif fl<NF-1:
-                L=landing(fl+1,x,y,LAND)
-                if L: trans.add((fl,x,y,fl+1,L[0],L[1],2));cnt[2]+=1      # hole down (one way: climbing back needs an unmarked rope spot)
+            # (no ground above: nothing is inferred - a lone dot with no partner and no floor above is a stair going up into unmapped space)
 # in-game knowledge the minimap cannot encode (closed doors, dead-end stairs...): pathdata-blocked.json drops every transition that departs from
 # or arrives at a tile within r of a listed (floor, x, y) (world coordinates). Add entries here instead of special-casing places in the code.
 if os.path.exists('pathdata-blocked.json'):
