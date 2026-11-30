@@ -1065,7 +1065,7 @@ function setFloorImg(z){
     aboveImg=L.imageOverlay(IMGS[z-1],bounds,{pane:'abovePane',className:'crisp-img ghost-above',opacity:aboveOpacity}).addTo(map);
   applyCrisp();
 }
-map.fitBounds(bounds);
+map.fitBounds(DATA.home?[[IMGH-DATA.home[3],DATA.home[0]],[IMGH-DATA.home[1],DATA.home[2]]]:bounds);   // start on the mainland, not on the whole (wider) image
 // keep the floor image pixel-crisp at every zoom (it's pixel-art); re-apply after tile redraws
 function applyCrisp(){document.querySelectorAll('.crisp-img').forEach(im=>{im.style.imageRendering='pixelated';});}
 map.on('zoomend moveend',applyCrisp);

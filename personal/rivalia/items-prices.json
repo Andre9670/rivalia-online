@@ -11680,5 +11680,20 @@
 "sell": 5000
 }
 ]
+},
+"demon-legs": {
+"item": "Demon Legs",
+"sell": 80000,
+"buy": null,
+"traders": 1,
+"npc": "Zarith The Accredited (Kazordoon)",
+"traders_list": [
+{
+"npc": "Zarith The Accredited",
+"city": "Kazordoon",
+"buy": null,
+"sell": 80000
+}
+]
 }
 }
