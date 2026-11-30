@@ -46,5 +46,59 @@
   "x": 33259,
   "y": 32196,
   "reason": "Andrea, 30 Nov 2026: the thin red piece (roof column) just before the cave floor with the yellow dot at (33264,32196) can be passed"
+ },
+ {
+  "floor": 11,
+  "x": 33259,
+  "y": 32195,
+  "reason": "Andrea, 30 Nov 2026: confirmed thin wall (first sheet of proposed passes, #1-#8)"
+ },
+ {
+  "floor": 11,
+  "x": 33265,
+  "y": 32191,
+  "reason": "Andrea, 30 Nov 2026: confirmed thin wall (first sheet of proposed passes, #1-#8)"
+ },
+ {
+  "floor": 10,
+  "x": 33247,
+  "y": 32191,
+  "reason": "Andrea, 30 Nov 2026: confirmed thin wall (first sheet of proposed passes, #1-#8)"
+ },
+ {
+  "floor": 10,
+  "x": 33247,
+  "y": 32198,
+  "reason": "Andrea, 30 Nov 2026: confirmed thin wall (first sheet of proposed passes, #1-#8)"
+ },
+ {
+  "floor": 10,
+  "x": 33213,
+  "y": 32198,
+  "reason": "Andrea, 30 Nov 2026: confirmed thin wall (first sheet of proposed passes, #1-#8)"
+ },
+ {
+  "floor": 10,
+  "x": 33237,
+  "y": 32175,
+  "reason": "Andrea, 30 Nov 2026: confirmed thin wall (first sheet of proposed passes, #1-#8)"
+ },
+ {
+  "floor": 11,
+  "x": 33245,
+  "y": 32172,
+  "reason": "Andrea, 30 Nov 2026: confirmed thin wall (first sheet of proposed passes, #1-#8)"
+ },
+ {
+  "floor": 10,
+  "x": 33247,
+  "y": 32159,
+  "reason": "Andrea, 30 Nov 2026: confirmed thin wall (first sheet of proposed passes, #1-#8)"
+ },
+ {
+  "floor": 11,
+  "x": 33255,
+  "y": 32179,
+  "reason": "landing pixel of the 2-pixel stair block (33255-33256,32179): you arrive at (33256,32179) from floor 10 and walk off through the neighbouring yellow pixel; without it the arrival is trapped"
  }
 ]

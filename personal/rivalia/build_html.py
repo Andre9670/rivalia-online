@@ -1578,6 +1578,12 @@ const PWALK = PATHGRID.floors.map(rows=>{
   }
   return a;
 });
+const PSOFT = (PATHGRID.soft||[]).map(rows=>{      // red mining-node tiles: blocked, but diagonal squeezes past them are allowed
+  const a=new Uint8Array(PGW*PGH);
+  for(let gy=0;gy<rows.length;gy++){ let x=0,bit=0; for(const run of rows[gy]){ if(bit){for(let k=0;k<run;k++)a[gy*PGW+x+k]=1;} x+=run; bit^=1; } }
+  return a;
+});
+function psoft(fl,gx,gy){ return PSOFT[fl]?PSOFT[fl][gy*PGW+gx]===1:false; }
 function pwalk(fl,gx,gy){ if(fl<0||fl>=PWALK.length||gx<0||gy<0||gx>=PGW||gy>=PGH)return false; return PWALK[fl][gy*PGW+gx]===1; }
 
 // ---- DANGER COST GRID (pathfinder lesson: safe route ≠ shortest) ----
@@ -1585,6 +1591,7 @@ function pwalk(fl,gx,gy){ if(fl<0||fl>=PWALK.length||gx<0||gy<0||gx>=PGW||gy>=PG
 // Rebuilt whenever the PG changes (assess() verdict per creature). LETALE mobs add a lot,
 // RISCHIOSO some; the A* then prefers to skirt them, like the hand-drawn routes do.
 let DANGER=[];           // DANGER[fl] = Map(blockIndex -> extraCost)
+const ALLOW_DIAG=__DIAG__;   // 1 = you may move diagonally between ANY two blocked tiles (off by default: only past red mining nodes)
 let dangerAvoid=true;    // toggle
 function buildDanger(){
   DANGER=PWALK.map(()=>new Map());
@@ -1662,7 +1669,9 @@ function findPath(start,goal,cap=1500000){
     if(!onDot){
       for(const [dx,dy,cost] of moves){
         const nx=x+dx,ny=y+dy;
-        if(dx&&dy&&!(pwalk(fl,x+dx,y)&&pwalk(fl,x,y+dy)))continue;   // no corner-cutting
+        if(dx&&dy&&!ALLOW_DIAG&&!arr){   // diagonal squeeze: both blocked corners must be walkable or soft (red nodes, lava, cave rock); never past walls, trees, water or stairs. Stepping OFF a stair you just arrived on is exempt (arr)
+          const c1=pwalk(fl,x+dx,y)||psoft(fl,x+dx,y), c2=pwalk(fl,x,y+dy)||psoft(fl,x,y+dy);
+          if(!(c1&&c2))continue; }
         if(pwalk(fl,nx,ny)) relax(ck,fl,x,y,fl,nx,ny,0,gc+cost+dangerAt(fl,nx,ny));
         else if(PTRANS.has(fl+','+nx+','+ny)) relax(ck,fl,x,y,fl,nx,ny,0,gc+cost);   // step onto a stair tile (dot node)
       }
@@ -2977,6 +2986,7 @@ html = (TEMPLATE.replace('__MAPDATA__', mapdata).replace('__IMGS__', imgs)
         .replace('__INSIGHTS__', insights).replace('__ROUTEIMGS__', route_imgs_json)
         .replace('__PKMAP__', pkmap)
         .replace('__PKWORLD__', pkworld)
+        .replace('__DIAG__', os.environ.get('DIAG','0'))
         .replace('__RELS__', rels)
         .replace('__NPCS__', npcs)
         .replace('__TOMBZONES__', tombzones)

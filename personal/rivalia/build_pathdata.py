@@ -1,7 +1,7 @@
 """Genera gli asset di pathfinding definitivi: walk-grid RLE (block=4, 100% walkable) + transitions.
 Eseguito una volta; build_html.py li inlina."""
 from PIL import Image
-import json,os
+import json,os,collections
 # Walkable colors. NOTE on the greys (Andrea's ground-truth, verified on z7+z11):
 #  - (153,153,153) light grey = stone floor (Thais streets, dungeons) → WALKABLE
 #  - (102,102,102) dark grey  = ALWAYS non-walkable (mountains on surface, rock/walls underground).
@@ -32,15 +32,6 @@ def build(fl):
         rows.append(''.join(row))
     return rows
 grids=[build(fl) for fl in range(NF)]
-def rle(s):
-    out=[];cur='0';run=0
-    for ch in s:
-        if ch==cur:run+=1
-        else:out.append(run);cur=ch;run=1
-    out.append(run);return out
-grid_rle={'block':B,'gw':GW,'gh':GH,'w':W,'h':H,'floors':[[rle(r) for r in g] for g in grids]}
-json.dump(grid_rle,open('pathdata-grid.json','w'),separators=(',',':'))
-
 # ---------------------------------------------------------------------------------------------
 # TRANSITIONS v2 (30 Nov 2026) -- rebuilt from Andrea's reading of the yellow dots:
 #   * a yellow dot = a floor-change tile (stairs / ladder / rope spot / hole), 1 minimap pixel = 1 tile
@@ -140,3 +131,51 @@ trans=sorted(trans)
 # compact: [floor,x,y,toFloor,toX,toY,kind]   kind 0 = coinciding dots (both ways), 1 = hidden hole above, 2 = hole down
 json.dump([list(e) for e in trans],open('pathdata-trans.json','w'),separators=(',',':'))
 print('transitions:',len(trans),'| stairs(coinciding dots)',cnt[0],'| hidden hole above',cnt[1],'| hole down',cnt[2])
+
+# LANDING TILES: a yellow pixel with no transition of its own that belongs to a yellow block where another pixel DOES have one is the landing/step of that
+# staircase (e.g. the 2-pixel block of the floor-11 stair at (33255-33256,32179): only (33256) pairs with floor 10, you arrive there and must walk off through the
+# other pixel). It is walkable. Lone yellow blocks without any transition stay blocked (unknown).
+# OFF BY DEFAULT (set LANDING=1 to enable): applied globally it revives the invalid Svargrond/Nivarya tower hop; the single stair that needed it is in pathdata-open.json.
+used=set()
+for e in trans:
+    used.add((e[0],e[1],e[2])); used.add((e[3],e[4],e[5]))
+landing_px=set()
+for fl in range(NF):
+    ys=YP[fl]; seen=set()
+    for s in ys:
+        if s in seen:continue
+        st=[s];seen.add(s);c=[]
+        while st:
+            x,y=st.pop();c.append((x,y))
+            for dx in(-1,0,1):
+                for dy in(-1,0,1):
+                    n=(x+dx,y+dy)
+                    if n in ys and n not in seen:seen.add(n);st.append(n)
+        if any((fl,x,y) in used for x,y in c):
+            for x,y in c:
+                if (fl,x,y) not in used: landing_px.add((fl,x,y))
+for fl in range(NF):
+    for y in range(H):
+        row=None
+        for (f2,x,y2) in landing_px:
+            pass
+if os.environ.get('LANDING','0')!='1': landing_px=set()
+byrow=collections.defaultdict(list)
+for (fl,x,y) in landing_px: byrow[(fl,y)].append(x)
+for (fl,y),xs in byrow.items():
+    r=list(grids[fl][y])
+    for x in xs: r[x]='1'
+    grids[fl][y]=''.join(r)
+if os.environ.get('LANDING','0')!='1': landing_px=set()
+print('landing tiles made walkable:',len(landing_px))
+def rle(s):
+    out=[];cur='0';run=0
+    for ch in s:
+        if ch==cur:run+=1
+        else:out.append(run);cur=ch;run=1
+    out.append(run);return out
+SOFT={(255,51,0),(255,102,0),(153,51,0)}   # red mining nodes, lava and cave-rock walls: not walkable, but you can slip past them DIAGONALLY (Andrea, 30 Nov: red nodes; cave walls drawn tile by tile form diagonal corridors); building walls (dark grey), white ridges, trees, water and stairs are hard
+soft=[[ ''.join('1' if PX[fl][x,y] in SOFT else '0' for x in range(W)) for y in range(H)] for fl in range(NF)]
+grid_rle={'block':B,'gw':GW,'gh':GH,'w':W,'h':H,'floors':[[rle(r) for r in g] for g in grids],'soft':[[rle(r) for r in g] for g in soft]}
+json.dump(grid_rle,open('pathdata-grid.json','w'),separators=(',',':'))
+
