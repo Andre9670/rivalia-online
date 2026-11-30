@@ -5,10 +5,11 @@ What it does (one command, no manual steps):
   1. downloads meta.json, spawns.json, outfits.json  (or reads them from --local DIR)
   2. converts spawns.json -> hunt-spots.json  ({slug: [{x,y,z,amount,radius,time}]}, sorted by slug)
      NOTE: live rows are [x, y, z, amount, time, radius]  (time BEFORE radius)
-  3. rows outside the live floor image (meta width x height) go to hunt-spots-offmap.json instead
-     (they could not be drawn); with the 5003-wide map (28 Nov 2026) nothing is off-map any more
-  4. if the image size changed, re-downloads the 16 floors to minimap/floor-N.png and rebuilds
-     img-b64.json (these are plain copies of the live floor_N.png)
+  3. the map shows the MAINLAND only (decision of Andrea, 30 Nov 2026: dungeons are not needed on our map).
+     Rows outside the mainland image (x >= minX+MAINLAND_W) -- the Dungeon System instances that Alex
+     appended to the east of the Hunt Finder image -- go to hunt-spots-offmap.json instead
+  4. if the live image size changed, re-downloads the 16 floors, CROPS them to the mainland width and
+     writes minimap/floor-N.png + img-b64.json
   5. downloads sprites for creatures that have an outfit and no sprite yet (creatures/<slug>.gif)
   6. saves the live meta as hunt-meta.json (gen_map.py reads the image size from it)
 
@@ -21,6 +22,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 BASE = 'https://rivaliaonline.com/layout/huntmap/'
 UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36'
 OX, OY = 31744, 30701
+MAINLAND_W = 1685   # width of the original Hunt Finder image (before the dungeon strip was appended to the east)
 
 
 def fetch(url):
@@ -42,7 +44,8 @@ def main():
     args = sys.argv[1:]
     local = args[args.index('--local') + 1] if '--local' in args else None
     meta, spawns, outfits = load('meta.json', local), load('spawns.json', local), load('outfits.json', local)
-    W, H = meta['width'], meta['height']
+    LW, H = meta['width'], meta['height']          # live image size
+    W = min(LW, MAINLAND_W)                        # what our map draws
     assert meta['minX'] == OX and meta['minY'] == OY, 'origin changed: update OX/OY everywhere'
 
     inmap, off = {}, {}
@@ -57,16 +60,19 @@ def main():
 
     # floors: only when the live image size differs from what we ship
     old = json.load(open(p('hunt-meta.json'))) if os.path.exists(p('hunt-meta.json')) else {}
-    if (old.get('width'), old.get('height')) != (W, H) and '--no-floors' not in args and not local:
+    if (old.get('live_width'), old.get('height')) != (LW, H) and '--no-floors' not in args and not local:
+        from PIL import Image
+        import io
         os.makedirs(p('minimap'), exist_ok=True)
         b64 = {}
         for z in meta['floors']:
-            raw = fetch(f'{BASE}floor_{z}.png')
+            im = Image.open(io.BytesIO(fetch(f'{BASE}floor_{z}.png'))).convert('RGBA').crop((0, 0, W, H))
+            buf = io.BytesIO(); im.save(buf, 'PNG', optimize=True); raw = buf.getvalue()
             open(p(f'minimap/floor-{z}.png'), 'wb').write(raw)
             b64[str(z)] = 'data:image/png;base64,' + base64.b64encode(raw).decode()
         json.dump(b64, open(p('img-b64.json'), 'w'))
-        print(f'floors re-downloaded at {W}x{H} -> minimap/floor-N.png + img-b64.json')
-    json.dump(meta, open(p('hunt-meta.json'), 'w'))
+        print(f'floors re-downloaded (live {LW}x{H}), cropped to the mainland {W}x{H} -> minimap/floor-N.png + img-b64.json')
+    json.dump(dict(meta, width=W, live_width=LW), open(p('hunt-meta.json'), 'w'))   # width = what our map draws
 
     # sprites for creatures that have an outfit but no sprite yet
     idx_path = p('creatures/_index.json')
