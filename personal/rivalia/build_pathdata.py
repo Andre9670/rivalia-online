@@ -7,8 +7,10 @@ import json,os
 #  - (102,102,102) dark grey  = ALWAYS non-walkable (mountains on surface, rock/walls underground).
 #    It's the same RGB for cave-floor artifacts, but treating it as wall matches the game everywhere.
 WALK_BASE={(0,204,0),(0,102,0),(0,255,0),(255,204,153),(153,153,153),(153,102,51),
-      (255,255,255),(51,51,51),(153,51,0),(255,102,0),(255,255,0),
+      (255,255,255),(153,51,0),(255,102,0),(255,255,0),
       (204,255,255)}   # ice/snow floor: 792 Hunt Finder spawn centres sit on it (added 30 Nov 2026; it was missing)
+# (51,51,51) is deliberately NOT walkable: it is the solid rock around the caves (110k tiles on floor 8, 20k on floor 9; no spawn ever
+# sits on it). It used to be in this set, which let paths cross solid rock between cave pockets (removed 30 Nov 2026).
 def is_walk_col(fl,col):
     return col in WALK_BASE   # (102,102,102) dark grey deliberately excluded on ALL floors
 YELLOW=(255,255,0); NF=16; B=1   # block=1 → 1 minimap pixel = 1 game tile (no downsampling; avoids false walls)
@@ -39,13 +41,13 @@ json.dump(grid_rle,open('pathdata-grid.json','w'),separators=(',',':'))
 #   * an orphan dot with no ground above -> a hole down onto an ordinary tile                           kind 2
 # Findings that drove this (see PATHFINDER notes in the rivalia-map skill):
 #   - the old rule dropped 1-pixel dots (comp size >= 2) but ~80% of the underground dots are single pixels
-#   - yellow blobs bigger than MAXCOMP px are building outlines / decoration, not stairs
+#   - multi-pixel yellow blocks are stairs too (Andrea), so no size filter
 #   - 85% of coinciding dots are at offset (0,0); a 1-tile offset covers the rest
 # Measured on the 12.5k Hunt Finder spawns: old rule connected 31% of them to a surface landmass, this one 87%.
 # The rest are teleport/quest-gated areas (Souleater cave, hidden Black Knight respawn, Glacial Wyrm, Shadow Drake...).
-MAXCOMP=4   # yellow blobs bigger than this are not stairs
 NEAR=1      # max offset (tiles) between the two dots of a pair
-LAND=1      # how far (tiles) the landing tile may be from the dot for inferred holes
+LAND=1      # how far (tiles) the landing tile may be from the dot for holes down
+HID=3       # hidden hole above an orphan dot: it may sit up to 3 tiles away (Demona 2, Edron Bog Raider 3, Nivarya 3 in the documented cases)
 def yellow_pixels(fl):
     px=PX[fl];ys=set()
     for y in range(H):
@@ -61,7 +63,7 @@ def yellow_pixels(fl):
                 for dy in(-1,0,1):
                     n=(x+dx,y+dy)
                     if n in ys and n not in seen:seen.add(n);st.append(n)
-        if len(c)<=MAXCOMP: keep.update(c)
+        keep.update(c)   # Andrea (30 Nov): more than one yellow pixel together = stairs (e.g. the two 2x9 bars of Nivarya), never decoration
     return keep
 def walk_at(fl,x,y): return 0<=fl<NF and 0<=x<W and 0<=y<H and is_walk_col(fl,PX[fl][x,y])
 def landing(fl,x,y,r):
@@ -83,6 +85,22 @@ def near_dot(P,fl,x,y):
                 d=dx*dx+dy*dy
                 if d<bd:bd=d;best=(x+dx,y+dy)
     return best
+def odd_pixel(fl,x,y):
+    """a pixel whose colour differs from a uniform neighbourhood (Andrea: the hidden hole is drawn as a lone pale-blue pixel in the grey floor of Nivarya)"""
+    if not (1<=x<W-1 and 1<=y<H-1): return False
+    c=PX[fl][x,y]; nb=[PX[fl][x+i,y+j] for i in(-1,0,1) for j in(-1,0,1) if (i,j)!=(0,0)]
+    from collections import Counter
+    top,n=Counter(nb).most_common(1)[0]
+    return n>=6 and top!=c and c!=YELLOW and is_walk_col(fl,top)
+def hidden_landing(fl,x,y):
+    best=None;bd=99
+    for dx in range(-HID,HID+1):
+        for dy in range(-HID,HID+1):
+            xx,yy=x+dx,y+dy
+            if walk_at(fl,xx,yy) and odd_pixel(fl,xx,yy):
+                d=dx*dx+dy*dy
+                if d<bd:bd=d;best=(xx,yy)
+    return best or landing(fl,x,y,LAND)
 YP=[yellow_pixels(fl) for fl in range(NF)]
 # Andrea's refinement (30 Nov 2026): a dot that already has a partner on the floor BELOW is a stair, nothing is implied above.
 # A dot with NO partner on either side ("orphan": e.g. nothing on floor 6, a dot on 7, nothing on 8) can only be a ladder/rope
@@ -98,7 +116,7 @@ for fl in range(NF):
             e=(fl,x,y,fl+1,q_dn[0],q_dn[1],0)
             if e not in trans:trans.add(e);cnt[0]+=1
         if not q_up and not q_dn:                                        # orphan dot
-            L=landing(fl-1,x,y,LAND) if fl>0 else None
+            L=hidden_landing(fl-1,x,y) if fl>0 else None
             if L: trans.add((fl,x,y,fl-1,L[0],L[1],1));cnt[1]+=1          # hidden hole above (both ways)
             elif fl<NF-1:
                 L=landing(fl+1,x,y,LAND)
