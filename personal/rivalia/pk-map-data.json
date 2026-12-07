@@ -1,28 +1,28 @@
 {
  "source": "characterprofile.php recursive death-graph crawl, world=Destiny",
  "world": "Destiny",
- "captured": "30 November 2026",
- "window": "profile death history (28 June 2026 (14:13) – 30 November 2026 (01:09))",
- "n_profiles_scanned": 525,
- "n_crawled_all_worlds": 2010,
+ "captured": "07 December 2026",
+ "window": "profile death history (09 December 2025 (01:59) – 07 December 2026 (00:33))",
+ "n_profiles_scanned": 536,
+ "n_crawled_all_worlds": 2029,
  "n_killers": 264,
- "total_kills": 1311,
- "total_unjustified": 457,
+ "total_kills": 1293,
+ "total_unjustified": 474,
  "players": {
-  "Andyzawel": {
-   "name": "Andyzawel",
-   "level": 208,
+  "El Panda": {
+   "name": "El Panda",
+   "level": 219,
    "vocation": "Royal Paladin",
    "residence": "Darashia",
-   "last_login": "30 November 2026 (20:10)",
+   "last_login": "07 December 2026 (14:00)",
    "times_died_pvp": 5,
-   "kills": 25,
-   "unjustified": 3,
-   "justified": 22,
-   "avg_victim_level": 137.5,
-   "level_gap": 70.5,
-   "danger_score": 76.3,
-   "class": "PK / Assassin",
+   "kills": 24,
+   "unjustified": 6,
+   "justified": 18,
+   "avg_victim_level": 134.1,
+   "level_gap": 84.9,
+   "danger_score": 106.6,
+   "class": "PK / Serial",
    "victims": [
     {
      "victim": "A Lexander",
@@ -43,12 +43,6 @@
      "unjustified": false
     },
     {
-     "victim": "Sm Denuaj",
-     "lv": 141,
-     "date": "30 November 2026 (20:42)",
-     "unjustified": false
-    },
-    {
      "victim": "Lord Jerusky",
      "lv": 152,
      "date": "30 November 2026 (20:38)",
@@ -61,31 +55,7 @@
      "unjustified": false
     },
     {
-     "victim": "Sm Denuaj",
-     "lv": 142,
-     "date": "30 November 2026 (20:23)",
-     "unjustified": false
-    },
-    {
-     "victim": "Nox Talgia",
-     "lv": 145,
-     "date": "30 November 2026 (20:19)",
-     "unjustified": false
-    },
-    {
-     "victim": "Phyzter",
-     "lv": 178,
-     "date": "30 November 2026 (19:56)",
-     "unjustified": false
-    },
-    {
-     "victim": "Nox Talgia",
-     "lv": 145,
-     "date": "30 November 2026 (19:54)",
-     "unjustified": false
-    },
-    {
-     "victim": "The Best Mandrak",
+     "victim": "Lor",
      "lv": 136,
      "date": "30 November 2026 (01:21)",
      "unjustified": false
@@ -127,12 +97,6 @@
      "unjustified": false
     },
     {
-     "victim": "King Xuman",
-     "lv": 116,
-     "date": "24 November 2026 (04:27)",
-     "unjustified": false
-    },
-    {
      "victim": "Jenayk Beretta",
      "lv": 127,
      "date": "23 November 2026 (07:05)",
@@ -145,7 +109,7 @@
      "unjustified": true
     },
     {
-     "victim": "The Best Mandrak",
+     "victim": "Lor",
      "lv": 137,
      "date": "22 November 2026 (19:47)",
      "unjustified": false
@@ -169,26 +133,56 @@
      "unjustified": false
     },
     {
-     "victim": "The Best Mandrak",
+     "victim": "Lor",
      "lv": 138,
      "date": "20 November 2026 (18:55)",
+     "unjustified": false
+    },
+    {
+     "victim": "Zec",
+     "lv": 144,
+     "date": "04 December 2026 (03:41)",
+     "unjustified": true
+    },
+    {
+     "victim": "Tilcayo",
+     "lv": 113,
+     "date": "04 December 2026 (03:36)",
+     "unjustified": true
+    },
+    {
+     "victim": "Daemon",
+     "lv": 63,
+     "date": "04 December 2026 (03:33)",
+     "unjustified": true
+    },
+    {
+     "victim": "Jcollsz",
+     "lv": 202,
+     "date": "02 December 2026 (05:27)",
+     "unjustified": false
+    },
+    {
+     "victim": "King Xuman",
+     "lv": 125,
+     "date": "02 December 2026 (05:26)",
      "unjustified": false
     }
    ]
   },
   "Boss Malovita": {
    "name": "Boss Malovita",
-   "level": 222,
+   "level": 228,
    "vocation": "Master Sorcerer",
-   "residence": "Thais",
-   "last_login": "30 November 2026 (20:59)",
+   "residence": "Ankrahmun",
+   "last_login": "04 December 2026 (03:12)",
    "times_died_pvp": 5,
-   "kills": 103,
-   "unjustified": 12,
-   "justified": 91,
-   "avg_victim_level": 120.5,
-   "level_gap": 101.5,
-   "danger_score": 287.2,
+   "kills": 101,
+   "unjustified": 15,
+   "justified": 86,
+   "avg_victim_level": 118.8,
+   "level_gap": 109.2,
+   "danger_score": 315.1,
    "class": "PK / Serial",
    "victims": [
     {
@@ -222,33 +216,9 @@
      "unjustified": false
     },
     {
-     "victim": "Phyzter",
-     "lv": 176,
-     "date": "30 November 2026 (20:30)",
-     "unjustified": false
-    },
-    {
      "victim": "Lord Jerusky",
      "lv": 152,
      "date": "30 November 2026 (20:24)",
-     "unjustified": false
-    },
-    {
-     "victim": "Phyzter",
-     "lv": 177,
-     "date": "30 November 2026 (20:24)",
-     "unjustified": false
-    },
-    {
-     "victim": "Nox Talgia",
-     "lv": 145,
-     "date": "30 November 2026 (20:19)",
-     "unjustified": false
-    },
-    {
-     "victim": "Nox Talgia",
-     "lv": 145,
-     "date": "30 November 2026 (19:54)",
      "unjustified": false
     },
     {
@@ -264,13 +234,7 @@
      "unjustified": false
     },
     {
-     "victim": "Nox Talgia",
-     "lv": 146,
-     "date": "30 November 2026 (01:43)",
-     "unjustified": false
-    },
-    {
-     "victim": "Rolox Massakre",
+     "victim": "La Tierra",
      "lv": 121,
      "date": "30 November 2026 (01:43)",
      "unjustified": false
@@ -318,6 +282,12 @@
      "unjustified": false
     },
     {
+     "victim": "La Tierra",
+     "lv": 122,
+     "date": "30 November 2026 (01:30)",
+     "unjustified": false
+    },
+    {
      "victim": "La Tierra Return",
      "lv": 115,
      "date": "30 November 2026 (01:30)",
@@ -326,18 +296,6 @@
     {
      "victim": "Paladink",
      "lv": 140,
-     "date": "30 November 2026 (01:30)",
-     "unjustified": false
-    },
-    {
-     "victim": "Rolox Massakre",
-     "lv": 122,
-     "date": "30 November 2026 (01:30)",
-     "unjustified": false
-    },
-    {
-     "victim": "Sm Denuaj",
-     "lv": 139,
      "date": "30 November 2026 (01:30)",
      "unjustified": false
     },
@@ -408,12 +366,6 @@
      "unjustified": false
     },
     {
-     "victim": "A Lexander",
-     "lv": 145,
-     "date": "29 November 2026 (05:39)",
-     "unjustified": true
-    },
-    {
      "victim": "Paiitaon",
      "lv": 205,
      "date": "29 November 2026 (01:47)",
@@ -456,19 +408,13 @@
      "unjustified": false
     },
     {
-     "victim": "Jcollsz",
-     "lv": 181,
-     "date": "28 November 2026 (05:22)",
-     "unjustified": false
-    },
-    {
      "victim": "Leo Bunda",
      "lv": 139,
      "date": "28 November 2026 (05:22)",
      "unjustified": false
     },
     {
-     "victim": "Manowar",
+     "victim": "Don Fresh",
      "lv": 175,
      "date": "28 November 2026 (05:17)",
      "unjustified": false
@@ -501,18 +447,6 @@
      "victim": "Seya",
      "lv": 174,
      "date": "28 November 2026 (04:46)",
-     "unjustified": false
-    },
-    {
-     "victim": "Arahas Storm",
-     "lv": 148,
-     "date": "28 November 2026 (04:22)",
-     "unjustified": false
-    },
-    {
-     "victim": "King Xuman",
-     "lv": 126,
-     "date": "28 November 2026 (04:22)",
      "unjustified": false
     },
     {
@@ -612,34 +546,16 @@
      "unjustified": true
     },
     {
-     "victim": "Retz Zyhp",
-     "lv": 116,
-     "date": "25 November 2026 (21:07)",
-     "unjustified": true
-    },
-    {
      "victim": "Kortezia The Myth",
      "lv": 59,
      "date": "24 October 2026 (06:51)",
      "unjustified": true
     },
     {
-     "victim": "Scream",
-     "lv": 161,
-     "date": "24 November 2026 (17:39)",
-     "unjustified": false
-    },
-    {
      "victim": "Prosheus",
      "lv": 137,
      "date": "24 November 2026 (08:57)",
      "unjustified": false
-    },
-    {
-     "victim": "Retz Zyhp",
-     "lv": 114,
-     "date": "24 November 2026 (07:13)",
-     "unjustified": true
     },
     {
      "victim": "Jenayk Beretta",
@@ -660,27 +576,9 @@
      "unjustified": false
     },
     {
-     "victim": "Rolox Massakre",
-     "lv": 124,
-     "date": "23 November 2026 (22:57)",
-     "unjustified": false
-    },
-    {
      "victim": "Austin Isback",
      "lv": 96,
      "date": "22 November 2026 (01:08)",
-     "unjustified": false
-    },
-    {
-     "victim": "Prosheus",
-     "lv": 134,
-     "date": "22 November 2026 (01:06)",
-     "unjustified": false
-    },
-    {
-     "victim": "A Lexander",
-     "lv": 145,
-     "date": "21 November 2026 (05:24)",
      "unjustified": false
     },
     {
@@ -798,9 +696,51 @@
      "unjustified": false
     },
     {
+     "victim": "Chocolate",
+     "lv": 114,
+     "date": "04 December 2026 (03:25)",
+     "unjustified": true
+    },
+    {
+     "victim": "Chocolate",
+     "lv": 114,
+     "date": "04 December 2026 (03:24)",
+     "unjustified": true
+    },
+    {
+     "victim": "Pandazord",
+     "lv": 90,
+     "date": "04 December 2026 (03:20)",
+     "unjustified": true
+    },
+    {
+     "victim": "Drugpoint",
+     "lv": 69,
+     "date": "04 December 2026 (03:18)",
+     "unjustified": true
+    },
+    {
      "victim": "Ek Malandroso",
      "lv": 83,
      "date": "03 November 2026 (05:14)",
+     "unjustified": false
+    },
+    {
+     "victim": "The Notorious",
+     "lv": 126,
+     "date": "03 December 2026 (09:51)",
+     "unjustified": true
+    },
+    {
+     "victim": "Patas Scar",
+     "lv": 173,
+     "date": "03 December 2026 (09:47)",
+     "unjustified": true
+    },
+    {
+     "victim": "Prosheus",
+     "lv": 137,
+     "date": "03 December 2026 (09:38)",
      "unjustified": false
     },
     {
@@ -808,22 +748,64 @@
      "lv": 75,
      "date": "02 November 2026 (01:10)",
      "unjustified": false
+    },
+    {
+     "victim": "Lord Jerusky",
+     "lv": 158,
+     "date": "02 December 2026 (05:29)",
+     "unjustified": false
+    },
+    {
+     "victim": "Phyzter",
+     "lv": 177,
+     "date": "02 December 2026 (05:28)",
+     "unjustified": false
+    },
+    {
+     "victim": "Sm Denuaj",
+     "lv": 144,
+     "date": "02 December 2026 (05:27)",
+     "unjustified": false
+    },
+    {
+     "victim": "Sm Denuaj",
+     "lv": 144,
+     "date": "02 December 2026 (05:21)",
+     "unjustified": false
+    },
+    {
+     "victim": "Jcollsz",
+     "lv": 203,
+     "date": "02 December 2026 (05:20)",
+     "unjustified": false
+    },
+    {
+     "victim": "King Xuman",
+     "lv": 124,
+     "date": "02 December 2026 (05:12)",
+     "unjustified": false
+    },
+    {
+     "victim": "Sm Denuaj",
+     "lv": 145,
+     "date": "02 December 2026 (05:12)",
+     "unjustified": false
     }
    ]
   },
   "Maymort Amagerius": {
    "name": "Maymort Amagerius",
-   "level": 173,
+   "level": 174,
    "vocation": "Royal Paladin",
    "residence": "Ankrahmun",
-   "last_login": "30 November 2026 (20:48)",
-   "times_died_pvp": 5,
-   "kills": 30,
+   "last_login": "03 December 2026 (10:08)",
+   "times_died_pvp": 4,
+   "kills": 27,
    "unjustified": 8,
-   "justified": 22,
-   "avg_victim_level": 99.6,
-   "level_gap": 73.4,
-   "danger_score": 134.2,
+   "justified": 19,
+   "avg_victim_level": 91.8,
+   "level_gap": 82.2,
+   "danger_score": 130.8,
    "class": "PK / Serial",
    "victims": [
     {
@@ -839,21 +821,9 @@
      "unjustified": false
     },
     {
-     "victim": "Phyzter",
-     "lv": 175,
-     "date": "30 November 2026 (20:43)",
-     "unjustified": false
-    },
-    {
      "victim": "Nox Talgia",
      "lv": 144,
      "date": "30 November 2026 (20:27)",
-     "unjustified": false
-    },
-    {
-     "victim": "Phyzter",
-     "lv": 178,
-     "date": "30 November 2026 (19:56)",
      "unjustified": false
     },
     {
@@ -875,15 +845,9 @@
      "unjustified": false
     },
     {
-     "victim": "Manowar",
+     "victim": "Don Fresh",
      "lv": 167,
      "date": "26 November 2026 (07:19)",
-     "unjustified": false
-    },
-    {
-     "victim": "Manowar",
-     "lv": 168,
-     "date": "26 November 2026 (07:09)",
      "unjustified": false
     },
     {
@@ -897,12 +861,6 @@
      "lv": 73,
      "date": "24 November 2026 (10:29)",
      "unjustified": true
-    },
-    {
-     "victim": "Leo Bunda",
-     "lv": 137,
-     "date": "23 November 2026 (07:25)",
-     "unjustified": false
     },
     {
      "victim": "Toy",
@@ -923,7 +881,7 @@
      "unjustified": false
     },
     {
-     "victim": "The Best Mandrak",
+     "victim": "Lor",
      "lv": 137,
      "date": "22 November 2026 (19:47)",
      "unjustified": false
@@ -1005,22 +963,28 @@
      "lv": 42,
      "date": "03 November 2026 (05:12)",
      "unjustified": true
+    },
+    {
+     "victim": "Arahas Storm",
+     "lv": 147,
+     "date": "02 December 2026 (05:25)",
+     "unjustified": false
     }
    ]
   },
   "Seya": {
    "name": "Seya",
-   "level": 180,
+   "level": 183,
    "vocation": "Royal Paladin",
    "residence": "Ankrahmun",
-   "last_login": "30 November 2026 (21:17)",
+   "last_login": "03 December 2026 (02:26)",
    "times_died_pvp": 5,
    "kills": 21,
-   "unjustified": 5,
-   "justified": 16,
-   "avg_victim_level": 79.4,
-   "level_gap": 100.6,
-   "danger_score": 94.1,
+   "unjustified": 6,
+   "justified": 15,
+   "avg_victim_level": 76.9,
+   "level_gap": 106.1,
+   "danger_score": 104.8,
    "class": "PK / Serial",
    "victims": [
     {
@@ -1069,18 +1033,6 @@
      "victim": "Patient",
      "lv": 113,
      "date": "26 November 2026 (07:09)",
-     "unjustified": false
-    },
-    {
-     "victim": "Prosheus",
-     "lv": 138,
-     "date": "23 November 2026 (07:02)",
-     "unjustified": false
-    },
-    {
-     "victim": "A Lexander",
-     "lv": 145,
-     "date": "21 November 2026 (05:24)",
      "unjustified": false
     },
     {
@@ -1148,6 +1100,18 @@
      "lv": 77,
      "date": "02 November 2026 (18:05)",
      "unjustified": false
+    },
+    {
+     "victim": "Jenayk Beretta",
+     "lv": 135,
+     "date": "02 December 2026 (05:13)",
+     "unjustified": false
+    },
+    {
+     "victim": "Zeelx",
+     "lv": 94,
+     "date": "01 December 2026 (02:00)",
+     "unjustified": true
     }
    ]
   },
@@ -1176,17 +1140,17 @@
   },
   "Tempo Esteban": {
    "name": "Tempo Esteban",
-   "level": 155,
+   "level": 151,
    "vocation": "Elder Druid",
    "residence": "Ankrahmun",
-   "last_login": "30 November 2026 (20:53)",
+   "last_login": "05 December 2026 (04:28)",
    "times_died_pvp": 5,
-   "kills": 41,
-   "unjustified": 8,
-   "justified": 33,
-   "avg_victim_level": 89.2,
-   "level_gap": 65.8,
-   "danger_score": 149.7,
+   "kills": 39,
+   "unjustified": 10,
+   "justified": 29,
+   "avg_victim_level": 83.4,
+   "level_gap": 67.6,
+   "danger_score": 166.9,
    "class": "PK / Serial",
    "victims": [
     {
@@ -1226,32 +1190,14 @@
      "unjustified": false
     },
     {
-     "victim": "Sm Denuaj",
-     "lv": 141,
-     "date": "30 November 2026 (20:42)",
-     "unjustified": false
-    },
-    {
      "victim": "Arahas Storm",
      "lv": 147,
      "date": "30 November 2026 (20:25)",
      "unjustified": false
     },
     {
-     "victim": "Phyzter",
-     "lv": 177,
-     "date": "30 November 2026 (20:24)",
-     "unjustified": false
-    },
-    {
      "victim": "Jcollsz",
      "lv": 198,
-     "date": "30 November 2026 (20:23)",
-     "unjustified": false
-    },
-    {
-     "victim": "Sm Denuaj",
-     "lv": 142,
      "date": "30 November 2026 (20:23)",
      "unjustified": false
     },
@@ -1304,12 +1250,6 @@
      "unjustified": false
     },
     {
-     "victim": "King Xuman",
-     "lv": 126,
-     "date": "28 November 2026 (04:22)",
-     "unjustified": false
-    },
-    {
      "victim": "Carlosz",
      "lv": 69,
      "date": "27 October 2026 (18:23)",
@@ -1322,7 +1262,7 @@
      "unjustified": false
     },
     {
-     "victim": "Manowar",
+     "victim": "Don Fresh",
      "lv": 167,
      "date": "26 November 2026 (07:19)",
      "unjustified": false
@@ -1332,12 +1272,6 @@
      "lv": 58,
      "date": "25 October 2026 (01:37)",
      "unjustified": true
-    },
-    {
-     "victim": "Prosheus",
-     "lv": 138,
-     "date": "23 November 2026 (07:02)",
-     "unjustified": false
     },
     {
      "victim": "Itachii",
@@ -1418,6 +1352,24 @@
      "unjustified": false
     },
     {
+     "victim": "Hey Vato",
+     "lv": 101,
+     "date": "04 December 2026 (03:47)",
+     "unjustified": true
+    },
+    {
+     "victim": "Mamalone",
+     "lv": 148,
+     "date": "04 December 2026 (03:26)",
+     "unjustified": false
+    },
+    {
+     "victim": "Drugpoint",
+     "lv": 69,
+     "date": "04 December 2026 (03:18)",
+     "unjustified": true
+    },
+    {
      "victim": "Aczino",
      "lv": 66,
      "date": "03 November 2026 (04:45)",
@@ -1439,18 +1391,18 @@
   },
   "Kattzy": {
    "name": "Kattzy",
-   "level": 145,
+   "level": 147,
    "vocation": "Elder Druid",
    "residence": "Thais",
-   "last_login": "30 November 2026 (19:01)",
-   "times_died_pvp": 5,
-   "kills": 13,
-   "unjustified": 4,
-   "justified": 9,
-   "avg_victim_level": 100.8,
-   "level_gap": 44.2,
-   "danger_score": 65.0,
-   "class": "PK / Assassin",
+   "last_login": "07 December 2026 (18:53)",
+   "times_died_pvp": 4,
+   "kills": 11,
+   "unjustified": 6,
+   "justified": 5,
+   "avg_victim_level": 88.5,
+   "level_gap": 58.5,
+   "danger_score": 83.8,
+   "class": "PK / Serial",
    "victims": [
     {
      "victim": "Aczino",
@@ -1459,34 +1411,10 @@
      "unjustified": true
     },
     {
-     "victim": "Lord Jerusky",
-     "lv": 149,
-     "date": "29 November 2026 (01:47)",
-     "unjustified": false
-    },
-    {
-     "victim": "Jcollsz",
-     "lv": 182,
-     "date": "28 November 2026 (04:58)",
-     "unjustified": false
-    },
-    {
-     "victim": "Leo Bunda",
-     "lv": 140,
-     "date": "28 November 2026 (04:22)",
-     "unjustified": false
-    },
-    {
      "victim": "Darcksniper",
      "lv": 59,
      "date": "26 October 2026 (02:40)",
      "unjustified": true
-    },
-    {
-     "victim": "Rolox Massakre",
-     "lv": 124,
-     "date": "23 November 2026 (22:57)",
-     "unjustified": false
     },
     {
      "victim": "Prosheus",
@@ -1525,6 +1453,18 @@
      "unjustified": false
     },
     {
+     "victim": "Zec",
+     "lv": 144,
+     "date": "04 December 2026 (03:41)",
+     "unjustified": true
+    },
+    {
+     "victim": "Tilcayo",
+     "lv": 113,
+     "date": "04 December 2026 (03:36)",
+     "unjustified": true
+    },
+    {
      "victim": "Carlosz",
      "lv": 67,
      "date": "02 November 2026 (01:11)",
@@ -1534,17 +1474,17 @@
   },
   "Doctore": {
    "name": "Doctore",
-   "level": 104,
+   "level": 107,
    "vocation": "Elder Druid",
    "residence": "Edron",
-   "last_login": "30 November 2026 (21:38)",
+   "last_login": "06 December 2026 (11:11)",
    "times_died_pvp": 0,
    "kills": 2,
    "unjustified": 1,
    "justified": 1,
    "avg_victim_level": 48.0,
-   "level_gap": 56.0,
-   "danger_score": 20.0,
+   "level_gap": 59.0,
+   "danger_score": 20.4,
    "class": "Occasional PK",
    "victims": [
     {
@@ -1563,17 +1503,17 @@
   },
   "Zae Inglorious": {
    "name": "Zae Inglorious",
-   "level": 76,
+   "level": 94,
    "vocation": "Master Sorcerer",
    "residence": "Thais",
-   "last_login": "30 November 2026 (23:25)",
+   "last_login": "07 December 2026 (23:12)",
    "times_died_pvp": 3,
    "kills": 3,
    "unjustified": 2,
    "justified": 1,
    "avg_victim_level": 50.0,
-   "level_gap": 26.0,
-   "danger_score": 27.8,
+   "level_gap": 44.0,
+   "danger_score": 30.0,
    "class": "PK / Assassin",
    "victims": [
     {
@@ -1598,25 +1538,19 @@
   },
   "Leo Bunda": {
    "name": "Leo Bunda",
-   "level": 140,
+   "level": 165,
    "vocation": "Master Sorcerer",
    "residence": "Ankrahmun",
-   "last_login": "30 November 2026 (16:19)",
-   "times_died_pvp": 4,
+   "last_login": "06 December 2026 (20:09)",
+   "times_died_pvp": 2,
    "kills": 11,
    "unjustified": 1,
    "justified": 10,
-   "avg_victim_level": 114.0,
-   "level_gap": 26.0,
-   "danger_score": 29.8,
+   "avg_victim_level": 110.8,
+   "level_gap": 54.2,
+   "danger_score": 33.3,
    "class": "Occasional PK",
    "victims": [
-    {
-     "victim": "King Dady",
-     "lv": 168,
-     "date": "23 November 2026 (07:01)",
-     "unjustified": false
-    },
     {
      "victim": "Alkitaz",
      "lv": 107,
@@ -1642,13 +1576,7 @@
      "unjustified": false
     },
     {
-     "victim": "Creepy Nuggett",
-     "lv": 137,
-     "date": "20 November 2026 (18:44)",
-     "unjustified": false
-    },
-    {
-     "victim": "Wiiliex",
+     "victim": "Sheev Palpatine",
      "lv": 127,
      "date": "20 November 2026 (18:44)",
      "unjustified": false
@@ -1676,22 +1604,34 @@
      "lv": 65,
      "date": "18 November 2026 (03:46)",
      "unjustified": false
+    },
+    {
+     "victim": "Kattzy",
+     "lv": 148,
+     "date": "02 December 2026 (20:02)",
+     "unjustified": false
+    },
+    {
+     "victim": "Ghyz",
+     "lv": 122,
+     "date": "02 December 2026 (05:02)",
+     "unjustified": false
     }
    ]
   },
   "Jcollsz": {
    "name": "Jcollsz",
-   "level": 198,
+   "level": 220,
    "vocation": "Master Sorcerer",
    "residence": "Ankrahmun",
-   "last_login": "30 November 2026 (22:38)",
+   "last_login": "06 December 2026 (23:25)",
    "times_died_pvp": 5,
-   "kills": 65,
+   "kills": 63,
    "unjustified": 5,
-   "justified": 60,
-   "avg_victim_level": 123.8,
-   "level_gap": 74.2,
-   "danger_score": 156.8,
+   "justified": 58,
+   "avg_victim_level": 124.4,
+   "level_gap": 95.6,
+   "danger_score": 156.4,
    "class": "PK / Serial",
    "victims": [
     {
@@ -1713,7 +1653,7 @@
      "unjustified": false
     },
     {
-     "victim": "Wiiliex",
+     "victim": "Sheev Palpatine",
      "lv": 141,
      "date": "30 November 2026 (20:48)",
      "unjustified": false
@@ -1737,19 +1677,13 @@
      "unjustified": false
     },
     {
-     "victim": "Tempo Esteban",
-     "lv": 159,
-     "date": "30 November 2026 (20:26)",
-     "unjustified": false
-    },
-    {
      "victim": "Olise Forever",
      "lv": 145,
      "date": "30 November 2026 (20:12)",
      "unjustified": false
     },
     {
-     "victim": "Andyzawel",
+     "victim": "El Panda",
      "lv": 207,
      "date": "30 November 2026 (20:10)",
      "unjustified": false
@@ -1761,21 +1695,9 @@
      "unjustified": false
     },
     {
-     "victim": "Whereis Joee",
-     "lv": 164,
-     "date": "30 November 2026 (19:53)",
-     "unjustified": false
-    },
-    {
      "victim": "Olise Forever",
      "lv": 146,
      "date": "30 November 2026 (19:50)",
-     "unjustified": false
-    },
-    {
-     "victim": "Pepox",
-     "lv": 127,
-     "date": "30 November 2026 (19:20)",
      "unjustified": false
     },
     {
@@ -1803,13 +1725,7 @@
      "unjustified": false
     },
     {
-     "victim": "Maymort Amagerius",
-     "lv": 175,
-     "date": "30 November 2026 (01:23)",
-     "unjustified": false
-    },
-    {
-     "victim": "Netoroxx",
+     "victim": "Se Vende",
      "lv": 186,
      "date": "30 November 2026 (01:09)",
      "unjustified": false
@@ -1857,12 +1773,6 @@
      "unjustified": false
     },
     {
-     "victim": "Olise Forever",
-     "lv": 145,
-     "date": "27 November 2026 (19:38)",
-     "unjustified": false
-    },
-    {
      "victim": "Patient",
      "lv": 113,
      "date": "26 November 2026 (07:09)",
@@ -1878,12 +1788,6 @@
      "victim": "Kattzy Is Back",
      "lv": 49,
      "date": "24 October 2026 (06:50)",
-     "unjustified": false
-    },
-    {
-     "victim": "Clapped Your Ass",
-     "lv": 161,
-     "date": "24 November 2026 (17:47)",
      "unjustified": false
     },
     {
@@ -1911,12 +1815,6 @@
      "unjustified": false
     },
     {
-     "victim": "Andyzawel",
-     "lv": 201,
-     "date": "24 November 2026 (00:09)",
-     "unjustified": false
-    },
-    {
      "victim": "Habibit",
      "lv": 117,
      "date": "24 November 2026 (00:08)",
@@ -1935,7 +1833,7 @@
      "unjustified": false
     },
     {
-     "victim": "Netoroxx",
+     "victim": "Se Vende",
      "lv": 177,
      "date": "22 November 2026 (05:56)",
      "unjustified": false
@@ -1995,12 +1893,6 @@
      "unjustified": false
     },
     {
-     "victim": "Netorox",
-     "lv": 121,
-     "date": "15 November 2026 (00:15)",
-     "unjustified": false
-    },
-    {
      "victim": "Essedezada Ue",
      "lv": 29,
      "date": "13 October 2026 (03:06)",
@@ -2025,33 +1917,15 @@
      "unjustified": true
     },
     {
-     "victim": "Ghyz",
-     "lv": 114,
-     "date": "13 November 2026 (06:03)",
-     "unjustified": false
-    },
-    {
      "victim": "Visajelemor",
      "lv": 61,
      "date": "11 November 2026 (18:33)",
      "unjustified": false
     },
     {
-     "victim": "Netorox",
-     "lv": 116,
-     "date": "11 November 2026 (16:45)",
-     "unjustified": false
-    },
-    {
      "victim": "Sephiroth",
      "lv": 135,
      "date": "10 November 2026 (06:20)",
-     "unjustified": false
-    },
-    {
-     "victim": "Kkk",
-     "lv": 106,
-     "date": "09 November 2026 (19:55)",
      "unjustified": false
     },
     {
@@ -2083,34 +1957,82 @@
      "lv": 58,
      "date": "05 November 2026 (05:43)",
      "unjustified": false
+    },
+    {
+     "victim": "El Panda",
+     "lv": 210,
+     "date": "02 December 2026 (06:03)",
+     "unjustified": false
+    },
+    {
+     "victim": "Deckers",
+     "lv": 136,
+     "date": "02 December 2026 (05:58)",
+     "unjustified": false
+    },
+    {
+     "victim": "Tempo Esteban",
+     "lv": 154,
+     "date": "02 December 2026 (05:13)",
+     "unjustified": false
+    },
+    {
+     "victim": "Creepy Nuggett",
+     "lv": 136,
+     "date": "02 December 2026 (05:12)",
+     "unjustified": false
+    },
+    {
+     "victim": "Whereis Joee",
+     "lv": 161,
+     "date": "02 December 2026 (05:11)",
+     "unjustified": false
+    },
+    {
+     "victim": "Olise Forever",
+     "lv": 144,
+     "date": "02 December 2026 (05:10)",
+     "unjustified": false
+    },
+    {
+     "victim": "Clapped Your Ass",
+     "lv": 166,
+     "date": "02 December 2026 (05:02)",
+     "unjustified": false
+    },
+    {
+     "victim": "Olise Forever",
+     "lv": 145,
+     "date": "02 December 2026 (05:00)",
+     "unjustified": false
+    },
+    {
+     "victim": "King Xuman",
+     "lv": 125,
+     "date": "02 December 2026 (04:53)",
+     "unjustified": false
     }
    ]
   },
   "King Xuman": {
    "name": "King Xuman",
-   "level": 124,
+   "level": 132,
    "vocation": "Master Sorcerer",
    "residence": "Ankrahmun",
-   "last_login": "28 November 2026 (05:57)",
-   "times_died_pvp": 4,
-   "kills": 12,
+   "last_login": "07 December 2026 (10:55)",
+   "times_died_pvp": 5,
+   "kills": 9,
    "unjustified": 0,
-   "justified": 12,
-   "avg_victim_level": 131.7,
-   "level_gap": -7.7,
-   "danger_score": 18.0,
+   "justified": 9,
+   "avg_victim_level": 126.4,
+   "level_gap": 5.6,
+   "danger_score": 13.5,
    "class": "Guild-war / justified",
    "victims": [
     {
      "victim": "Creepy Nuggett",
      "lv": 136,
      "date": "28 November 2026 (05:22)",
-     "unjustified": false
-    },
-    {
-     "victim": "Deckers",
-     "lv": 139,
-     "date": "28 November 2026 (04:56)",
      "unjustified": false
     },
     {
@@ -2132,12 +2054,6 @@
      "unjustified": false
     },
     {
-     "victim": "King Dady",
-     "lv": 168,
-     "date": "23 November 2026 (07:01)",
-     "unjustified": false
-    },
-    {
      "victim": "Alkitaz",
      "lv": 107,
      "date": "19 November 2026 (05:59)",
@@ -2156,12 +2072,6 @@
      "unjustified": false
     },
     {
-     "victim": "Olise Forever",
-     "lv": 135,
-     "date": "18 November 2026 (21:58)",
-     "unjustified": false
-    },
-    {
      "victim": "Netorox",
      "lv": 122,
      "date": "15 November 2026 (23:26)",
@@ -2177,17 +2087,17 @@
   },
   "Netza Antraxz": {
    "name": "Netza Antraxz",
-   "level": 191,
+   "level": 203,
    "vocation": "Elite Knight",
-   "residence": "Nivarya",
-   "last_login": "30 November 2026 (22:53)",
+   "residence": "Thais",
+   "last_login": "07 December 2026 (21:02)",
    "times_died_pvp": 5,
    "kills": 23,
    "unjustified": 4,
    "justified": 19,
-   "avg_victim_level": 100.6,
-   "level_gap": 90.4,
-   "danger_score": 85.8,
+   "avg_victim_level": 98.2,
+   "level_gap": 104.8,
+   "danger_score": 87.6,
    "class": "PK / Assassin",
    "victims": [
     {
@@ -2197,7 +2107,7 @@
      "unjustified": true
     },
     {
-     "victim": "Wiiliex",
+     "victim": "Sheev Palpatine",
      "lv": 141,
      "date": "30 November 2026 (20:53)",
      "unjustified": false
@@ -2233,7 +2143,7 @@
      "unjustified": false
     },
     {
-     "victim": "Andyzawel",
+     "victim": "El Panda",
      "lv": 206,
      "date": "28 November 2026 (05:21)",
      "unjustified": false
@@ -2245,21 +2155,9 @@
      "unjustified": false
     },
     {
-     "victim": "Clapped Your Ass",
-     "lv": 165,
-     "date": "28 November 2026 (04:55)",
-     "unjustified": false
-    },
-    {
      "victim": "Du Neida",
      "lv": 24,
      "date": "24 October 2026 (06:57)",
-     "unjustified": false
-    },
-    {
-     "victim": "Scream",
-     "lv": 161,
-     "date": "24 November 2026 (17:39)",
      "unjustified": false
     },
     {
@@ -2327,21 +2225,33 @@
      "lv": 71,
      "date": "09 November 2026 (05:06)",
      "unjustified": true
+    },
+    {
+     "victim": "Scream",
+     "lv": 162,
+     "date": "02 December 2026 (05:17)",
+     "unjustified": false
+    },
+    {
+     "victim": "Kkk",
+     "lv": 108,
+     "date": "02 December 2026 (04:45)",
+     "unjustified": false
     }
    ]
   },
   "Cket": {
    "name": "Cket",
-   "level": 108,
-   "vocation": "Master Sorcerer",
-   "residence": "Ankrahmun",
-   "last_login": "30 November 2026 (02:14)",
+   "level": 105,
+   "vocation": "Sorcerer",
+   "residence": "Thais",
+   "last_login": "03 December 2026 (23:00)",
    "times_died_pvp": 5,
    "kills": 2,
    "unjustified": 0,
    "justified": 2,
    "avg_victim_level": 115.0,
-   "level_gap": -7.0,
+   "level_gap": -10.0,
    "danger_score": 3.0,
    "class": "Guild-war / justified",
    "victims": [
@@ -2407,12 +2317,12 @@
    "residence": "Carlin",
    "last_login": "04 November 2026 (19:42)",
    "times_died_pvp": 4,
-   "kills": 7,
-   "unjustified": 7,
+   "kills": 6,
+   "unjustified": 6,
    "justified": 0,
-   "avg_victim_level": 29.7,
-   "level_gap": 5.3,
-   "danger_score": 81.2,
+   "avg_victim_level": 26.0,
+   "level_gap": 9.0,
+   "danger_score": 70.1,
    "class": "PK / Serial",
    "victims": [
     {
@@ -2434,12 +2344,6 @@
      "unjustified": true
     },
     {
-     "victim": "Oz Til",
-     "lv": 52,
-     "date": "26 October 2026 (18:41)",
-     "unjustified": true
-    },
-    {
      "victim": "Volumoso",
      "lv": 24,
      "date": "24 October 2026 (03:20)",
@@ -2456,764 +2360,6 @@
      "lv": 20,
      "date": "03 November 2026 (15:42)",
      "unjustified": true
-    }
-   ]
-  },
-  "Arahas Storm": {
-   "name": "Arahas Storm",
-   "level": 146,
-   "vocation": "Master Sorcerer",
-   "residence": "Nivarya",
-   "last_login": "30 November 2026 (19:53)",
-   "times_died_pvp": 5,
-   "kills": 35,
-   "unjustified": 6,
-   "justified": 29,
-   "avg_victim_level": 87.1,
-   "level_gap": 58.9,
-   "danger_score": 119.9,
-   "class": "PK / Serial",
-   "victims": [
-    {
-     "victim": "Olise Forever",
-     "lv": 146,
-     "date": "30 November 2026 (19:50)",
-     "unjustified": false
-    },
-    {
-     "victim": "Juanelox",
-     "lv": 49,
-     "date": "29 October 2026 (19:50)",
-     "unjustified": false
-    },
-    {
-     "victim": "Carlosz",
-     "lv": 70,
-     "date": "29 October 2026 (17:30)",
-     "unjustified": false
-    },
-    {
-     "victim": "Mitsurugi",
-     "lv": 60,
-     "date": "29 October 2026 (07:14)",
-     "unjustified": false
-    },
-    {
-     "victim": "Alkitaz Bell",
-     "lv": 40,
-     "date": "29 October 2026 (07:05)",
-     "unjustified": false
-    },
-    {
-     "victim": "Fatia Gorda",
-     "lv": 46,
-     "date": "28 October 2026 (03:11)",
-     "unjustified": false
-    },
-    {
-     "victim": "Creepy Nuggett",
-     "lv": 136,
-     "date": "28 November 2026 (05:22)",
-     "unjustified": false
-    },
-    {
-     "victim": "Andyzawel",
-     "lv": 206,
-     "date": "28 November 2026 (05:21)",
-     "unjustified": false
-    },
-    {
-     "victim": "Netoroxx",
-     "lv": 184,
-     "date": "28 November 2026 (05:10)",
-     "unjustified": false
-    },
-    {
-     "victim": "Maymort Amagerius",
-     "lv": 174,
-     "date": "28 November 2026 (05:00)",
-     "unjustified": false
-    },
-    {
-     "victim": "Jenayk Beretta",
-     "lv": 136,
-     "date": "28 November 2026 (04:43)",
-     "unjustified": false
-    },
-    {
-     "victim": "Sdds Ricky",
-     "lv": 78,
-     "date": "26 October 2026 (05:03)",
-     "unjustified": true
-    },
-    {
-     "victim": "Chizzum",
-     "lv": 60,
-     "date": "23 October 2026 (05:16)",
-     "unjustified": false
-    },
-    {
-     "victim": "Sephiroth",
-     "lv": 170,
-     "date": "23 November 2026 (23:40)",
-     "unjustified": false
-    },
-    {
-     "victim": "Eatron",
-     "lv": 95,
-     "date": "23 November 2026 (06:56)",
-     "unjustified": false
-    },
-    {
-     "victim": "Veyr",
-     "lv": 18,
-     "date": "22 October 2026 (18:23)",
-     "unjustified": false
-    },
-    {
-     "victim": "La Meera Verga",
-     "lv": 154,
-     "date": "22 November 2026 (04:42)",
-     "unjustified": false
-    },
-    {
-     "victim": "Eatron",
-     "lv": 96,
-     "date": "22 November 2026 (01:02)",
-     "unjustified": false
-    },
-    {
-     "victim": "El Mojitoforever",
-     "lv": 38,
-     "date": "21 October 2026 (05:32)",
-     "unjustified": false
-    },
-    {
-     "victim": "Du Neida",
-     "lv": 25,
-     "date": "21 October 2026 (05:31)",
-     "unjustified": false
-    },
-    {
-     "victim": "Bet Motinha",
-     "lv": 27,
-     "date": "21 October 2026 (05:31)",
-     "unjustified": false
-    },
-    {
-     "victim": "Internet Explorer",
-     "lv": 29,
-     "date": "21 October 2026 (05:30)",
-     "unjustified": false
-    },
-    {
-     "victim": "Plixua",
-     "lv": 142,
-     "date": "21 November 2026 (05:16)",
-     "unjustified": false
-    },
-    {
-     "victim": "Bet Trickzera",
-     "lv": 41,
-     "date": "17 October 2026 (03:15)",
-     "unjustified": true
-    },
-    {
-     "victim": "Random",
-     "lv": 45,
-     "date": "16 October 2026 (10:15)",
-     "unjustified": true
-    },
-    {
-     "victim": "El Mariskero",
-     "lv": 31,
-     "date": "16 October 2026 (07:10)",
-     "unjustified": false
-    },
-    {
-     "victim": "Netorox",
-     "lv": 122,
-     "date": "15 November 2026 (23:28)",
-     "unjustified": false
-    },
-    {
-     "victim": "Kkk",
-     "lv": 110,
-     "date": "15 November 2026 (23:25)",
-     "unjustified": true
-    },
-    {
-     "victim": "Random",
-     "lv": 39,
-     "date": "13 October 2026 (09:11)",
-     "unjustified": true
-    },
-    {
-     "victim": "Jakk",
-     "lv": 66,
-     "date": "13 November 2026 (21:53)",
-     "unjustified": true
-    },
-    {
-     "victim": "Ghyz",
-     "lv": 114,
-     "date": "13 November 2026 (06:03)",
-     "unjustified": false
-    },
-    {
-     "victim": "Alkueterete",
-     "lv": 68,
-     "date": "11 November 2026 (02:05)",
-     "unjustified": false
-    },
-    {
-     "victim": "Inri",
-     "lv": 90,
-     "date": "05 November 2026 (05:03)",
-     "unjustified": false
-    },
-    {
-     "victim": "Broko",
-     "lv": 79,
-     "date": "03 November 2026 (05:08)",
-     "unjustified": false
-    },
-    {
-     "victim": "Mitsurugi",
-     "lv": 63,
-     "date": "01 November 2026 (18:27)",
-     "unjustified": false
-    }
-   ]
-  },
-  "Paiitaon": {
-   "name": "Paiitaon",
-   "level": 214,
-   "vocation": "Royal Paladin",
-   "residence": "Ankrahmun",
-   "last_login": "30 November 2026 (22:15)",
-   "times_died_pvp": 5,
-   "kills": 28,
-   "unjustified": 1,
-   "justified": 27,
-   "avg_victim_level": 157.6,
-   "level_gap": 56.4,
-   "danger_score": 59.0,
-   "class": "Occasional PK",
-   "victims": [
-    {
-     "victim": "Wiiliex",
-     "lv": 141,
-     "date": "30 November 2026 (20:53)",
-     "unjustified": false
-    },
-    {
-     "victim": "Tempo Esteban",
-     "lv": 156,
-     "date": "30 November 2026 (20:52)",
-     "unjustified": false
-    },
-    {
-     "victim": "Pepox",
-     "lv": 124,
-     "date": "30 November 2026 (20:48)",
-     "unjustified": false
-    },
-    {
-     "victim": "Boss Malovita",
-     "lv": 224,
-     "date": "30 November 2026 (20:42)",
-     "unjustified": false
-    },
-    {
-     "victim": "Maymort Amagerius",
-     "lv": 175,
-     "date": "30 November 2026 (20:38)",
-     "unjustified": false
-    },
-    {
-     "victim": "Boss Malovita",
-     "lv": 225,
-     "date": "30 November 2026 (20:28)",
-     "unjustified": false
-    },
-    {
-     "victim": "Tempo Esteban",
-     "lv": 158,
-     "date": "30 November 2026 (20:27)",
-     "unjustified": false
-    },
-    {
-     "victim": "Tempo Esteban",
-     "lv": 159,
-     "date": "30 November 2026 (20:26)",
-     "unjustified": false
-    },
-    {
-     "victim": "Pepox",
-     "lv": 127,
-     "date": "30 November 2026 (20:25)",
-     "unjustified": false
-    },
-    {
-     "victim": "Whereis Joee",
-     "lv": 162,
-     "date": "30 November 2026 (20:23)",
-     "unjustified": false
-    },
-    {
-     "victim": "Boss Malovita",
-     "lv": 226,
-     "date": "30 November 2026 (20:09)",
-     "unjustified": false
-    },
-    {
-     "victim": "King Dady",
-     "lv": 202,
-     "date": "30 November 2026 (20:09)",
-     "unjustified": false
-    },
-    {
-     "victim": "Whereis Joee",
-     "lv": 163,
-     "date": "30 November 2026 (20:03)",
-     "unjustified": false
-    },
-    {
-     "victim": "Whereis Joee",
-     "lv": 164,
-     "date": "30 November 2026 (19:53)",
-     "unjustified": false
-    },
-    {
-     "victim": "Kattzy",
-     "lv": 146,
-     "date": "30 November 2026 (01:35)",
-     "unjustified": false
-    },
-    {
-     "victim": "King Dady",
-     "lv": 204,
-     "date": "30 November 2026 (01:27)",
-     "unjustified": false
-    },
-    {
-     "victim": "Kattzy",
-     "lv": 147,
-     "date": "30 November 2026 (01:22)",
-     "unjustified": false
-    },
-    {
-     "victim": "Pepox",
-     "lv": 127,
-     "date": "30 November 2026 (01:22)",
-     "unjustified": false
-    },
-    {
-     "victim": "Deckers",
-     "lv": 137,
-     "date": "30 November 2026 (00:53)",
-     "unjustified": false
-    },
-    {
-     "victim": "Kattzy",
-     "lv": 147,
-     "date": "28 November 2026 (04:58)",
-     "unjustified": false
-    },
-    {
-     "victim": "Andyzawel",
-     "lv": 205,
-     "date": "27 November 2026 (19:50)",
-     "unjustified": false
-    },
-    {
-     "victim": "Scream",
-     "lv": 162,
-     "date": "26 November 2026 (07:07)",
-     "unjustified": false
-    },
-    {
-     "victim": "Seya",
-     "lv": 169,
-     "date": "26 November 2026 (06:59)",
-     "unjustified": false
-    },
-    {
-     "victim": "Sephiroth",
-     "lv": 170,
-     "date": "23 November 2026 (23:40)",
-     "unjustified": false
-    },
-    {
-     "victim": "Creepy Nuggett",
-     "lv": 137,
-     "date": "23 November 2026 (07:02)",
-     "unjustified": false
-    },
-    {
-     "victim": "Ghyz",
-     "lv": 122,
-     "date": "18 November 2026 (21:58)",
-     "unjustified": false
-    },
-    {
-     "victim": "Only Nobs",
-     "lv": 72,
-     "date": "18 November 2026 (03:52)",
-     "unjustified": true
-    },
-    {
-     "victim": "Alkueterete",
-     "lv": 63,
-     "date": "18 November 2026 (03:46)",
-     "unjustified": false
-    }
-   ]
-  },
-  "Manowar": {
-   "name": "Manowar",
-   "level": 185,
-   "vocation": "Elite Knight",
-   "residence": "Nivarya",
-   "last_login": "30 November 2026 (22:14)",
-   "times_died_pvp": 4,
-   "kills": 27,
-   "unjustified": 4,
-   "justified": 23,
-   "avg_victim_level": 93.1,
-   "level_gap": 91.9,
-   "danger_score": 92.0,
-   "class": "PK / Assassin",
-   "victims": [
-    {
-     "victim": "Whereis Joee",
-     "lv": 161,
-     "date": "30 November 2026 (20:48)",
-     "unjustified": false
-    },
-    {
-     "victim": "Pepox",
-     "lv": 127,
-     "date": "30 November 2026 (20:43)",
-     "unjustified": false
-    },
-    {
-     "victim": "Tempo Esteban",
-     "lv": 158,
-     "date": "30 November 2026 (20:27)",
-     "unjustified": false
-    },
-    {
-     "victim": "Pepox",
-     "lv": 127,
-     "date": "30 November 2026 (20:25)",
-     "unjustified": false
-    },
-    {
-     "victim": "Beneck",
-     "lv": 53,
-     "date": "29 October 2026 (07:30)",
-     "unjustified": false
-    },
-    {
-     "victim": "Mitsurugi",
-     "lv": 60,
-     "date": "29 October 2026 (07:14)",
-     "unjustified": false
-    },
-    {
-     "victim": "Maymort Amagerius",
-     "lv": 174,
-     "date": "28 November 2026 (05:00)",
-     "unjustified": false
-    },
-    {
-     "victim": "Kattzy",
-     "lv": 147,
-     "date": "28 November 2026 (04:58)",
-     "unjustified": false
-    },
-    {
-     "victim": "Scream",
-     "lv": 163,
-     "date": "27 November 2026 (19:46)",
-     "unjustified": false
-    },
-    {
-     "victim": "Patient",
-     "lv": 112,
-     "date": "26 November 2026 (07:16)",
-     "unjustified": false
-    },
-    {
-     "victim": "Fatia Gorda",
-     "lv": 50,
-     "date": "24 October 2026 (07:25)",
-     "unjustified": false
-    },
-    {
-     "victim": "Andyzawel",
-     "lv": 201,
-     "date": "24 November 2026 (00:09)",
-     "unjustified": false
-    },
-    {
-     "victim": "Chizzum",
-     "lv": 57,
-     "date": "23 October 2026 (05:19)",
-     "unjustified": false
-    },
-    {
-     "victim": "Chizzum",
-     "lv": 60,
-     "date": "23 October 2026 (05:16)",
-     "unjustified": false
-    },
-    {
-     "victim": "Andyzawel",
-     "lv": 197,
-     "date": "22 November 2026 (05:45)",
-     "unjustified": false
-    },
-    {
-     "victim": "Eatron",
-     "lv": 96,
-     "date": "22 November 2026 (01:02)",
-     "unjustified": false
-    },
-    {
-     "victim": "Shaddai",
-     "lv": 53,
-     "date": "20 October 2026 (04:44)",
-     "unjustified": true
-    },
-    {
-     "victim": "Shaddai",
-     "lv": 55,
-     "date": "20 October 2026 (04:39)",
-     "unjustified": false
-    },
-    {
-     "victim": "Wickeed",
-     "lv": 48,
-     "date": "19 October 2026 (17:07)",
-     "unjustified": true
-    },
-    {
-     "victim": "Voidrex",
-     "lv": 8,
-     "date": "19 October 2026 (04:11)",
-     "unjustified": false
-    },
-    {
-     "victim": "Visajelemor",
-     "lv": 60,
-     "date": "18 November 2026 (03:42)",
-     "unjustified": false
-    },
-    {
-     "victim": "The Sunami",
-     "lv": 51,
-     "date": "16 October 2026 (11:47)",
-     "unjustified": true
-    },
-    {
-     "victim": "Broko",
-     "lv": 80,
-     "date": "15 November 2026 (23:18)",
-     "unjustified": false
-    },
-    {
-     "victim": "Random",
-     "lv": 39,
-     "date": "13 October 2026 (09:11)",
-     "unjustified": true
-    },
-    {
-     "victim": "Essedezada Ue",
-     "lv": 29,
-     "date": "13 October 2026 (02:36)",
-     "unjustified": false
-    },
-    {
-     "victim": "Joaozin",
-     "lv": 69,
-     "date": "11 November 2026 (19:09)",
-     "unjustified": false
-    },
-    {
-     "victim": "Broko",
-     "lv": 79,
-     "date": "09 November 2026 (19:30)",
-     "unjustified": false
-    }
-   ]
-  },
-  "Dubiii": {
-   "name": "Dubiii",
-   "level": 192,
-   "vocation": "Royal Paladin",
-   "residence": "Ankrahmun",
-   "last_login": "30 November 2026 (23:12)",
-   "times_died_pvp": 5,
-   "kills": 25,
-   "unjustified": 0,
-   "justified": 25,
-   "avg_victim_level": 133.7,
-   "level_gap": 58.3,
-   "danger_score": 37.5,
-   "class": "Guild-war / justified",
-   "victims": [
-    {
-     "victim": "Clapped Your Ass",
-     "lv": 166,
-     "date": "30 November 2026 (20:48)",
-     "unjustified": false
-    },
-    {
-     "victim": "Whereis Joee",
-     "lv": 161,
-     "date": "30 November 2026 (20:48)",
-     "unjustified": false
-    },
-    {
-     "victim": "Pepox",
-     "lv": 127,
-     "date": "30 November 2026 (20:43)",
-     "unjustified": false
-    },
-    {
-     "victim": "Tempo Esteban",
-     "lv": 158,
-     "date": "30 November 2026 (20:41)",
-     "unjustified": false
-    },
-    {
-     "victim": "Whereis Joee",
-     "lv": 162,
-     "date": "30 November 2026 (20:41)",
-     "unjustified": false
-    },
-    {
-     "victim": "Olise Forever",
-     "lv": 145,
-     "date": "30 November 2026 (20:12)",
-     "unjustified": false
-    },
-    {
-     "victim": "Boss Malovita",
-     "lv": 226,
-     "date": "30 November 2026 (20:09)",
-     "unjustified": false
-    },
-    {
-     "victim": "King Dady",
-     "lv": 202,
-     "date": "30 November 2026 (20:09)",
-     "unjustified": false
-    },
-    {
-     "victim": "Whereis Joee",
-     "lv": 163,
-     "date": "30 November 2026 (20:03)",
-     "unjustified": false
-    },
-    {
-     "victim": "Kattzy",
-     "lv": 146,
-     "date": "30 November 2026 (01:35)",
-     "unjustified": false
-    },
-    {
-     "victim": "Kattzy",
-     "lv": 147,
-     "date": "30 November 2026 (01:22)",
-     "unjustified": false
-    },
-    {
-     "victim": "Deckers",
-     "lv": 137,
-     "date": "30 November 2026 (00:53)",
-     "unjustified": false
-    },
-    {
-     "victim": "Beneck",
-     "lv": 57,
-     "date": "28 October 2026 (03:05)",
-     "unjustified": false
-    },
-    {
-     "victim": "Boss Malovita",
-     "lv": 215,
-     "date": "27 November 2026 (19:47)",
-     "unjustified": false
-    },
-    {
-     "victim": "Chizzum",
-     "lv": 56,
-     "date": "24 October 2026 (06:51)",
-     "unjustified": false
-    },
-    {
-     "victim": "Paladink",
-     "lv": 138,
-     "date": "24 November 2026 (17:46)",
-     "unjustified": false
-    },
-    {
-     "victim": "Paladink",
-     "lv": 137,
-     "date": "24 November 2026 (00:10)",
-     "unjustified": false
-    },
-    {
-     "victim": "Eatron",
-     "lv": 95,
-     "date": "23 November 2026 (06:56)",
-     "unjustified": false
-    },
-    {
-     "victim": "Andyzawel",
-     "lv": 197,
-     "date": "22 November 2026 (05:45)",
-     "unjustified": false
-    },
-    {
-     "victim": "Alkueterete",
-     "lv": 66,
-     "date": "17 November 2026 (04:44)",
-     "unjustified": false
-    },
-    {
-     "victim": "Netorox",
-     "lv": 123,
-     "date": "15 November 2026 (21:52)",
-     "unjustified": false
-    },
-    {
-     "victim": "Visajelemor",
-     "lv": 61,
-     "date": "11 November 2026 (18:33)",
-     "unjustified": false
-    },
-    {
-     "victim": "Kkk",
-     "lv": 106,
-     "date": "09 November 2026 (19:55)",
-     "unjustified": false
-    },
-    {
-     "victim": "Broko",
-     "lv": 79,
-     "date": "03 November 2026 (05:08)",
-     "unjustified": false
-    },
-    {
-     "victim": "Ethan Pump",
-     "lv": 72,
-     "date": "02 November 2026 (18:08)",
-     "unjustified": false
     }
    ]
   },
@@ -3377,9 +2523,9 @@
   "Taptap Screen": {
    "name": "Taptap Screen",
    "level": 80,
-   "vocation": "Master Sorcerer",
+   "vocation": "Sorcerer",
    "residence": "Thais",
-   "last_login": "17 November 2026 (18:35)",
+   "last_login": "03 December 2026 (03:04)",
    "times_died_pvp": 2,
    "kills": 8,
    "unjustified": 2,
@@ -3474,19 +2620,144 @@
     }
    ]
   },
+  "La Meera Verga": {
+   "name": "La Meera Verga",
+   "level": 166,
+   "vocation": "Master Sorcerer",
+   "residence": "Thais",
+   "last_login": "03 December 2026 (02:47)",
+   "times_died_pvp": 3,
+   "kills": 18,
+   "unjustified": 6,
+   "justified": 12,
+   "avg_victim_level": 87.8,
+   "level_gap": 78.2,
+   "danger_score": 96.8,
+   "class": "PK / Serial",
+   "victims": [
+    {
+     "victim": "Karsek",
+     "lv": 85,
+     "date": "29 October 2026 (01:33)",
+     "unjustified": true
+    },
+    {
+     "victim": "Ek Malandroso",
+     "lv": 81,
+     "date": "24 November 2026 (02:07)",
+     "unjustified": true
+    },
+    {
+     "victim": "Jenayk",
+     "lv": 103,
+     "date": "20 November 2026 (01:46)",
+     "unjustified": false
+    },
+    {
+     "victim": "Boss Jerusky",
+     "lv": 105,
+     "date": "16 November 2026 (16:49)",
+     "unjustified": false
+    },
+    {
+     "victim": "Jenayk",
+     "lv": 103,
+     "date": "16 November 2026 (13:15)",
+     "unjustified": false
+    },
+    {
+     "victim": "Artair",
+     "lv": 55,
+     "date": "13 October 2026 (05:20)",
+     "unjustified": true
+    },
+    {
+     "victim": "Toy",
+     "lv": 74,
+     "date": "10 November 2026 (17:12)",
+     "unjustified": true
+    },
+    {
+     "victim": "Friito Outlaw",
+     "lv": 27,
+     "date": "09 October 2026 (18:38)",
+     "unjustified": false
+    },
+    {
+     "victim": "Envyus",
+     "lv": 20,
+     "date": "07 October 2026 (22:27)",
+     "unjustified": false
+    },
+    {
+     "victim": "Hypnos",
+     "lv": 8,
+     "date": "06 October 2026 (00:44)",
+     "unjustified": false
+    },
+    {
+     "victim": "Politrox",
+     "lv": 76,
+     "date": "05 November 2026 (05:43)",
+     "unjustified": false
+    },
+    {
+     "victim": "Eduar Massacre",
+     "lv": 73,
+     "date": "03 November 2026 (05:10)",
+     "unjustified": false
+    },
+    {
+     "victim": "Kiiluaa",
+     "lv": 93,
+     "date": "03 November 2026 (03:25)",
+     "unjustified": true
+    },
+    {
+     "victim": "Jayjada Maoleve",
+     "lv": 80,
+     "date": "03 November 2026 (03:19)",
+     "unjustified": true
+    },
+    {
+     "victim": "Yadiiman",
+     "lv": 75,
+     "date": "02 November 2026 (01:10)",
+     "unjustified": false
+    },
+    {
+     "victim": "Arahas Storm",
+     "lv": 147,
+     "date": "02 December 2026 (05:25)",
+     "unjustified": false
+    },
+    {
+     "victim": "Dacore",
+     "lv": 162,
+     "date": "02 December 2026 (04:56)",
+     "unjustified": false
+    },
+    {
+     "victim": "Paiitaon",
+     "lv": 214,
+     "date": "01 December 2026 (01:59)",
+     "unjustified": false
+    }
+   ]
+  },
   "King Dady": {
    "name": "King Dady",
-   "level": 204,
+   "level": 205,
    "vocation": "Master Sorcerer",
    "residence": "Ankrahmun",
-   "last_login": "30 November 2026 (20:09)",
+   "last_login": "07 December 2026 (02:28)",
    "times_died_pvp": 5,
-   "kills": 48,
-   "unjustified": 7,
-   "justified": 41,
-   "avg_victim_level": 130.7,
-   "level_gap": 73.3,
-   "danger_score": 151.2,
+   "kills": 45,
+   "unjustified": 8,
+   "justified": 37,
+   "avg_victim_level": 130.0,
+   "level_gap": 75.0,
+   "danger_score": 156.9,
    "class": "PK / Serial",
    "victims": [
     {
@@ -3604,21 +2875,9 @@
      "unjustified": false
     },
     {
-     "victim": "Sm Denuaj",
-     "lv": 136,
-     "date": "28 November 2026 (20:24)",
-     "unjustified": false
-    },
-    {
      "victim": "La Tierra Return",
      "lv": 116,
      "date": "28 November 2026 (15:11)",
-     "unjustified": false
-    },
-    {
-     "victim": "Paiitaon",
-     "lv": 204,
-     "date": "28 November 2026 (05:25)",
      "unjustified": false
     },
     {
@@ -3628,7 +2887,7 @@
      "unjustified": false
     },
     {
-     "victim": "Manowar",
+     "victim": "Don Fresh",
      "lv": 174,
      "date": "28 November 2026 (05:20)",
      "unjustified": false
@@ -3640,21 +2899,9 @@
      "unjustified": false
     },
     {
-     "victim": "Jcollsz",
-     "lv": 182,
-     "date": "28 November 2026 (04:58)",
-     "unjustified": false
-    },
-    {
      "victim": "Lil Jojo Bdk",
      "lv": 139,
      "date": "28 November 2026 (04:58)",
-     "unjustified": false
-    },
-    {
-     "victim": "Deckers",
-     "lv": 139,
-     "date": "28 November 2026 (04:56)",
      "unjustified": false
     },
     {
@@ -3676,12 +2923,6 @@
      "unjustified": false
     },
     {
-     "victim": "Manowar",
-     "lv": 168,
-     "date": "26 November 2026 (07:09)",
-     "unjustified": false
-    },
-    {
      "victim": "Cid Highwind",
      "lv": 162,
      "date": "25 November 2026 (23:22)",
@@ -3700,12 +2941,6 @@
      "unjustified": true
     },
     {
-     "victim": "Dacore",
-     "lv": 158,
-     "date": "23 November 2026 (07:34)",
-     "unjustified": false
-    },
-    {
      "victim": "Austin Isback",
      "lv": 95,
      "date": "23 November 2026 (07:22)",
@@ -3722,12 +2957,6 @@
      "lv": 137,
      "date": "23 November 2026 (06:09)",
      "unjustified": true
-    },
-    {
-     "victim": "Jenayk Beretta",
-     "lv": 125,
-     "date": "22 November 2026 (05:38)",
-     "unjustified": false
     },
     {
      "victim": "La Meera Verga",
@@ -3776,6 +3005,30 @@
      "lv": 85,
      "date": "02 November 2026 (01:13)",
      "unjustified": false
+    },
+    {
+     "victim": "Phyzter",
+     "lv": 177,
+     "date": "02 December 2026 (05:28)",
+     "unjustified": false
+    },
+    {
+     "victim": "Jcollsz",
+     "lv": 202,
+     "date": "02 December 2026 (05:27)",
+     "unjustified": false
+    },
+    {
+     "victim": "Jcollsz",
+     "lv": 203,
+     "date": "02 December 2026 (05:20)",
+     "unjustified": false
+    },
+    {
+     "victim": "Cket",
+     "lv": 108,
+     "date": "02 December 2026 (05:16)",
+     "unjustified": true
     }
    ]
   },
@@ -3807,7 +3060,7 @@
    "level": 70,
    "vocation": "Paladin",
    "residence": "Venore",
-   "last_login": "30 November 2026 (21:58)",
+   "last_login": "03 December 2026 (02:37)",
    "times_died_pvp": 5,
    "kills": 7,
    "unjustified": 2,
@@ -3863,17 +3116,17 @@
   },
   "Olise Forever": {
    "name": "Olise Forever",
-   "level": 144,
+   "level": 143,
    "vocation": "Elite Knight",
    "residence": "Ankrahmun",
-   "last_login": "30 November 2026 (20:12)",
+   "last_login": "02 December 2026 (22:33)",
    "times_died_pvp": 5,
    "kills": 3,
    "unjustified": 2,
    "justified": 1,
    "avg_victim_level": 82.7,
-   "level_gap": 61.3,
-   "danger_score": 32.2,
+   "level_gap": 60.3,
+   "danger_score": 32.0,
    "class": "PK / Assassin",
    "victims": [
     {
@@ -3898,17 +3151,17 @@
   },
   "Pepox": {
    "name": "Pepox",
-   "level": 123,
+   "level": 125,
    "vocation": "Master Sorcerer",
    "residence": "Venore",
-   "last_login": "30 November 2026 (20:48)",
+   "last_login": "07 December 2026 (10:27)",
    "times_died_pvp": 5,
    "kills": 9,
    "unjustified": 4,
    "justified": 5,
-   "avg_victim_level": 90.9,
-   "level_gap": 32.1,
-   "danger_score": 57.5,
+   "avg_victim_level": 99.2,
+   "level_gap": 25.8,
+   "danger_score": 56.7,
    "class": "PK / Assassin",
    "victims": [
     {
@@ -3927,12 +3180,6 @@
      "victim": "Itachii",
      "lv": 112,
      "date": "23 November 2026 (06:05)",
-     "unjustified": true
-    },
-    {
-     "victim": "Poseidon",
-     "lv": 33,
-     "date": "16 November 2026 (19:27)",
      "unjustified": true
     },
     {
@@ -3964,113 +3211,12 @@
      "lv": 71,
      "date": "03 November 2026 (05:08)",
      "unjustified": false
-    }
-   ]
-  },
-  "La Meera Verga": {
-   "name": "La Meera Verga",
-   "level": 165,
-   "vocation": "Master Sorcerer",
-   "residence": "Thais",
-   "last_login": "30 November 2026 (22:17)",
-   "times_died_pvp": 3,
-   "kills": 15,
-   "unjustified": 6,
-   "justified": 9,
-   "avg_victim_level": 70.5,
-   "level_gap": 94.5,
-   "danger_score": 94.3,
-   "class": "PK / Serial",
-   "victims": [
+    },
     {
-     "victim": "Karsek",
-     "lv": 85,
-     "date": "29 October 2026 (01:33)",
+     "victim": "Cket",
+     "lv": 108,
+     "date": "02 December 2026 (05:16)",
      "unjustified": true
-    },
-    {
-     "victim": "Ek Malandroso",
-     "lv": 81,
-     "date": "24 November 2026 (02:07)",
-     "unjustified": true
-    },
-    {
-     "victim": "Jenayk",
-     "lv": 103,
-     "date": "20 November 2026 (01:46)",
-     "unjustified": false
-    },
-    {
-     "victim": "Boss Jerusky",
-     "lv": 105,
-     "date": "16 November 2026 (16:49)",
-     "unjustified": false
-    },
-    {
-     "victim": "Jenayk",
-     "lv": 103,
-     "date": "16 November 2026 (13:15)",
-     "unjustified": false
-    },
-    {
-     "victim": "Artair",
-     "lv": 55,
-     "date": "13 October 2026 (05:20)",
-     "unjustified": true
-    },
-    {
-     "victim": "Toy",
-     "lv": 74,
-     "date": "10 November 2026 (17:12)",
-     "unjustified": true
-    },
-    {
-     "victim": "Friito Outlaw",
-     "lv": 27,
-     "date": "09 October 2026 (18:38)",
-     "unjustified": false
-    },
-    {
-     "victim": "Envyus",
-     "lv": 20,
-     "date": "07 October 2026 (22:27)",
-     "unjustified": false
-    },
-    {
-     "victim": "Hypnos",
-     "lv": 8,
-     "date": "06 October 2026 (00:44)",
-     "unjustified": false
-    },
-    {
-     "victim": "Politrox",
-     "lv": 76,
-     "date": "05 November 2026 (05:43)",
-     "unjustified": false
-    },
-    {
-     "victim": "Eduar Massacre",
-     "lv": 73,
-     "date": "03 November 2026 (05:10)",
-     "unjustified": false
-    },
-    {
-     "victim": "Kiiluaa",
-     "lv": 93,
-     "date": "03 November 2026 (03:25)",
-     "unjustified": true
-    },
-    {
-     "victim": "Jayjada Maoleve",
-     "lv": 80,
-     "date": "03 November 2026 (03:19)",
-     "unjustified": true
-    },
-    {
-     "victim": "Yadiiman",
-     "lv": 75,
-     "date": "02 November 2026 (01:10)",
-     "unjustified": false
     }
    ]
   },
@@ -4110,12 +3256,12 @@
    "residence": "Ankrahmun",
    "last_login": "25 November 2026 (18:43)",
    "times_died_pvp": 4,
-   "kills": 7,
+   "kills": 6,
    "unjustified": 1,
-   "justified": 6,
-   "avg_victim_level": 108.1,
-   "level_gap": 51.9,
-   "danger_score": 27.0,
+   "justified": 5,
+   "avg_victim_level": 103.0,
+   "level_gap": 57.0,
+   "danger_score": 26.1,
    "class": "Occasional PK",
    "victims": [
     {
@@ -4129,12 +3275,6 @@
      "lv": 102,
      "date": "22 July 2026 (22:28)",
      "unjustified": true
-    },
-    {
-     "victim": "The Best Mandrak",
-     "lv": 139,
-     "date": "19 November 2026 (19:08)",
-     "unjustified": false
     },
     {
      "victim": "Emmanuel",
@@ -4167,7 +3307,7 @@
    "level": 81,
    "vocation": "Master Sorcerer",
    "residence": "Thais",
-   "last_login": "30 November 2026 (23:05)",
+   "last_login": "02 December 2026 (17:19)",
    "times_died_pvp": 5,
    "kills": 5,
    "unjustified": 3,
@@ -4214,14 +3354,14 @@
    "level": 135,
    "vocation": "Royal Paladin",
    "residence": "Thais",
-   "last_login": "30 November 2026 (20:27)",
+   "last_login": "02 December 2026 (05:58)",
    "times_died_pvp": 5,
-   "kills": 11,
+   "kills": 12,
    "unjustified": 4,
-   "justified": 7,
-   "avg_victim_level": 52.1,
-   "level_gap": 82.9,
-   "danger_score": 66.9,
+   "justified": 8,
+   "avg_victim_level": 65.6,
+   "level_gap": 69.4,
+   "danger_score": 66.7,
    "class": "PK / Assassin",
    "victims": [
     {
@@ -4289,6 +3429,12 @@
      "lv": 50,
      "date": "02 November 2026 (05:17)",
      "unjustified": true
+    },
+    {
+     "victim": "Paiitaon",
+     "lv": 214,
+     "date": "01 December 2026 (01:59)",
+     "unjustified": false
     }
    ]
   },
@@ -4297,15 +3443,15 @@
    "level": 102,
    "vocation": "Royal Paladin",
    "residence": "Carlin",
-   "last_login": "28 November 2026 (02:13)",
+   "last_login": "02 December 2026 (20:05)",
    "times_died_pvp": 4,
-   "kills": 10,
-   "unjustified": 5,
+   "kills": 9,
+   "unjustified": 4,
    "justified": 5,
-   "avg_victim_level": 60.2,
-   "level_gap": 41.8,
-   "danger_score": 70.2,
-   "class": "PK / Serial",
+   "avg_victim_level": 63.2,
+   "level_gap": 38.8,
+   "danger_score": 58.4,
+   "class": "PK / Assassin",
    "victims": [
     {
      "victim": "Taptap Screen",
@@ -4338,12 +3484,6 @@
      "unjustified": false
     },
     {
-     "victim": "Poseidon",
-     "lv": 33,
-     "date": "16 November 2026 (19:27)",
-     "unjustified": true
-    },
-    {
      "victim": "Royal Kudev",
      "lv": 78,
      "date": "09 November 2026 (06:19)",
@@ -4371,17 +3511,17 @@
   },
   "Kkk": {
    "name": "Kkk",
-   "level": 108,
+   "level": 107,
    "vocation": "Royal Paladin",
    "residence": "Thais",
-   "last_login": "24 November 2026 (10:25)",
+   "last_login": "03 December 2026 (00:35)",
    "times_died_pvp": 4,
    "kills": 9,
    "unjustified": 3,
    "justified": 6,
    "avg_victim_level": 67.3,
-   "level_gap": 40.7,
-   "danger_score": 48.6,
+   "level_gap": 39.7,
+   "danger_score": 48.5,
    "class": "PK / Assassin",
    "victims": [
     {
@@ -4445,7 +3585,7 @@
    "level": 23,
    "vocation": "Druid",
    "residence": "Carlin",
-   "last_login": "23 November 2026 (05:17)",
+   "last_login": "02 December 2026 (05:45)",
    "times_died_pvp": 2,
    "kills": 6,
    "unjustified": 6,
@@ -4710,7 +3850,7 @@
    "level": 86,
    "vocation": "Elder Druid",
    "residence": "Carlin",
-   "last_login": "22 November 2026 (09:37)",
+   "last_login": "02 December 2026 (21:36)",
    "times_died_pvp": 0,
    "kills": 3,
    "unjustified": 1,
@@ -4763,6 +3903,167 @@
     }
    ]
   },
+  "Don Fresh": {
+   "name": "Don Fresh",
+   "level": 196,
+   "vocation": "Elite Knight",
+   "residence": "Nivarya",
+   "last_login": "07 December 2026 (16:15)",
+   "times_died_pvp": 3,
+   "kills": 24,
+   "unjustified": 5,
+   "justified": 19,
+   "avg_victim_level": 78.5,
+   "level_gap": 117.5,
+   "danger_score": 100.7,
+   "class": "PK / Serial",
+   "victims": [
+    {
+     "victim": "Whereis Joee",
+     "lv": 161,
+     "date": "30 November 2026 (20:48)",
+     "unjustified": false
+    },
+    {
+     "victim": "Pepox",
+     "lv": 127,
+     "date": "30 November 2026 (20:43)",
+     "unjustified": false
+    },
+    {
+     "victim": "Pepox",
+     "lv": 127,
+     "date": "30 November 2026 (20:25)",
+     "unjustified": false
+    },
+    {
+     "victim": "Beneck",
+     "lv": 53,
+     "date": "29 October 2026 (07:30)",
+     "unjustified": false
+    },
+    {
+     "victim": "Mitsurugi",
+     "lv": 60,
+     "date": "29 October 2026 (07:14)",
+     "unjustified": false
+    },
+    {
+     "victim": "Scream",
+     "lv": 163,
+     "date": "27 November 2026 (19:46)",
+     "unjustified": false
+    },
+    {
+     "victim": "Patient",
+     "lv": 112,
+     "date": "26 November 2026 (07:16)",
+     "unjustified": false
+    },
+    {
+     "victim": "Fatia Gorda",
+     "lv": 50,
+     "date": "24 October 2026 (07:25)",
+     "unjustified": false
+    },
+    {
+     "victim": "Chizzum",
+     "lv": 57,
+     "date": "23 October 2026 (05:19)",
+     "unjustified": false
+    },
+    {
+     "victim": "Chizzum",
+     "lv": 60,
+     "date": "23 October 2026 (05:16)",
+     "unjustified": false
+    },
+    {
+     "victim": "Eatron",
+     "lv": 96,
+     "date": "22 November 2026 (01:02)",
+     "unjustified": false
+    },
+    {
+     "victim": "Shaddai",
+     "lv": 53,
+     "date": "20 October 2026 (04:44)",
+     "unjustified": true
+    },
+    {
+     "victim": "Shaddai",
+     "lv": 55,
+     "date": "20 October 2026 (04:39)",
+     "unjustified": false
+    },
+    {
+     "victim": "Wickeed",
+     "lv": 48,
+     "date": "19 October 2026 (17:07)",
+     "unjustified": true
+    },
+    {
+     "victim": "Voidrex",
+     "lv": 8,
+     "date": "19 October 2026 (04:11)",
+     "unjustified": false
+    },
+    {
+     "victim": "Visajelemor",
+     "lv": 60,
+     "date": "18 November 2026 (03:42)",
+     "unjustified": false
+    },
+    {
+     "victim": "The Sunami",
+     "lv": 51,
+     "date": "16 October 2026 (11:47)",
+     "unjustified": true
+    },
+    {
+     "victim": "Broko",
+     "lv": 80,
+     "date": "15 November 2026 (23:18)",
+     "unjustified": false
+    },
+    {
+     "victim": "Random",
+     "lv": 39,
+     "date": "13 October 2026 (09:11)",
+     "unjustified": true
+    },
+    {
+     "victim": "Essedezada Ue",
+     "lv": 29,
+     "date": "13 October 2026 (02:36)",
+     "unjustified": false
+    },
+    {
+     "victim": "Joaozin",
+     "lv": 69,
+     "date": "11 November 2026 (19:09)",
+     "unjustified": false
+    },
+    {
+     "victim": "Broko",
+     "lv": 79,
+     "date": "09 November 2026 (19:30)",
+     "unjustified": false
+    },
+    {
+     "victim": "Pepox",
+     "lv": 125,
+     "date": "02 December 2026 (05:18)",
+     "unjustified": false
+    },
+    {
+     "victim": "Netorox",
+     "lv": 121,
+     "date": "02 December 2026 (05:04)",
+     "unjustified": true
+    }
+   ]
+  },
   "Yadiiman": {
    "name": "Yadiiman",
    "level": 71,
@@ -4800,17 +4101,17 @@
   },
   "Dacore": {
    "name": "Dacore",
-   "level": 162,
-   "vocation": "Royal Paladin",
-   "residence": "Ankrahmun",
-   "last_login": "30 November 2026 (22:54)",
+   "level": 161,
+   "vocation": "Paladin",
+   "residence": "Thais",
+   "last_login": "07 December 2026 (10:28)",
    "times_died_pvp": 5,
-   "kills": 19,
+   "kills": 17,
    "unjustified": 5,
-   "justified": 14,
-   "avg_victim_level": 89.9,
-   "level_gap": 72.1,
-   "danger_score": 87.5,
+   "justified": 12,
+   "avg_victim_level": 82.4,
+   "level_gap": 78.6,
+   "danger_score": 85.3,
    "class": "PK / Serial",
    "victims": [
     {
@@ -4823,12 +4124,6 @@
      "victim": "Fatia Gorda",
      "lv": 47,
      "date": "28 October 2026 (02:05)",
-     "unjustified": false
-    },
-    {
-     "victim": "Olise Forever",
-     "lv": 145,
-     "date": "27 November 2026 (19:38)",
      "unjustified": false
     },
     {
@@ -4862,12 +4157,6 @@
      "unjustified": true
     },
     {
-     "victim": "Netoroxx",
-     "lv": 173,
-     "date": "18 November 2026 (05:18)",
-     "unjustified": false
-    },
-    {
      "victim": "Inri",
      "lv": 103,
      "date": "15 November 2026 (21:47)",
@@ -4883,12 +4172,6 @@
      "victim": "Joaozin",
      "lv": 69,
      "date": "11 November 2026 (19:09)",
-     "unjustified": false
-    },
-    {
-     "victim": "Netorox",
-     "lv": 116,
-     "date": "11 November 2026 (16:45)",
      "unjustified": false
     },
     {
@@ -4926,22 +4209,213 @@
      "lv": 72,
      "date": "02 November 2026 (18:08)",
      "unjustified": false
+    },
+    {
+     "victim": "King Xuman",
+     "lv": 125,
+     "date": "02 December 2026 (04:53)",
+     "unjustified": false
+    }
+   ]
+  },
+  "Dubiii": {
+   "name": "Dubiii",
+   "level": 209,
+   "vocation": "Royal Paladin",
+   "residence": "Thais",
+   "last_login": "07 December 2026 (07:43)",
+   "times_died_pvp": 5,
+   "kills": 28,
+   "unjustified": 0,
+   "justified": 28,
+   "avg_victim_level": 139.3,
+   "level_gap": 69.7,
+   "danger_score": 42.0,
+   "class": "Guild-war / justified",
+   "victims": [
+    {
+     "victim": "Clapped Your Ass",
+     "lv": 166,
+     "date": "30 November 2026 (20:48)",
+     "unjustified": false
+    },
+    {
+     "victim": "Whereis Joee",
+     "lv": 161,
+     "date": "30 November 2026 (20:48)",
+     "unjustified": false
+    },
+    {
+     "victim": "Pepox",
+     "lv": 127,
+     "date": "30 November 2026 (20:43)",
+     "unjustified": false
+    },
+    {
+     "victim": "Tempo Esteban",
+     "lv": 158,
+     "date": "30 November 2026 (20:41)",
+     "unjustified": false
+    },
+    {
+     "victim": "Whereis Joee",
+     "lv": 162,
+     "date": "30 November 2026 (20:41)",
+     "unjustified": false
+    },
+    {
+     "victim": "Olise Forever",
+     "lv": 145,
+     "date": "30 November 2026 (20:12)",
+     "unjustified": false
+    },
+    {
+     "victim": "Boss Malovita",
+     "lv": 226,
+     "date": "30 November 2026 (20:09)",
+     "unjustified": false
+    },
+    {
+     "victim": "King Dady",
+     "lv": 202,
+     "date": "30 November 2026 (20:09)",
+     "unjustified": false
+    },
+    {
+     "victim": "Whereis Joee",
+     "lv": 163,
+     "date": "30 November 2026 (20:03)",
+     "unjustified": false
+    },
+    {
+     "victim": "Kattzy",
+     "lv": 146,
+     "date": "30 November 2026 (01:35)",
+     "unjustified": false
+    },
+    {
+     "victim": "Kattzy",
+     "lv": 147,
+     "date": "30 November 2026 (01:22)",
+     "unjustified": false
+    },
+    {
+     "victim": "Deckers",
+     "lv": 137,
+     "date": "30 November 2026 (00:53)",
+     "unjustified": false
+    },
+    {
+     "victim": "Beneck",
+     "lv": 57,
+     "date": "28 October 2026 (03:05)",
+     "unjustified": false
+    },
+    {
+     "victim": "Boss Malovita",
+     "lv": 215,
+     "date": "27 November 2026 (19:47)",
+     "unjustified": false
+    },
+    {
+     "victim": "Chizzum",
+     "lv": 56,
+     "date": "24 October 2026 (06:51)",
+     "unjustified": false
+    },
+    {
+     "victim": "Paladink",
+     "lv": 138,
+     "date": "24 November 2026 (17:46)",
+     "unjustified": false
+    },
+    {
+     "victim": "Paladink",
+     "lv": 137,
+     "date": "24 November 2026 (00:10)",
+     "unjustified": false
+    },
+    {
+     "victim": "Eatron",
+     "lv": 95,
+     "date": "23 November 2026 (06:56)",
+     "unjustified": false
+    },
+    {
+     "victim": "Alkueterete",
+     "lv": 66,
+     "date": "17 November 2026 (04:44)",
+     "unjustified": false
+    },
+    {
+     "victim": "Netorox",
+     "lv": 123,
+     "date": "15 November 2026 (21:52)",
+     "unjustified": false
+    },
+    {
+     "victim": "Visajelemor",
+     "lv": 61,
+     "date": "11 November 2026 (18:33)",
+     "unjustified": false
+    },
+    {
+     "victim": "Broko",
+     "lv": 79,
+     "date": "03 November 2026 (05:08)",
+     "unjustified": false
+    },
+    {
+     "victim": "Ethan Pump",
+     "lv": 72,
+     "date": "02 November 2026 (18:08)",
+     "unjustified": false
+    },
+    {
+     "victim": "Sheev Palpatine",
+     "lv": 141,
+     "date": "02 December 2026 (20:04)",
+     "unjustified": false
+    },
+    {
+     "victim": "Kattzy",
+     "lv": 148,
+     "date": "02 December 2026 (20:02)",
+     "unjustified": false
+    },
+    {
+     "victim": "Se Vende",
+     "lv": 192,
+     "date": "02 December 2026 (06:04)",
+     "unjustified": false
+    },
+    {
+     "victim": "Maymort Amagerius",
+     "lv": 174,
+     "date": "02 December 2026 (06:00)",
+     "unjustified": false
+    },
+    {
+     "victim": "King Dady",
+     "lv": 206,
+     "date": "02 December 2026 (05:59)",
+     "unjustified": false
     }
    ]
   },
   "Sm Denuaj": {
    "name": "Sm Denuaj",
-   "level": 140,
+   "level": 148,
    "vocation": "Master Sorcerer",
-   "residence": "Venore",
-   "last_login": "30 November 2026 (20:52)",
-   "times_died_pvp": 5,
+   "residence": "Nivarya",
+   "last_login": "07 December 2026 (22:05)",
+   "times_died_pvp": 4,
    "kills": 13,
    "unjustified": 3,
    "justified": 10,
    "avg_victim_level": 91.0,
-   "level_gap": 49.0,
-   "danger_score": 55.6,
+   "level_gap": 57.0,
+   "danger_score": 56.6,
    "class": "PK / Assassin",
    "victims": [
     {
@@ -5027,9 +4501,9 @@
   "Visajelemor": {
    "name": "Visajelemor",
    "level": 58,
-   "vocation": "Elder Druid",
-   "residence": "Ankrahmun",
-   "last_login": "30 November 2026 (06:56)",
+   "vocation": "Druid",
+   "residence": "Thais",
+   "last_login": "05 December 2026 (23:24)",
    "times_died_pvp": 5,
    "kills": 3,
    "unjustified": 3,
@@ -5116,7 +4590,7 @@
    "level": 63,
    "vocation": "Master Sorcerer",
    "residence": "Thais",
-   "last_login": "15 November 2026 (14:54)",
+   "last_login": "04 December 2026 (19:46)",
    "times_died_pvp": 3,
    "kills": 5,
    "unjustified": 2,
@@ -5207,17 +4681,17 @@
   },
   "Flujoflash": {
    "name": "Flujoflash",
-   "level": 86,
+   "level": 93,
    "vocation": "Master Sorcerer",
    "residence": "Venore",
-   "last_login": "30 November 2026 (17:26)",
+   "last_login": "04 December 2026 (22:13)",
    "times_died_pvp": 2,
    "kills": 5,
    "unjustified": 3,
    "justified": 2,
    "avg_victim_level": 52.8,
-   "level_gap": 33.2,
-   "danger_score": 41.6,
+   "level_gap": 40.2,
+   "danger_score": 42.5,
    "class": "PK / Assassin",
    "victims": [
     {
@@ -5390,9 +4864,9 @@
   "Eduar Massacre": {
    "name": "Eduar Massacre",
    "level": 70,
-   "vocation": "Elite Knight",
-   "residence": "Ankrahmun",
-   "last_login": "29 November 2026 (07:25)",
+   "vocation": "Knight",
+   "residence": "Thais",
+   "last_login": "07 December 2026 (16:43)",
    "times_died_pvp": 4,
    "kills": 12,
    "unjustified": 4,
@@ -5542,17 +5016,17 @@
   },
   "Imhotep": {
    "name": "Imhotep",
-   "level": 59,
-   "vocation": "Elite Knight",
-   "residence": "Edron",
-   "last_login": "30 November 2026 (07:10)",
+   "level": 60,
+   "vocation": "Knight",
+   "residence": "Thais",
+   "last_login": "07 December 2026 (04:34)",
    "times_died_pvp": 1,
    "kills": 1,
    "unjustified": 1,
    "justified": 0,
    "avg_victim_level": 18.0,
-   "level_gap": 41.0,
-   "danger_score": 16.6,
+   "level_gap": 42.0,
+   "danger_score": 16.8,
    "class": "Occasional PK",
    "victims": [
     {
@@ -5671,21 +5145,21 @@
   },
   "Paladink": {
    "name": "Paladink",
-   "level": 142,
+   "level": 144,
    "vocation": "Royal Paladin",
    "residence": "Thais",
-   "last_login": "30 November 2026 (04:25)",
-   "times_died_pvp": 5,
+   "last_login": "02 December 2026 (06:56)",
+   "times_died_pvp": 4,
    "kills": 6,
    "unjustified": 1,
    "justified": 5,
    "avg_victim_level": 93.0,
-   "level_gap": 49.0,
-   "danger_score": 25.1,
+   "level_gap": 51.0,
+   "danger_score": 25.4,
    "class": "Occasional PK",
    "victims": [
     {
-     "victim": "Rolox Massakre",
+     "victim": "La Tierra",
      "lv": 121,
      "date": "30 November 2026 (01:43)",
      "unjustified": false
@@ -5724,17 +5198,17 @@
   },
   "Lord Jerusky": {
    "name": "Lord Jerusky",
-   "level": 152,
+   "level": 172,
    "vocation": "Royal Paladin",
    "residence": "Edron",
-   "last_login": "30 November 2026 (22:56)",
+   "last_login": "07 December 2026 (17:24)",
    "times_died_pvp": 4,
-   "kills": 6,
+   "kills": 9,
    "unjustified": 1,
-   "justified": 5,
-   "avg_victim_level": 143.2,
-   "level_gap": 8.8,
-   "danger_score": 20.1,
+   "justified": 8,
+   "avg_victim_level": 153.7,
+   "level_gap": 18.3,
+   "danger_score": 25.8,
    "class": "Occasional PK",
    "victims": [
     {
@@ -5756,7 +5230,7 @@
      "unjustified": false
     },
     {
-     "victim": "Netoroxx",
+     "victim": "Se Vende",
      "lv": 184,
      "date": "28 November 2026 (05:10)",
      "unjustified": false
@@ -5771,6 +5245,460 @@
      "victim": "Hypnotize",
      "lv": 111,
      "date": "08 August 2026 (20:06)",
+     "unjustified": false
+    },
+    {
+     "victim": "Maymort Amagerius",
+     "lv": 174,
+     "date": "02 December 2026 (06:00)",
+     "unjustified": false
+    },
+    {
+     "victim": "King Dady",
+     "lv": 206,
+     "date": "02 December 2026 (05:59)",
+     "unjustified": false
+    },
+    {
+     "victim": "Olise Forever",
+     "lv": 144,
+     "date": "02 December 2026 (05:10)",
+     "unjustified": false
+    }
+   ]
+  },
+  "Paiitaon": {
+   "name": "Paiitaon",
+   "level": 221,
+   "vocation": "Royal Paladin",
+   "residence": "Ankrahmun",
+   "last_login": "07 December 2026 (21:19)",
+   "times_died_pvp": 5,
+   "kills": 32,
+   "unjustified": 4,
+   "justified": 28,
+   "avg_victim_level": 153.1,
+   "level_gap": 67.9,
+   "danger_score": 96.5,
+   "class": "PK / Assassin",
+   "victims": [
+    {
+     "victim": "Sheev Palpatine",
+     "lv": 141,
+     "date": "30 November 2026 (20:53)",
+     "unjustified": false
+    },
+    {
+     "victim": "Tempo Esteban",
+     "lv": 156,
+     "date": "30 November 2026 (20:52)",
+     "unjustified": false
+    },
+    {
+     "victim": "Pepox",
+     "lv": 124,
+     "date": "30 November 2026 (20:48)",
+     "unjustified": false
+    },
+    {
+     "victim": "Boss Malovita",
+     "lv": 224,
+     "date": "30 November 2026 (20:42)",
+     "unjustified": false
+    },
+    {
+     "victim": "Maymort Amagerius",
+     "lv": 175,
+     "date": "30 November 2026 (20:38)",
+     "unjustified": false
+    },
+    {
+     "victim": "Boss Malovita",
+     "lv": 225,
+     "date": "30 November 2026 (20:28)",
+     "unjustified": false
+    },
+    {
+     "victim": "Pepox",
+     "lv": 127,
+     "date": "30 November 2026 (20:25)",
+     "unjustified": false
+    },
+    {
+     "victim": "Whereis Joee",
+     "lv": 162,
+     "date": "30 November 2026 (20:23)",
+     "unjustified": false
+    },
+    {
+     "victim": "Boss Malovita",
+     "lv": 226,
+     "date": "30 November 2026 (20:09)",
+     "unjustified": false
+    },
+    {
+     "victim": "King Dady",
+     "lv": 202,
+     "date": "30 November 2026 (20:09)",
+     "unjustified": false
+    },
+    {
+     "victim": "Whereis Joee",
+     "lv": 163,
+     "date": "30 November 2026 (20:03)",
+     "unjustified": false
+    },
+    {
+     "victim": "Kattzy",
+     "lv": 146,
+     "date": "30 November 2026 (01:35)",
+     "unjustified": false
+    },
+    {
+     "victim": "King Dady",
+     "lv": 204,
+     "date": "30 November 2026 (01:27)",
+     "unjustified": false
+    },
+    {
+     "victim": "Kattzy",
+     "lv": 147,
+     "date": "30 November 2026 (01:22)",
+     "unjustified": false
+    },
+    {
+     "victim": "Deckers",
+     "lv": 137,
+     "date": "30 November 2026 (00:53)",
+     "unjustified": false
+    },
+    {
+     "victim": "Scream",
+     "lv": 162,
+     "date": "26 November 2026 (07:07)",
+     "unjustified": false
+    },
+    {
+     "victim": "Seya",
+     "lv": 169,
+     "date": "26 November 2026 (06:59)",
+     "unjustified": false
+    },
+    {
+     "victim": "Sephiroth",
+     "lv": 170,
+     "date": "23 November 2026 (23:40)",
+     "unjustified": false
+    },
+    {
+     "victim": "Creepy Nuggett",
+     "lv": 137,
+     "date": "23 November 2026 (07:02)",
+     "unjustified": false
+    },
+    {
+     "victim": "Ghyz",
+     "lv": 122,
+     "date": "18 November 2026 (21:58)",
+     "unjustified": false
+    },
+    {
+     "victim": "Only Nobs",
+     "lv": 72,
+     "date": "18 November 2026 (03:52)",
+     "unjustified": true
+    },
+    {
+     "victim": "Alkueterete",
+     "lv": 63,
+     "date": "18 November 2026 (03:46)",
+     "unjustified": false
+    },
+    {
+     "victim": "El Panda",
+     "lv": 216,
+     "date": "07 December 2026 (00:33)",
+     "unjustified": true
+    },
+    {
+     "victim": "Sheev Palpatine",
+     "lv": 141,
+     "date": "02 December 2026 (20:04)",
+     "unjustified": false
+    },
+    {
+     "victim": "Deckers",
+     "lv": 136,
+     "date": "02 December 2026 (05:58)",
+     "unjustified": false
+    },
+    {
+     "victim": "Pepox",
+     "lv": 125,
+     "date": "02 December 2026 (05:18)",
+     "unjustified": false
+    },
+    {
+     "victim": "Scream",
+     "lv": 162,
+     "date": "02 December 2026 (05:17)",
+     "unjustified": false
+    },
+    {
+     "victim": "Tempo Esteban",
+     "lv": 155,
+     "date": "02 December 2026 (05:12)",
+     "unjustified": false
+    },
+    {
+     "victim": "Whereis Joee",
+     "lv": 161,
+     "date": "02 December 2026 (05:11)",
+     "unjustified": false
+    },
+    {
+     "victim": "Netorox",
+     "lv": 121,
+     "date": "02 December 2026 (05:04)",
+     "unjustified": true
+    },
+    {
+     "victim": "Netorox",
+     "lv": 121,
+     "date": "02 December 2026 (05:02)",
+     "unjustified": true
+    },
+    {
+     "victim": "Kkk",
+     "lv": 108,
+     "date": "02 December 2026 (04:45)",
+     "unjustified": false
+    }
+   ]
+  },
+  "Arahas Storm": {
+   "name": "Arahas Storm",
+   "level": 151,
+   "vocation": "Master Sorcerer",
+   "residence": "Nivarya",
+   "last_login": "03 December 2026 (10:51)",
+   "times_died_pvp": 5,
+   "kills": 35,
+   "unjustified": 7,
+   "justified": 28,
+   "avg_victim_level": 87.8,
+   "level_gap": 63.2,
+   "danger_score": 130.4,
+   "class": "PK / Serial",
+   "victims": [
+    {
+     "victim": "Olise Forever",
+     "lv": 146,
+     "date": "30 November 2026 (19:50)",
+     "unjustified": false
+    },
+    {
+     "victim": "Juanelox",
+     "lv": 49,
+     "date": "29 October 2026 (19:50)",
+     "unjustified": false
+    },
+    {
+     "victim": "Carlosz",
+     "lv": 70,
+     "date": "29 October 2026 (17:30)",
+     "unjustified": false
+    },
+    {
+     "victim": "Mitsurugi",
+     "lv": 60,
+     "date": "29 October 2026 (07:14)",
+     "unjustified": false
+    },
+    {
+     "victim": "Alkitaz Bell",
+     "lv": 40,
+     "date": "29 October 2026 (07:05)",
+     "unjustified": false
+    },
+    {
+     "victim": "Fatia Gorda",
+     "lv": 46,
+     "date": "28 October 2026 (03:11)",
+     "unjustified": false
+    },
+    {
+     "victim": "Creepy Nuggett",
+     "lv": 136,
+     "date": "28 November 2026 (05:22)",
+     "unjustified": false
+    },
+    {
+     "victim": "El Panda",
+     "lv": 206,
+     "date": "28 November 2026 (05:21)",
+     "unjustified": false
+    },
+    {
+     "victim": "Se Vende",
+     "lv": 184,
+     "date": "28 November 2026 (05:10)",
+     "unjustified": false
+    },
+    {
+     "victim": "Jenayk Beretta",
+     "lv": 136,
+     "date": "28 November 2026 (04:43)",
+     "unjustified": false
+    },
+    {
+     "victim": "Sdds Ricky",
+     "lv": 78,
+     "date": "26 October 2026 (05:03)",
+     "unjustified": true
+    },
+    {
+     "victim": "Chizzum",
+     "lv": 60,
+     "date": "23 October 2026 (05:16)",
+     "unjustified": false
+    },
+    {
+     "victim": "Sephiroth",
+     "lv": 170,
+     "date": "23 November 2026 (23:40)",
+     "unjustified": false
+    },
+    {
+     "victim": "Eatron",
+     "lv": 95,
+     "date": "23 November 2026 (06:56)",
+     "unjustified": false
+    },
+    {
+     "victim": "Veyr",
+     "lv": 18,
+     "date": "22 October 2026 (18:23)",
+     "unjustified": false
+    },
+    {
+     "victim": "La Meera Verga",
+     "lv": 154,
+     "date": "22 November 2026 (04:42)",
+     "unjustified": false
+    },
+    {
+     "victim": "Eatron",
+     "lv": 96,
+     "date": "22 November 2026 (01:02)",
+     "unjustified": false
+    },
+    {
+     "victim": "El Mojitoforever",
+     "lv": 38,
+     "date": "21 October 2026 (05:32)",
+     "unjustified": false
+    },
+    {
+     "victim": "Du Neida",
+     "lv": 25,
+     "date": "21 October 2026 (05:31)",
+     "unjustified": false
+    },
+    {
+     "victim": "Bet Motinha",
+     "lv": 27,
+     "date": "21 October 2026 (05:31)",
+     "unjustified": false
+    },
+    {
+     "victim": "Internet Explorer",
+     "lv": 29,
+     "date": "21 October 2026 (05:30)",
+     "unjustified": false
+    },
+    {
+     "victim": "Plixua",
+     "lv": 142,
+     "date": "21 November 2026 (05:16)",
+     "unjustified": false
+    },
+    {
+     "victim": "Bet Trickzera",
+     "lv": 41,
+     "date": "17 October 2026 (03:15)",
+     "unjustified": true
+    },
+    {
+     "victim": "Random",
+     "lv": 45,
+     "date": "16 October 2026 (10:15)",
+     "unjustified": true
+    },
+    {
+     "victim": "El Mariskero",
+     "lv": 31,
+     "date": "16 October 2026 (07:10)",
+     "unjustified": false
+    },
+    {
+     "victim": "Netorox",
+     "lv": 122,
+     "date": "15 November 2026 (23:28)",
+     "unjustified": false
+    },
+    {
+     "victim": "Kkk",
+     "lv": 110,
+     "date": "15 November 2026 (23:25)",
+     "unjustified": true
+    },
+    {
+     "victim": "Random",
+     "lv": 39,
+     "date": "13 October 2026 (09:11)",
+     "unjustified": true
+    },
+    {
+     "victim": "Jakk",
+     "lv": 66,
+     "date": "13 November 2026 (21:53)",
+     "unjustified": true
+    },
+    {
+     "victim": "Alkueterete",
+     "lv": 68,
+     "date": "11 November 2026 (02:05)",
+     "unjustified": false
+    },
+    {
+     "victim": "Inri",
+     "lv": 90,
+     "date": "05 November 2026 (05:03)",
+     "unjustified": false
+    },
+    {
+     "victim": "Broko",
+     "lv": 79,
+     "date": "03 November 2026 (05:08)",
+     "unjustified": false
+    },
+    {
+     "victim": "Se Vende",
+     "lv": 192,
+     "date": "02 December 2026 (06:04)",
+     "unjustified": false
+    },
+    {
+     "victim": "Netorox",
+     "lv": 121,
+     "date": "02 December 2026 (05:02)",
+     "unjustified": true
+    },
+    {
+     "victim": "Mitsurugi",
+     "lv": 63,
+     "date": "01 November 2026 (18:27)",
      "unjustified": false
     }
    ]
@@ -5891,14 +5819,14 @@
    "level": 178,
    "vocation": "Elite Knight",
    "residence": "Thais",
-   "last_login": "30 November 2026 (18:47)",
+   "last_login": "02 December 2026 (12:28)",
    "times_died_pvp": 5,
-   "kills": 10,
+   "kills": 9,
    "unjustified": 3,
-   "justified": 7,
-   "avg_victim_level": 72.3,
-   "level_gap": 105.7,
-   "danger_score": 58.2,
+   "justified": 6,
+   "avg_victim_level": 66.4,
+   "level_gap": 111.6,
+   "danger_score": 57.5,
    "class": "PK / Assassin",
    "victims": [
     {
@@ -5947,12 +5875,6 @@
      "victim": "Pandazord",
      "lv": 61,
      "date": "22 October 2026 (04:02)",
-     "unjustified": false
-    },
-    {
-     "victim": "Rolox Massakre",
-     "lv": 125,
-     "date": "22 November 2026 (01:04)",
      "unjustified": false
     },
     {
@@ -6091,7 +6013,7 @@
    "level": 103,
    "vocation": "Master Sorcerer",
    "residence": "Thais",
-   "last_login": "27 November 2026 (17:49)",
+   "last_login": "04 December 2026 (17:42)",
    "times_died_pvp": 5,
    "kills": 5,
    "unjustified": 1,
@@ -6133,77 +6055,12 @@
     }
    ]
   },
-  "Nox Talgia": {
-   "name": "Nox Talgia",
-   "level": 145,
-   "vocation": "Master Sorcerer",
-   "residence": "Venore",
-   "last_login": "30 November 2026 (22:00)",
-   "times_died_pvp": 5,
-   "kills": 8,
-   "unjustified": 1,
-   "justified": 7,
-   "avg_victim_level": 144.2,
-   "level_gap": 0.8,
-   "danger_score": 22.1,
-   "class": "Occasional PK",
-   "victims": [
-    {
-     "victim": "Tempo Esteban",
-     "lv": 157,
-     "date": "30 November 2026 (20:49)",
-     "unjustified": false
-    },
-    {
-     "victim": "Deckers",
-     "lv": 138,
-     "date": "28 November 2026 (05:17)",
-     "unjustified": false
-    },
-    {
-     "victim": "Kattzy",
-     "lv": 146,
-     "date": "28 November 2026 (05:08)",
-     "unjustified": false
-    },
-    {
-     "victim": "Habibit",
-     "lv": 113,
-     "date": "28 November 2026 (04:58)",
-     "unjustified": false
-    },
-    {
-     "victim": "Scream",
-     "lv": 163,
-     "date": "27 November 2026 (19:46)",
-     "unjustified": false
-    },
-    {
-     "victim": "La Meera Verga",
-     "lv": 160,
-     "date": "24 November 2026 (17:49)",
-     "unjustified": false
-    },
-    {
-     "victim": "Seya",
-     "lv": 163,
-     "date": "23 November 2026 (07:15)",
-     "unjustified": false
-    },
-    {
-     "victim": "Chocolate",
-     "lv": 114,
-     "date": "16 October 2026 (05:19)",
-     "unjustified": true
-    }
-   ]
-  },
   "Houliyourrufng": {
    "name": "Houliyourrufng",
    "level": 81,
    "vocation": "Master Sorcerer",
    "residence": "Thais",
-   "last_login": "30 November 2026 (16:33)",
+   "last_login": "06 December 2026 (02:09)",
    "times_died_pvp": 3,
    "kills": 2,
    "unjustified": 1,
@@ -6256,31 +6113,131 @@
     }
    ]
   },
+  "La Tierra": {
+   "name": "La Tierra",
+   "level": 133,
+   "vocation": "Elder Druid",
+   "residence": "Nivarya",
+   "last_login": "04 December 2026 (02:12)",
+   "times_died_pvp": 2,
+   "kills": 5,
+   "unjustified": 0,
+   "justified": 5,
+   "avg_victim_level": 109.8,
+   "level_gap": 23.2,
+   "danger_score": 7.5,
+   "class": "Guild-war / justified",
+   "victims": [
+    {
+     "victim": "Se Vende",
+     "lv": 177,
+     "date": "22 November 2026 (05:56)",
+     "unjustified": false
+    },
+    {
+     "victim": "Eatron",
+     "lv": 97,
+     "date": "21 November 2026 (05:21)",
+     "unjustified": false
+    },
+    {
+     "victim": "Tetonaa",
+     "lv": 54,
+     "date": "07 November 2026 (05:37)",
+     "unjustified": false
+    },
+    {
+     "victim": "Tetonaa",
+     "lv": 55,
+     "date": "07 November 2026 (05:37)",
+     "unjustified": false
+    },
+    {
+     "victim": "Clapped Your Ass",
+     "lv": 166,
+     "date": "02 December 2026 (05:59)",
+     "unjustified": false
+    }
+   ]
+  },
+  "Nox Talgia": {
+   "name": "Nox Talgia",
+   "level": 150,
+   "vocation": "Master Sorcerer",
+   "residence": "Venore",
+   "last_login": "07 December 2026 (22:48)",
+   "times_died_pvp": 2,
+   "kills": 7,
+   "unjustified": 0,
+   "justified": 7,
+   "avg_victim_level": 151.4,
+   "level_gap": -1.4,
+   "danger_score": 10.5,
+   "class": "Guild-war / justified",
+   "victims": [
+    {
+     "victim": "Tempo Esteban",
+     "lv": 157,
+     "date": "30 November 2026 (20:49)",
+     "unjustified": false
+    },
+    {
+     "victim": "Deckers",
+     "lv": 138,
+     "date": "28 November 2026 (05:17)",
+     "unjustified": false
+    },
+    {
+     "victim": "Habibit",
+     "lv": 113,
+     "date": "28 November 2026 (04:58)",
+     "unjustified": false
+    },
+    {
+     "victim": "Scream",
+     "lv": 163,
+     "date": "27 November 2026 (19:46)",
+     "unjustified": false
+    },
+    {
+     "victim": "La Meera Verga",
+     "lv": 160,
+     "date": "24 November 2026 (17:49)",
+     "unjustified": false
+    },
+    {
+     "victim": "Seya",
+     "lv": 163,
+     "date": "23 November 2026 (07:15)",
+     "unjustified": false
+    },
+    {
+     "victim": "Clapped Your Ass",
+     "lv": 166,
+     "date": "02 December 2026 (05:59)",
+     "unjustified": false
+    }
+   ]
+  },
   "Phyzter": {
    "name": "Phyzter",
-   "level": 174,
+   "level": 182,
    "vocation": "Elder Druid",
-   "residence": "Venore",
-   "last_login": "30 November 2026 (22:31)",
-   "times_died_pvp": 5,
-   "kills": 15,
+   "residence": "Ankrahmun",
+   "last_login": "07 December 2026 (21:32)",
+   "times_died_pvp": 2,
+   "kills": 17,
    "unjustified": 0,
-   "justified": 15,
-   "avg_victim_level": 148.5,
-   "level_gap": 25.5,
-   "danger_score": 22.5,
+   "justified": 17,
+   "avg_victim_level": 151.5,
+   "level_gap": 30.5,
+   "danger_score": 25.5,
    "class": "Guild-war / justified",
    "victims": [
     {
      "victim": "Whereis Joee",
      "lv": 162,
      "date": "30 November 2026 (20:23)",
-     "unjustified": false
-    },
-    {
-     "victim": "Pepox",
-     "lv": 127,
-     "date": "30 November 2026 (19:20)",
      "unjustified": false
     },
     {
@@ -6302,12 +6259,6 @@
      "unjustified": false
     },
     {
-     "victim": "Clapped Your Ass",
-     "lv": 165,
-     "date": "28 November 2026 (04:55)",
-     "unjustified": false
-    },
-    {
      "victim": "Scream",
      "lv": 162,
      "date": "28 November 2026 (04:54)",
@@ -6320,21 +6271,9 @@
      "unjustified": false
     },
     {
-     "victim": "Paladink",
-     "lv": 138,
-     "date": "24 November 2026 (00:02)",
-     "unjustified": false
-    },
-    {
      "victim": "La Meera Verga",
      "lv": 154,
      "date": "22 November 2026 (04:42)",
-     "unjustified": false
-    },
-    {
-     "victim": "Creepy Nuggett",
-     "lv": 137,
-     "date": "22 November 2026 (01:03)",
      "unjustified": false
     },
     {
@@ -6350,15 +6289,51 @@
      "unjustified": false
     },
     {
-     "victim": "Olise Forever",
-     "lv": 135,
-     "date": "18 November 2026 (21:58)",
-     "unjustified": false
-    },
-    {
      "victim": "Leumas",
      "lv": 120,
      "date": "05 November 2026 (08:15)",
+     "unjustified": false
+    },
+    {
+     "victim": "Creepy Nuggett",
+     "lv": 137,
+     "date": "03 December 2026 (00:25)",
+     "unjustified": false
+    },
+    {
+     "victim": "Pepox",
+     "lv": 124,
+     "date": "02 December 2026 (05:25)",
+     "unjustified": false
+    },
+    {
+     "victim": "El Panda",
+     "lv": 211,
+     "date": "02 December 2026 (05:23)",
+     "unjustified": false
+    },
+    {
+     "victim": "Tempo Esteban",
+     "lv": 154,
+     "date": "02 December 2026 (05:13)",
+     "unjustified": false
+    },
+    {
+     "victim": "Creepy Nuggett",
+     "lv": 136,
+     "date": "02 December 2026 (05:12)",
+     "unjustified": false
+    },
+    {
+     "victim": "Clapped Your Ass",
+     "lv": 166,
+     "date": "02 December 2026 (05:02)",
+     "unjustified": false
+    },
+    {
+     "victim": "Ghyz",
+     "lv": 122,
+     "date": "02 December 2026 (05:02)",
      "unjustified": false
     }
    ]
@@ -6584,26 +6559,20 @@
    "level": 140,
    "vocation": "Royal Paladin",
    "residence": "Thais",
-   "last_login": "30 November 2026 (01:51)",
+   "last_login": "03 December 2026 (06:40)",
    "times_died_pvp": 5,
-   "kills": 3,
+   "kills": 2,
    "unjustified": 0,
-   "justified": 3,
-   "avg_victim_level": 120.3,
-   "level_gap": 19.7,
-   "danger_score": 4.5,
+   "justified": 2,
+   "avg_victim_level": 117.0,
+   "level_gap": 23.0,
+   "danger_score": 3.0,
    "class": "Guild-war / justified",
    "victims": [
     {
      "victim": "Creepy Nuggett",
      "lv": 136,
      "date": "30 November 2026 (01:23)",
-     "unjustified": false
-    },
-    {
-     "victim": "Pepox",
-     "lv": 127,
-     "date": "30 November 2026 (01:22)",
      "unjustified": false
     },
     {
@@ -6614,54 +6583,84 @@
     }
    ]
   },
-  "Jenayk Beretta": {
-   "name": "Jenayk Beretta",
-   "level": 134,
-   "vocation": "Royal Paladin",
-   "residence": "Ankrahmun",
-   "last_login": "28 November 2026 (05:08)",
-   "times_died_pvp": 5,
-   "kills": 1,
-   "unjustified": 0,
-   "justified": 1,
-   "avg_victim_level": 137.0,
-   "level_gap": -3.0,
-   "danger_score": 1.5,
-   "class": "Guild-war / justified",
+  "Se Vende": {
+   "name": "Se Vende",
+   "level": 191,
+   "vocation": "Elite Knight",
+   "residence": "Thais",
+   "last_login": "07 December 2026 (07:49)",
+   "times_died_pvp": 4,
+   "kills": 7,
+   "unjustified": 1,
+   "justified": 6,
+   "avg_victim_level": 103.3,
+   "level_gap": 87.7,
+   "danger_score": 31.5,
+   "class": "Occasional PK",
    "victims": [
     {
-     "victim": "Creepy Nuggett",
-     "lv": 137,
-     "date": "22 November 2026 (01:03)",
+     "victim": "Lord Jerusky",
+     "lv": 152,
+     "date": "30 November 2026 (20:38)",
+     "unjustified": false
+    },
+    {
+     "victim": "Lord Jerusky",
+     "lv": 152,
+     "date": "30 November 2026 (20:24)",
+     "unjustified": false
+    },
+    {
+     "victim": "Netza Antraxz",
+     "lv": 164,
+     "date": "24 November 2026 (17:56)",
+     "unjustified": false
+    },
+    {
+     "victim": "Poseidon",
+     "lv": 31,
+     "date": "23 November 2026 (04:13)",
+     "unjustified": true
+    },
+    {
+     "victim": "Poseidon",
+     "lv": 32,
+     "date": "20 November 2026 (05:05)",
+     "unjustified": false
+    },
+    {
+     "victim": "Dacore",
+     "lv": 162,
+     "date": "02 December 2026 (04:56)",
+     "unjustified": false
+    },
+    {
+     "victim": "Poseidon",
+     "lv": 30,
+     "date": "01 December 2026 (22:56)",
      "unjustified": false
     }
    ]
   },
-  "Wiiliex": {
-   "name": "Wiiliex",
+  "Sheev Palpatine": {
+   "name": "Sheev Palpatine",
    "level": 140,
    "vocation": "Master Sorcerer",
    "residence": "Ankrahmun",
-   "last_login": "30 November 2026 (20:53)",
+   "last_login": "02 December 2026 (20:56)",
    "times_died_pvp": 4,
-   "kills": 10,
+   "kills": 9,
    "unjustified": 1,
-   "justified": 9,
-   "avg_victim_level": 103.7,
-   "level_gap": 36.3,
-   "danger_score": 29.5,
+   "justified": 8,
+   "avg_victim_level": 95.8,
+   "level_gap": 44.2,
+   "danger_score": 29.0,
    "class": "Occasional PK",
    "victims": [
     {
      "victim": "Phyzter",
      "lv": 175,
      "date": "30 November 2026 (20:52)",
-     "unjustified": false
-    },
-    {
-     "victim": "Phyzter",
-     "lv": 175,
-     "date": "30 November 2026 (20:43)",
      "unjustified": false
     },
     {
@@ -6710,65 +6709,6 @@
      "victim": "Envyus",
      "lv": 20,
      "date": "07 October 2026 (22:27)",
-     "unjustified": false
-    }
-   ]
-  },
-  "Netoroxx": {
-   "name": "Netoroxx",
-   "level": 190,
-   "vocation": "Elite Knight",
-   "residence": "Thais",
-   "last_login": "30 November 2026 (18:19)",
-   "times_died_pvp": 4,
-   "kills": 7,
-   "unjustified": 1,
-   "justified": 6,
-   "avg_victim_level": 116.3,
-   "level_gap": 73.7,
-   "danger_score": 29.7,
-   "class": "Occasional PK",
-   "victims": [
-    {
-     "victim": "Lord Jerusky",
-     "lv": 152,
-     "date": "30 November 2026 (20:38)",
-     "unjustified": false
-    },
-    {
-     "victim": "Lord Jerusky",
-     "lv": 152,
-     "date": "30 November 2026 (20:24)",
-     "unjustified": false
-    },
-    {
-     "victim": "Netza Antraxz",
-     "lv": 164,
-     "date": "24 November 2026 (17:56)",
-     "unjustified": false
-    },
-    {
-     "victim": "Dacore",
-     "lv": 158,
-     "date": "23 November 2026 (07:34)",
-     "unjustified": false
-    },
-    {
-     "victim": "Poseidon",
-     "lv": 31,
-     "date": "23 November 2026 (04:13)",
-     "unjustified": true
-    },
-    {
-     "victim": "Rolox Massakre",
-     "lv": 125,
-     "date": "22 November 2026 (01:04)",
-     "unjustified": false
-    },
-    {
-     "victim": "Poseidon",
-     "lv": 32,
-     "date": "20 November 2026 (05:05)",
      "unjustified": false
     }
    ]
@@ -7047,6 +6987,166 @@
     }
    ]
   },
+  "Scream": {
+   "name": "Scream",
+   "level": 161,
+   "vocation": "Elder Druid",
+   "residence": "Thais",
+   "last_login": "05 December 2026 (08:34)",
+   "times_died_pvp": 5,
+   "kills": 7,
+   "unjustified": 0,
+   "justified": 7,
+   "avg_victim_level": 138.7,
+   "level_gap": 22.3,
+   "danger_score": 10.5,
+   "class": "Guild-war / justified",
+   "victims": [
+    {
+     "victim": "King Xuman",
+     "lv": 125,
+     "date": "28 November 2026 (05:24)",
+     "unjustified": false
+    },
+    {
+     "victim": "Don Fresh",
+     "lv": 174,
+     "date": "28 November 2026 (05:20)",
+     "unjustified": false
+    },
+    {
+     "victim": "Hypnotize",
+     "lv": 102,
+     "date": "25 July 2026 (01:52)",
+     "unjustified": false
+    },
+    {
+     "victim": "Netza Antraxz",
+     "lv": 164,
+     "date": "24 November 2026 (17:56)",
+     "unjustified": false
+    },
+    {
+     "victim": "Lor",
+     "lv": 136,
+     "date": "24 November 2026 (17:48)",
+     "unjustified": false
+    },
+    {
+     "victim": "Patient",
+     "lv": 112,
+     "date": "21 November 2026 (05:23)",
+     "unjustified": false
+    },
+    {
+     "victim": "Lord Jerusky",
+     "lv": 158,
+     "date": "02 December 2026 (05:29)",
+     "unjustified": false
+    }
+   ]
+  },
+  "Clapped Your Ass": {
+   "name": "Clapped Your Ass",
+   "level": 165,
+   "vocation": "Royal Paladin",
+   "residence": "Ankrahmun",
+   "last_login": "02 December 2026 (20:10)",
+   "times_died_pvp": 4,
+   "kills": 14,
+   "unjustified": 5,
+   "justified": 9,
+   "avg_victim_level": 97.3,
+   "level_gap": 67.7,
+   "danger_score": 79.5,
+   "class": "PK / Serial",
+   "victims": [
+    {
+     "victim": "Leg",
+     "lv": 72,
+     "date": "30 October 2026 (19:45)",
+     "unjustified": true
+    },
+    {
+     "victim": "Sr Arthur",
+     "lv": 87,
+     "date": "30 October 2026 (19:40)",
+     "unjustified": false
+    },
+    {
+     "victim": "Lord Jerusky",
+     "lv": 151,
+     "date": "30 November 2026 (20:45)",
+     "unjustified": false
+    },
+    {
+     "victim": "Jcollsz",
+     "lv": 194,
+     "date": "30 November 2026 (01:35)",
+     "unjustified": false
+    },
+    {
+     "victim": "Lor",
+     "lv": 136,
+     "date": "30 November 2026 (01:21)",
+     "unjustified": false
+    },
+    {
+     "victim": "Don Fresh",
+     "lv": 175,
+     "date": "28 November 2026 (05:17)",
+     "unjustified": false
+    },
+    {
+     "victim": "Ayn Rnd",
+     "lv": 25,
+     "date": "21 November 2026 (15:48)",
+     "unjustified": false
+    },
+    {
+     "victim": "No Cryy",
+     "lv": 53,
+     "date": "18 November 2026 (03:48)",
+     "unjustified": true
+    },
+    {
+     "victim": "No Cryy",
+     "lv": 58,
+     "date": "17 November 2026 (04:45)",
+     "unjustified": true
+    },
+    {
+     "victim": "Mindeater",
+     "lv": 73,
+     "date": "07 November 2026 (06:05)",
+     "unjustified": false
+    },
+    {
+     "victim": "Eduar",
+     "lv": 72,
+     "date": "05 November 2026 (05:44)",
+     "unjustified": false
+    },
+    {
+     "victim": "Sorcer Zao",
+     "lv": 37,
+     "date": "05 November 2026 (05:28)",
+     "unjustified": true
+    },
+    {
+     "victim": "Jenayk Beretta",
+     "lv": 135,
+     "date": "02 December 2026 (05:13)",
+     "unjustified": false
+    },
+    {
+     "victim": "Zeelx",
+     "lv": 94,
+     "date": "01 December 2026 (02:00)",
+     "unjustified": true
+    }
+   ]
+  },
   "King Yofran": {
    "name": "King Yofran",
    "level": 23,
@@ -7118,20 +7218,14 @@
    "residence": "Thais",
    "last_login": "24 November 2026 (02:39)",
    "times_died_pvp": 5,
-   "kills": 4,
-   "unjustified": 2,
+   "kills": 3,
+   "unjustified": 1,
    "justified": 2,
-   "avg_victim_level": 31.8,
-   "level_gap": 46.2,
-   "danger_score": 31.8,
-   "class": "PK / Assassin",
+   "avg_victim_level": 34.7,
+   "level_gap": 43.3,
+   "danger_score": 19.9,
+   "class": "Occasional PK",
    "victims": [
-    {
-     "victim": "Pandazord",
-     "lv": 23,
-     "date": "10 October 2026 (06:11)",
-     "unjustified": true
-    },
     {
      "victim": "Hypnos",
      "lv": 33,
@@ -7154,17 +7248,17 @@
   },
   "Kiiluaa": {
    "name": "Kiiluaa",
-   "level": 148,
+   "level": 166,
    "vocation": "Royal Paladin",
    "residence": "Nivarya",
-   "last_login": "30 November 2026 (10:19)",
+   "last_login": "07 December 2026 (10:19)",
    "times_died_pvp": 1,
    "kills": 3,
    "unjustified": 3,
    "justified": 0,
    "avg_victim_level": 28.0,
-   "level_gap": 120.0,
-   "danger_score": 49.5,
+   "level_gap": 138.0,
+   "danger_score": 51.8,
    "class": "PK / Assassin",
    "victims": [
     {
@@ -7192,14 +7286,14 @@
    "level": 160,
    "vocation": "Elder Druid",
    "residence": "Ankrahmun",
-   "last_login": "30 November 2026 (20:48)",
+   "last_login": "02 December 2026 (17:58)",
    "times_died_pvp": 5,
-   "kills": 17,
+   "kills": 15,
    "unjustified": 5,
-   "justified": 12,
-   "avg_victim_level": 112.0,
-   "level_gap": 48.0,
-   "danger_score": 81.5,
+   "justified": 10,
+   "avg_victim_level": 109.9,
+   "level_gap": 50.1,
+   "danger_score": 78.8,
    "class": "PK / Serial",
    "victims": [
     {
@@ -7248,18 +7342,6 @@
      "victim": "Seya",
      "lv": 174,
      "date": "28 November 2026 (04:46)",
-     "unjustified": false
-    },
-    {
-     "victim": "Leo Bunda",
-     "lv": 140,
-     "date": "28 November 2026 (04:22)",
-     "unjustified": false
-    },
-    {
-     "victim": "King Xuman",
-     "lv": 116,
-     "date": "24 November 2026 (04:27)",
      "unjustified": false
     },
     {
@@ -7447,53 +7529,12 @@
     }
    ]
   },
-  "Rolox Massakre": {
-   "name": "Rolox Massakre",
-   "level": 120,
-   "vocation": "Elder Druid",
-   "residence": "Thais",
-   "last_login": "30 November 2026 (08:32)",
-   "times_died_pvp": 4,
-   "kills": 4,
-   "unjustified": 0,
-   "justified": 4,
-   "avg_victim_level": 95.8,
-   "level_gap": 24.2,
-   "danger_score": 6.0,
-   "class": "Guild-war / justified",
-   "victims": [
-    {
-     "victim": "Netoroxx",
-     "lv": 177,
-     "date": "22 November 2026 (05:56)",
-     "unjustified": false
-    },
-    {
-     "victim": "Eatron",
-     "lv": 97,
-     "date": "21 November 2026 (05:21)",
-     "unjustified": false
-    },
-    {
-     "victim": "Tetonaa",
-     "lv": 54,
-     "date": "07 November 2026 (05:37)",
-     "unjustified": false
-    },
-    {
-     "victim": "Tetonaa",
-     "lv": 55,
-     "date": "07 November 2026 (05:37)",
-     "unjustified": false
-    }
-   ]
-  },
   "Boss Jerusky": {
    "name": "Boss Jerusky",
    "level": 100,
-   "vocation": "Royal Paladin",
+   "vocation": "Paladin",
    "residence": "Venore",
-   "last_login": "30 November 2026 (10:26)",
+   "last_login": "06 December 2026 (13:08)",
    "times_died_pvp": 5,
    "kills": 15,
    "unjustified": 3,
@@ -7632,17 +7673,17 @@
   },
   "Me Lan Colia": {
    "name": "Me Lan Colia",
-   "level": 105,
+   "level": 113,
    "vocation": "Master Sorcerer",
    "residence": "Venore",
-   "last_login": "30 November 2026 (22:50)",
+   "last_login": "07 December 2026 (21:57)",
    "times_died_pvp": 1,
    "kills": 2,
    "unjustified": 1,
    "justified": 1,
    "avg_victim_level": 63.0,
-   "level_gap": 42.0,
-   "danger_score": 18.2,
+   "level_gap": 50.0,
+   "danger_score": 19.2,
    "class": "Occasional PK",
    "victims": [
     {
@@ -7684,16 +7725,16 @@
   },
   "Zeelx": {
    "name": "Zeelx",
-   "level": 94,
+   "level": 92,
    "vocation": "Royal Paladin",
    "residence": "Venore",
-   "last_login": "30 November 2026 (10:31)",
+   "last_login": "01 December 2026 (02:00)",
    "times_died_pvp": 5,
    "kills": 1,
    "unjustified": 1,
    "justified": 0,
    "avg_victim_level": 122.0,
-   "level_gap": -28.0,
+   "level_gap": -30.0,
    "danger_score": 11.5,
    "class": "Occasional PK",
    "victims": [
@@ -7707,21 +7748,21 @@
   },
   "Creepy Nuggett": {
    "name": "Creepy Nuggett",
-   "level": 135,
+   "level": 137,
    "vocation": "Elder Druid",
    "residence": "Venore",
-   "last_login": "30 November 2026 (02:04)",
+   "last_login": "04 December 2026 (08:56)",
    "times_died_pvp": 5,
    "kills": 5,
    "unjustified": 0,
    "justified": 5,
    "avg_victim_level": 112.2,
-   "level_gap": 22.8,
+   "level_gap": 24.8,
    "danger_score": 7.5,
    "class": "Guild-war / justified",
    "victims": [
     {
-     "victim": "The Best Mandrak",
+     "victim": "Lor",
      "lv": 138,
      "date": "20 November 2026 (18:55)",
      "unjustified": false
@@ -7815,7 +7856,7 @@
    "level": 56,
    "vocation": "Royal Paladin",
    "residence": "Edron",
-   "last_login": "24 November 2026 (20:37)",
+   "last_login": "04 December 2026 (20:57)",
    "times_died_pvp": 4,
    "kills": 2,
    "unjustified": 1,
@@ -7836,88 +7877,6 @@
      "lv": 36,
      "date": "23 October 2026 (01:32)",
      "unjustified": false
-    }
-   ]
-  },
-  "Agnis Svnix": {
-   "name": "Agnis Svnix",
-   "level": 18,
-   "vocation": "Paladin",
-   "residence": "Carlin",
-   "last_login": "06 November 2026 (06:24)",
-   "times_died_pvp": 3,
-   "kills": 2,
-   "unjustified": 2,
-   "justified": 0,
-   "avg_victim_level": 26.5,
-   "level_gap": -8.5,
-   "danger_score": 23.0,
-   "class": "PK / Assassin",
-   "victims": [
-    {
-     "victim": "Ferumbrass",
-     "lv": 22,
-     "date": "13 October 2026 (06:12)",
-     "unjustified": true
-    },
-    {
-     "victim": "The",
-     "lv": 31,
-     "date": "13 October 2026 (05:57)",
-     "unjustified": true
-    }
-   ]
-  },
-  "Seelouco": {
-   "name": "Seelouco",
-   "level": 17,
-   "vocation": "Paladin",
-   "residence": "Thais",
-   "last_login": "09 November 2026 (20:03)",
-   "times_died_pvp": 5,
-   "kills": 6,
-   "unjustified": 4,
-   "justified": 2,
-   "avg_victim_level": 27.3,
-   "level_gap": -10.3,
-   "danger_score": 49.0,
-   "class": "PK / Assassin",
-   "victims": [
-    {
-     "victim": "Hood Trophy",
-     "lv": 48,
-     "date": "13 October 2026 (06:23)",
-     "unjustified": true
-    },
-    {
-     "victim": "Agnis Svnix",
-     "lv": 20,
-     "date": "13 October 2026 (06:13)",
-     "unjustified": false
-    },
-    {
-     "victim": "Ferumbrass",
-     "lv": 22,
-     "date": "13 October 2026 (06:12)",
-     "unjustified": true
-    },
-    {
-     "victim": "Izak Maldito",
-     "lv": 29,
-     "date": "08 November 2026 (05:05)",
-     "unjustified": true
-    },
-    {
-     "victim": "Machetero",
-     "lv": 15,
-     "date": "08 November 2026 (00:29)",
-     "unjustified": false
-    },
-    {
-     "victim": "Yamamoto",
-     "lv": 30,
-     "date": "04 November 2026 (01:06)",
-     "unjustified": true
     }
    ]
   },
@@ -7953,9 +7912,9 @@
   "Wickeed": {
    "name": "Wickeed",
    "level": 87,
-   "vocation": "Master Sorcerer",
-   "residence": "Ankrahmun",
-   "last_login": "21 November 2026 (23:57)",
+   "vocation": "Sorcerer",
+   "residence": "Thais",
+   "last_login": "05 December 2026 (07:32)",
    "times_died_pvp": 3,
    "kills": 4,
    "unjustified": 0,
@@ -8242,14 +8201,14 @@
    "level": 109,
    "vocation": "Master Sorcerer",
    "residence": "Ankrahmun",
-   "last_login": "28 November 2026 (04:22)",
+   "last_login": "02 December 2026 (04:38)",
    "times_died_pvp": 5,
-   "kills": 8,
+   "kills": 7,
    "unjustified": 2,
-   "justified": 6,
-   "avg_victim_level": 98.5,
-   "level_gap": 10.5,
-   "danger_score": 33.3,
+   "justified": 5,
+   "avg_victim_level": 87.9,
+   "level_gap": 21.1,
+   "danger_score": 33.1,
    "class": "PK / Assassin",
    "victims": [
     {
@@ -8268,12 +8227,6 @@
      "victim": "Ghyz",
      "lv": 121,
      "date": "18 November 2026 (22:03)",
-     "unjustified": false
-    },
-    {
-     "victim": "Netoroxx",
-     "lv": 173,
-     "date": "18 November 2026 (05:18)",
      "unjustified": false
     },
     {
@@ -8333,17 +8286,17 @@
   },
   "Prosheus": {
    "name": "Prosheus",
-   "level": 136,
+   "level": 137,
    "vocation": "Master Sorcerer",
-   "residence": "Edron",
-   "last_login": "25 November 2026 (13:48)",
-   "times_died_pvp": 4,
-   "kills": 5,
+   "residence": "Thais",
+   "last_login": "03 December 2026 (09:39)",
+   "times_died_pvp": 3,
+   "kills": 4,
    "unjustified": 0,
-   "justified": 5,
-   "avg_victim_level": 113.2,
-   "level_gap": 22.8,
-   "danger_score": 7.5,
+   "justified": 4,
+   "avg_victim_level": 109.5,
+   "level_gap": 27.5,
+   "danger_score": 6.0,
    "class": "Guild-war / justified",
    "victims": [
     {
@@ -8362,12 +8315,6 @@
      "victim": "Plixua",
      "lv": 142,
      "date": "21 November 2026 (05:16)",
-     "unjustified": false
-    },
-    {
-     "victim": "Wiiliex",
-     "lv": 128,
-     "date": "20 November 2026 (18:26)",
      "unjustified": false
     },
     {
@@ -8477,6 +8424,53 @@
     }
    ]
   },
+  "Seelouco": {
+   "name": "Seelouco",
+   "level": 17,
+   "vocation": "Paladin",
+   "residence": "Thais",
+   "last_login": "09 November 2026 (20:03)",
+   "times_died_pvp": 5,
+   "kills": 5,
+   "unjustified": 3,
+   "justified": 2,
+   "avg_victim_level": 28.4,
+   "level_gap": -11.4,
+   "danger_score": 37.5,
+   "class": "PK / Assassin",
+   "victims": [
+    {
+     "victim": "Hood Trophy",
+     "lv": 48,
+     "date": "13 October 2026 (06:23)",
+     "unjustified": true
+    },
+    {
+     "victim": "Agnis Svnix",
+     "lv": 20,
+     "date": "13 October 2026 (06:13)",
+     "unjustified": false
+    },
+    {
+     "victim": "Izak Maldito",
+     "lv": 29,
+     "date": "08 November 2026 (05:05)",
+     "unjustified": true
+    },
+    {
+     "victim": "Machetero",
+     "lv": 15,
+     "date": "08 November 2026 (00:29)",
+     "unjustified": false
+    },
+    {
+     "victim": "Yamamoto",
+     "lv": 30,
+     "date": "04 November 2026 (01:06)",
+     "unjustified": true
+    }
+   ]
+  },
   "Switonski": {
    "name": "Switonski",
    "level": 41,
@@ -8531,17 +8525,17 @@
   },
   "A Lexander": {
    "name": "A Lexander",
-   "level": 140,
+   "level": 145,
    "vocation": "Master Sorcerer",
    "residence": "Darashia",
-   "last_login": "30 November 2026 (20:52)",
-   "times_died_pvp": 5,
+   "last_login": "07 December 2026 (16:47)",
+   "times_died_pvp": 3,
    "kills": 3,
    "unjustified": 1,
    "justified": 2,
    "avg_victim_level": 104.0,
-   "level_gap": 36.0,
-   "danger_score": 19.0,
+   "level_gap": 41.0,
+   "danger_score": 19.6,
    "class": "Occasional PK",
    "victims": [
     {
@@ -8564,77 +8558,12 @@
     }
    ]
   },
-  "Scream": {
-   "name": "Scream",
-   "level": 162,
-   "vocation": "Elder Druid",
-   "residence": "Ankrahmun",
-   "last_login": "30 November 2026 (22:58)",
-   "times_died_pvp": 5,
-   "kills": 8,
-   "unjustified": 0,
-   "justified": 8,
-   "avg_victim_level": 136.1,
-   "level_gap": 25.9,
-   "danger_score": 12.0,
-   "class": "Guild-war / justified",
-   "victims": [
-    {
-     "victim": "King Xuman",
-     "lv": 125,
-     "date": "28 November 2026 (05:24)",
-     "unjustified": false
-    },
-    {
-     "victim": "Manowar",
-     "lv": 174,
-     "date": "28 November 2026 (05:20)",
-     "unjustified": false
-    },
-    {
-     "victim": "Hypnotize",
-     "lv": 102,
-     "date": "25 July 2026 (01:52)",
-     "unjustified": false
-    },
-    {
-     "victim": "Netza Antraxz",
-     "lv": 164,
-     "date": "24 November 2026 (17:56)",
-     "unjustified": false
-    },
-    {
-     "victim": "The Best Mandrak",
-     "lv": 136,
-     "date": "24 November 2026 (17:48)",
-     "unjustified": false
-    },
-    {
-     "victim": "Leo Bunda",
-     "lv": 137,
-     "date": "23 November 2026 (07:25)",
-     "unjustified": false
-    },
-    {
-     "victim": "Patient",
-     "lv": 112,
-     "date": "21 November 2026 (05:23)",
-     "unjustified": false
-    },
-    {
-     "victim": "The Best Mandrak",
-     "lv": 139,
-     "date": "19 November 2026 (19:08)",
-     "unjustified": false
-    }
-   ]
-  },
   "Illuminati": {
    "name": "Illuminati",
    "level": 98,
    "vocation": "Master Sorcerer",
    "residence": "Thais",
-   "last_login": "29 November 2026 (03:05)",
+   "last_login": "06 December 2026 (02:57)",
    "times_died_pvp": 5,
    "kills": 2,
    "unjustified": 1,
@@ -8663,7 +8592,7 @@
    "level": 111,
    "vocation": "Master Sorcerer",
    "residence": "Thais",
-   "last_login": "28 November 2026 (05:17)",
+   "last_login": "02 December 2026 (03:03)",
    "times_died_pvp": 4,
    "kills": 1,
    "unjustified": 0,
@@ -8683,16 +8612,16 @@
   },
   "Ferumbrass": {
    "name": "Ferumbrass",
-   "level": 78,
+   "level": 85,
    "vocation": "Master Sorcerer",
    "residence": "Ankrahmun",
-   "last_login": "30 November 2026 (06:05)",
-   "times_died_pvp": 1,
+   "last_login": "07 December 2026 (23:18)",
+   "times_died_pvp": 0,
    "kills": 5,
    "unjustified": 2,
    "justified": 3,
    "avg_victim_level": 103.0,
-   "level_gap": -25.0,
+   "level_gap": -18.0,
    "danger_score": 27.5,
    "class": "PK / Assassin",
    "victims": [
@@ -8733,7 +8662,7 @@
    "level": 83,
    "vocation": "Royal Paladin",
    "residence": "Darashia",
-   "last_login": "26 November 2026 (05:48)",
+   "last_login": "07 December 2026 (05:19)",
    "times_died_pvp": 2,
    "kills": 2,
    "unjustified": 0,
@@ -8762,7 +8691,7 @@
    "level": 74,
    "vocation": "Royal Paladin",
    "residence": "Venore",
-   "last_login": "30 November 2026 (15:21)",
+   "last_login": "07 December 2026 (21:32)",
    "times_died_pvp": 3,
    "kills": 3,
    "unjustified": 1,
@@ -8823,17 +8752,17 @@
   },
   "Netorox": {
    "name": "Netorox",
-   "level": 121,
-   "vocation": "Elite Knight",
+   "level": 118,
+   "vocation": "Knight",
    "residence": "Thais",
-   "last_login": "30 November 2026 (18:10)",
+   "last_login": "07 December 2026 (02:18)",
    "times_died_pvp": 5,
    "kills": 2,
    "unjustified": 1,
    "justified": 1,
    "avg_victim_level": 87.0,
-   "level_gap": 34.0,
-   "danger_score": 17.2,
+   "level_gap": 31.0,
+   "danger_score": 16.9,
    "class": "Occasional PK",
    "victims": [
     {
@@ -8878,7 +8807,7 @@
    "level": 39,
    "vocation": "Druid",
    "residence": "Venore",
-   "last_login": "27 November 2026 (18:45)",
+   "last_login": "03 December 2026 (20:16)",
    "times_died_pvp": 5,
    "kills": 2,
    "unjustified": 2,
@@ -8902,126 +8831,19 @@
     }
    ]
   },
-  "Clapped Your Ass": {
-   "name": "Clapped Your Ass",
-   "level": 165,
-   "vocation": "Royal Paladin",
-   "residence": "Ankrahmun",
-   "last_login": "30 November 2026 (22:28)",
-   "times_died_pvp": 4,
-   "kills": 15,
-   "unjustified": 4,
-   "justified": 11,
-   "avg_victim_level": 106.5,
-   "level_gap": 58.5,
-   "danger_score": 69.8,
-   "class": "PK / Assassin",
-   "victims": [
-    {
-     "victim": "Leg",
-     "lv": 72,
-     "date": "30 October 2026 (19:45)",
-     "unjustified": true
-    },
-    {
-     "victim": "Sr Arthur",
-     "lv": 87,
-     "date": "30 October 2026 (19:40)",
-     "unjustified": false
-    },
-    {
-     "victim": "Lord Jerusky",
-     "lv": 151,
-     "date": "30 November 2026 (20:45)",
-     "unjustified": false
-    },
-    {
-     "victim": "Jcollsz",
-     "lv": 194,
-     "date": "30 November 2026 (01:35)",
-     "unjustified": false
-    },
-    {
-     "victim": "The Best Mandrak",
-     "lv": 136,
-     "date": "30 November 2026 (01:21)",
-     "unjustified": false
-    },
-    {
-     "victim": "Sm Denuaj",
-     "lv": 136,
-     "date": "28 November 2026 (20:24)",
-     "unjustified": false
-    },
-    {
-     "victim": "Paiitaon",
-     "lv": 204,
-     "date": "28 November 2026 (05:25)",
-     "unjustified": false
-    },
-    {
-     "victim": "Manowar",
-     "lv": 175,
-     "date": "28 November 2026 (05:17)",
-     "unjustified": false
-    },
-    {
-     "victim": "Jenayk Beretta",
-     "lv": 125,
-     "date": "22 November 2026 (05:38)",
-     "unjustified": false
-    },
-    {
-     "victim": "Ayn Rnd",
-     "lv": 25,
-     "date": "21 November 2026 (15:48)",
-     "unjustified": false
-    },
-    {
-     "victim": "No Cryy",
-     "lv": 53,
-     "date": "18 November 2026 (03:48)",
-     "unjustified": true
-    },
-    {
-     "victim": "No Cryy",
-     "lv": 58,
-     "date": "17 November 2026 (04:45)",
-     "unjustified": true
-    },
-    {
-     "victim": "Mindeater",
-     "lv": 73,
-     "date": "07 November 2026 (06:05)",
-     "unjustified": false
-    },
-    {
-     "victim": "Eduar",
-     "lv": 72,
-     "date": "05 November 2026 (05:44)",
-     "unjustified": false
-    },
-    {
-     "victim": "Sorcer Zao",
-     "lv": 37,
-     "date": "05 November 2026 (05:28)",
-     "unjustified": true
-    }
-   ]
-  },
   "Sectumsempra": {
    "name": "Sectumsempra",
    "level": 6,
    "vocation": "Sorcerer",
    "residence": "Darashia",
-   "last_login": "30 November 2026 (22:13)",
+   "last_login": "04 December 2026 (09:43)",
    "times_died_pvp": 3,
-   "kills": 3,
-   "unjustified": 3,
+   "kills": 4,
+   "unjustified": 4,
    "justified": 0,
-   "avg_victim_level": 39.3,
-   "level_gap": -33.3,
-   "danger_score": 34.5,
+   "avg_victim_level": 35.0,
+   "level_gap": -29.0,
+   "danger_score": 46.0,
    "class": "PK / Assassin",
    "victims": [
     {
@@ -9041,6 +8863,12 @@
      "lv": 64,
      "date": "27 November 2026 (12:35)",
      "unjustified": true
+    },
+    {
+     "victim": "Jlou Marron",
+     "lv": 22,
+     "date": "04 December 2026 (09:48)",
+     "unjustified": true
     }
    ]
   },
@@ -9051,18 +8879,24 @@
    "residence": "Thais",
    "last_login": "08 November 2026 (21:58)",
    "times_died_pvp": 4,
-   "kills": 1,
-   "unjustified": 1,
+   "kills": 2,
+   "unjustified": 2,
    "justified": 0,
-   "avg_victim_level": 22.0,
-   "level_gap": 26.0,
-   "danger_score": 14.8,
-   "class": "Occasional PK",
+   "avg_victim_level": 19.0,
+   "level_gap": 29.0,
+   "danger_score": 26.6,
+   "class": "PK / Assassin",
    "victims": [
     {
      "victim": "Jlou Marron",
      "lv": 22,
      "date": "05 November 2026 (17:38)",
+     "unjustified": true
+    },
+    {
+     "victim": "Julieth",
+     "lv": 16,
+     "date": "03 November 2026 (20:31)",
      "unjustified": true
     }
    ]
@@ -9205,22 +9039,16 @@
    "level": 114,
    "vocation": "Elder Druid",
    "residence": "Venore",
-   "last_login": "30 November 2026 (01:41)",
+   "last_login": "03 December 2026 (04:48)",
    "times_died_pvp": 5,
-   "kills": 2,
+   "kills": 1,
    "unjustified": 0,
-   "justified": 2,
-   "avg_victim_level": 174.5,
-   "level_gap": -60.5,
-   "danger_score": 3.0,
+   "justified": 1,
+   "avg_victim_level": 174.0,
+   "level_gap": -60.0,
+   "danger_score": 1.5,
    "class": "Guild-war / justified",
    "victims": [
-    {
-     "victim": "Maymort Amagerius",
-     "lv": 175,
-     "date": "30 November 2026 (01:23)",
-     "unjustified": false
-    },
     {
      "victim": "King Dady",
      "lv": 174,
@@ -9234,7 +9062,7 @@
    "level": 51,
    "vocation": "Elder Druid",
    "residence": "Thais",
-   "last_login": "30 November 2026 (22:13)",
+   "last_login": "06 December 2026 (21:35)",
    "times_died_pvp": 2,
    "kills": 9,
    "unjustified": 9,
@@ -9352,7 +9180,7 @@
    "level": 90,
    "vocation": "Master Sorcerer",
    "residence": "Ankrahmun",
-   "last_login": "30 November 2026 (20:59)",
+   "last_login": "02 December 2026 (19:12)",
    "times_died_pvp": 2,
    "kills": 1,
    "unjustified": 0,
@@ -9451,7 +9279,7 @@
    "level": 79,
    "vocation": "Elite Knight",
    "residence": "Venore",
-   "last_login": "30 November 2026 (03:26)",
+   "last_login": "03 December 2026 (19:34)",
    "times_died_pvp": 4,
    "kills": 6,
    "unjustified": 3,
@@ -9499,12 +9327,53 @@
     }
    ]
   },
+  "Netro": {
+   "name": "Netro",
+   "level": 23,
+   "vocation": "Master Sorcerer",
+   "residence": "Thais",
+   "last_login": "13 November 2026 (04:25)",
+   "times_died_pvp": 2,
+   "kills": 4,
+   "unjustified": 1,
+   "justified": 3,
+   "avg_victim_level": 18.5,
+   "level_gap": 4.5,
+   "danger_score": 16.6,
+   "class": "Occasional PK",
+   "victims": [
+    {
+     "victim": "Seelouco",
+     "lv": 17,
+     "date": "09 November 2026 (20:03)",
+     "unjustified": false
+    },
+    {
+     "victim": "La Puchaina",
+     "lv": 14,
+     "date": "08 November 2026 (05:07)",
+     "unjustified": false
+    },
+    {
+     "victim": "La Puchaina",
+     "lv": 15,
+     "date": "08 November 2026 (05:07)",
+     "unjustified": true
+    },
+    {
+     "victim": "Ondeadisimo",
+     "lv": 28,
+     "date": "02 November 2026 (04:07)",
+     "unjustified": false
+    }
+   ]
+  },
   "Yamamoto": {
    "name": "Yamamoto",
    "level": 30,
    "vocation": "Master Sorcerer",
    "residence": "Thais",
-   "last_login": "30 November 2026 (13:22)",
+   "last_login": "07 December 2026 (13:02)",
    "times_died_pvp": 4,
    "kills": 4,
    "unjustified": 1,
@@ -9636,9 +9505,9 @@
   "Diegosean": {
    "name": "Diegosean",
    "level": 69,
-   "vocation": "Elite Knight",
+   "vocation": "Knight",
    "residence": "Carlin",
-   "last_login": "22 November 2026 (22:23)",
+   "last_login": "06 December 2026 (23:35)",
    "times_died_pvp": 0,
    "kills": 1,
    "unjustified": 0,
@@ -9713,7 +9582,7 @@
    "level": 24,
    "vocation": "Master Sorcerer",
    "residence": "Edron",
-   "last_login": "29 November 2026 (22:18)",
+   "last_login": "06 December 2026 (11:27)",
    "times_died_pvp": 3,
    "kills": 1,
    "unjustified": 0,
@@ -9728,35 +9597,6 @@
      "lv": 37,
      "date": "19 November 2026 (08:38)",
      "unjustified": false
-    }
-   ]
-  },
-  "Mamalone": {
-   "name": "Mamalone",
-   "level": 145,
-   "vocation": "Elder Druid",
-   "residence": "Venore",
-   "last_login": "30 November 2026 (15:23)",
-   "times_died_pvp": 3,
-   "kills": 2,
-   "unjustified": 1,
-   "justified": 1,
-   "avg_victim_level": 123.0,
-   "level_gap": 22.0,
-   "danger_score": 15.8,
-   "class": "Occasional PK",
-   "victims": [
-    {
-     "victim": "Netoroxx",
-     "lv": 186,
-     "date": "30 November 2026 (01:09)",
-     "unjustified": false
-    },
-    {
-     "victim": "Perrito De Calle",
-     "lv": 60,
-     "date": "16 October 2026 (01:30)",
-     "unjustified": true
     }
    ]
   },
@@ -9794,7 +9634,7 @@
    "level": 44,
    "vocation": "Sorcerer",
    "residence": "Thais",
-   "last_login": "23 November 2026 (14:23)",
+   "last_login": "06 December 2026 (10:54)",
    "times_died_pvp": 3,
    "kills": 1,
    "unjustified": 0,
@@ -9879,29 +9719,6 @@
      "lv": 52,
      "date": "16 October 2026 (03:14)",
      "unjustified": true
-    }
-   ]
-  },
-  "The Best Mandrak": {
-   "name": "The Best Mandrak",
-   "level": 135,
-   "vocation": "Elite Knight",
-   "residence": "Thais",
-   "last_login": "30 November 2026 (21:22)",
-   "times_died_pvp": 5,
-   "kills": 1,
-   "unjustified": 0,
-   "justified": 1,
-   "avg_victim_level": 138.0,
-   "level_gap": -3.0,
-   "danger_score": 1.5,
-   "class": "Guild-war / justified",
-   "victims": [
-    {
-     "victim": "Paladink",
-     "lv": 138,
-     "date": "24 November 2026 (00:02)",
-     "unjustified": false
     }
    ]
   },
@@ -9992,6 +9809,35 @@
     }
    ]
   },
+  "Mamalone": {
+   "name": "Mamalone",
+   "level": 155,
+   "vocation": "Elder Druid",
+   "residence": "Venore",
+   "last_login": "07 December 2026 (21:35)",
+   "times_died_pvp": 4,
+   "kills": 2,
+   "unjustified": 1,
+   "justified": 1,
+   "avg_victim_level": 123.0,
+   "level_gap": 32.0,
+   "danger_score": 17.0,
+   "class": "Occasional PK",
+   "victims": [
+    {
+     "victim": "Se Vende",
+     "lv": 186,
+     "date": "30 November 2026 (01:09)",
+     "unjustified": false
+    },
+    {
+     "victim": "Perrito De Calle",
+     "lv": 60,
+     "date": "16 October 2026 (01:30)",
+     "unjustified": true
+    }
+   ]
+  },
   "Maddog": {
    "name": "Maddog",
    "level": 73,
@@ -10076,17 +9922,17 @@
   },
   "Pumpernikiel": {
    "name": "Pumpernikiel",
-   "level": 123,
+   "level": 128,
    "vocation": "Royal Paladin",
    "residence": "Edron",
-   "last_login": "30 November 2026 (21:55)",
+   "last_login": "07 December 2026 (19:52)",
    "times_died_pvp": 0,
    "kills": 1,
    "unjustified": 1,
    "justified": 0,
    "avg_victim_level": 42.0,
-   "level_gap": 81.0,
-   "danger_score": 21.6,
+   "level_gap": 86.0,
+   "danger_score": 22.2,
    "class": "Occasional PK",
    "victims": [
     {
@@ -10099,17 +9945,17 @@
   },
   "Punx": {
    "name": "Punx",
-   "level": 113,
+   "level": 122,
    "vocation": "Royal Paladin",
-   "residence": "Venore",
-   "last_login": "30 November 2026 (22:10)",
+   "residence": "Edron",
+   "last_login": "07 December 2026 (22:10)",
    "times_died_pvp": 0,
    "kills": 2,
    "unjustified": 1,
    "justified": 1,
    "avg_victim_level": 46.5,
-   "level_gap": 66.5,
-   "danger_score": 21.3,
+   "level_gap": 75.5,
+   "danger_score": 22.4,
    "class": "Occasional PK",
    "victims": [
     {
@@ -10317,6 +10163,35 @@
     }
    ]
   },
+  "Dwarf Master": {
+   "name": "Dwarf Master",
+   "level": 70,
+   "vocation": "Master Sorcerer",
+   "residence": "Venore",
+   "last_login": "14 November 2026 (23:29)",
+   "times_died_pvp": 1,
+   "kills": 2,
+   "unjustified": 2,
+   "justified": 0,
+   "avg_victim_level": 51.5,
+   "level_gap": 18.5,
+   "danger_score": 25.3,
+   "class": "PK / Assassin",
+   "victims": [
+    {
+     "victim": "Spoko Kolo",
+     "lv": 41,
+     "date": "11 November 2026 (08:09)",
+     "unjustified": true
+    },
+    {
+     "victim": "Tulaconpox",
+     "lv": 62,
+     "date": "09 November 2026 (07:55)",
+     "unjustified": true
+    }
+   ]
+  },
   "Skol": {
    "name": "Skol",
    "level": 26,
@@ -10457,6 +10332,29 @@
     }
    ]
   },
+  "Agnis Svnix": {
+   "name": "Agnis Svnix",
+   "level": 18,
+   "vocation": "Paladin",
+   "residence": "Carlin",
+   "last_login": "06 November 2026 (06:24)",
+   "times_died_pvp": 3,
+   "kills": 1,
+   "unjustified": 1,
+   "justified": 0,
+   "avg_victim_level": 31.0,
+   "level_gap": -13.0,
+   "danger_score": 11.5,
+   "class": "Occasional PK",
+   "victims": [
+    {
+     "victim": "The",
+     "lv": 31,
+     "date": "13 October 2026 (05:57)",
+     "unjustified": true
+    }
+   ]
+  },
   "George Walker Bush": {
    "name": "George Walker Bush",
    "level": 39,
@@ -10476,6 +10374,29 @@
      "victim": "The Last Tank",
      "lv": 21,
      "date": "10 October 2026 (03:44)",
+     "unjustified": true
+    }
+   ]
+  },
+  "Tyrone Revolut": {
+   "name": "Tyrone Revolut",
+   "level": null,
+   "vocation": null,
+   "residence": null,
+   "last_login": null,
+   "times_died_pvp": 0,
+   "kills": 1,
+   "unjustified": 1,
+   "justified": 0,
+   "avg_victim_level": 80.0,
+   "level_gap": 0,
+   "danger_score": 11.5,
+   "class": "Occasional PK",
+   "victims": [
+    {
+     "victim": "The Punisher",
+     "lv": 80,
+     "date": "09 December 2025 (01:59)",
      "unjustified": true
     }
    ]
@@ -10528,17 +10449,17 @@
   },
   "Sung Jinwoo": {
    "name": "Sung Jinwoo",
-   "level": 86,
+   "level": 88,
    "vocation": "Master Sorcerer",
    "residence": "Thais",
-   "last_login": "30 November 2026 (01:35)",
+   "last_login": "07 December 2026 (21:17)",
    "times_died_pvp": 3,
    "kills": 3,
    "unjustified": 3,
    "justified": 0,
    "avg_victim_level": 60.7,
-   "level_gap": 25.3,
-   "danger_score": 37.7,
+   "level_gap": 27.3,
+   "danger_score": 37.9,
    "class": "PK / Assassin",
    "victims": [
     {
@@ -10557,29 +10478,6 @@
      "victim": "Truker",
      "lv": 52,
      "date": "09 November 2026 (05:43)",
-     "unjustified": true
-    }
-   ]
-  },
-  "Dwarf Master": {
-   "name": "Dwarf Master",
-   "level": 70,
-   "vocation": "Master Sorcerer",
-   "residence": "Venore",
-   "last_login": "14 November 2026 (23:29)",
-   "times_died_pvp": 1,
-   "kills": 1,
-   "unjustified": 1,
-   "justified": 0,
-   "avg_victim_level": 62.0,
-   "level_gap": 8.0,
-   "danger_score": 12.5,
-   "class": "Occasional PK",
-   "victims": [
-    {
-     "victim": "Tulaconpox",
-     "lv": 62,
-     "date": "09 November 2026 (07:55)",
      "unjustified": true
     }
    ]
@@ -10673,17 +10571,17 @@
   },
   "Lisciu": {
    "name": "Lisciu",
-   "level": 103,
+   "level": 110,
    "vocation": "Royal Paladin",
    "residence": "Ankrahmun",
-   "last_login": "30 November 2026 (19:00)",
+   "last_login": "07 December 2026 (21:47)",
    "times_died_pvp": 2,
    "kills": 1,
    "unjustified": 1,
    "justified": 0,
    "avg_victim_level": 44.0,
-   "level_gap": 59.0,
-   "danger_score": 18.9,
+   "level_gap": 66.0,
+   "danger_score": 19.8,
    "class": "Occasional PK",
    "victims": [
     {
@@ -10696,17 +10594,17 @@
   },
   "Friendly Player": {
    "name": "Friendly Player",
-   "level": 95,
+   "level": 108,
    "vocation": "Elder Druid",
    "residence": "Thais",
-   "last_login": "30 November 2026 (21:37)",
+   "last_login": "07 December 2026 (19:24)",
    "times_died_pvp": 3,
    "kills": 2,
    "unjustified": 1,
    "justified": 1,
    "avg_victim_level": 47.5,
-   "level_gap": 47.5,
-   "danger_score": 18.9,
+   "level_gap": 60.5,
+   "danger_score": 20.6,
    "class": "Occasional PK",
    "victims": [
     {
@@ -10725,17 +10623,17 @@
   },
   "Legolitas": {
    "name": "Legolitas",
-   "level": 93,
+   "level": 101,
    "vocation": "Royal Paladin",
    "residence": "Darashia",
-   "last_login": "30 November 2026 (21:41)",
+   "last_login": "07 December 2026 (22:58)",
    "times_died_pvp": 0,
    "kills": 1,
    "unjustified": 1,
    "justified": 0,
    "avg_victim_level": 20.0,
-   "level_gap": 73.0,
-   "danger_score": 20.6,
+   "level_gap": 81.0,
+   "danger_score": 21.6,
    "class": "Occasional PK",
    "victims": [
     {
@@ -10883,16 +10781,16 @@
   },
   "Poseidon": {
    "name": "Poseidon",
-   "level": 30,
+   "level": 29,
    "vocation": "Elite Knight",
    "residence": "Thais",
-   "last_login": "30 November 2026 (09:55)",
+   "last_login": "02 December 2026 (06:44)",
    "times_died_pvp": 5,
    "kills": 1,
    "unjustified": 0,
    "justified": 1,
    "avg_victim_level": 17.0,
-   "level_gap": 13.0,
+   "level_gap": 12.0,
    "danger_score": 1.5,
    "class": "Guild-war / justified",
    "victims": [
@@ -10930,6 +10828,29 @@
      "lv": 18,
      "date": "11 November 2026 (05:22)",
      "unjustified": true
+    }
+   ]
+  },
+  "Purulent Bolt": {
+   "name": "Purulent Bolt",
+   "level": 118,
+   "vocation": "Royal Paladin",
+   "residence": "Thais",
+   "last_login": "07 December 2026 (04:54)",
+   "times_died_pvp": 3,
+   "kills": 1,
+   "unjustified": 0,
+   "justified": 1,
+   "avg_victim_level": 114.0,
+   "level_gap": 4.0,
+   "danger_score": 1.5,
+   "class": "Guild-war / justified",
+   "victims": [
+    {
+     "victim": "Yofran",
+     "lv": 114,
+     "date": "09 August 2026 (06:31)",
+     "unjustified": false
     }
    ]
   },
@@ -11068,16 +10989,16 @@
   },
   "Super Tizok": {
    "name": "Super Tizok",
-   "level": 83,
+   "level": 84,
    "vocation": "Elite Knight",
    "residence": "Ab'Dendriel",
-   "last_login": "28 November 2026 (02:40)",
+   "last_login": "04 December 2026 (03:32)",
    "times_died_pvp": 0,
    "kills": 1,
    "unjustified": 0,
    "justified": 1,
    "avg_victim_level": 20.0,
-   "level_gap": 63.0,
+   "level_gap": 64.0,
    "danger_score": 1.5,
    "class": "Guild-war / justified",
    "victims": [
@@ -11114,17 +11035,17 @@
   },
   "Pandazord": {
    "name": "Pandazord",
-   "level": 74,
+   "level": 90,
    "vocation": "Royal Paladin",
    "residence": "Darashia",
-   "last_login": "21 November 2026 (02:17)",
+   "last_login": "06 December 2026 (23:27)",
    "times_died_pvp": 2,
    "kills": 1,
    "unjustified": 1,
    "justified": 0,
    "avg_victim_level": 41.0,
-   "level_gap": 33.0,
-   "danger_score": 15.6,
+   "level_gap": 49.0,
+   "danger_score": 17.6,
    "class": "Occasional PK",
    "victims": [
     {
@@ -11160,16 +11081,16 @@
   },
   "Zivux": {
    "name": "Zivux",
-   "level": 140,
+   "level": 153,
    "vocation": "Elite Knight",
    "residence": "Nivarya",
-   "last_login": "30 November 2026 (18:02)",
+   "last_login": "07 December 2026 (10:20)",
    "times_died_pvp": 0,
    "kills": 1,
    "unjustified": 0,
    "justified": 1,
    "avg_victim_level": 18.0,
-   "level_gap": 122.0,
+   "level_gap": 135.0,
    "danger_score": 1.5,
    "class": "Guild-war / justified",
    "victims": [
@@ -11185,8 +11106,8 @@
    "name": "El Compaa Tony",
    "level": 59,
    "vocation": "Elder Druid",
-   "residence": "Edron",
-   "last_login": "25 November 2026 (03:18)",
+   "residence": "Carlin",
+   "last_login": "05 December 2026 (08:28)",
    "times_died_pvp": 4,
    "kills": 1,
    "unjustified": 1,
@@ -11402,17 +11323,17 @@
   },
   "Crayolazord": {
    "name": "Crayolazord",
-   "level": 57,
+   "level": 58,
    "vocation": "Royal Paladin",
    "residence": "Edron",
-   "last_login": "30 November 2026 (12:25)",
+   "last_login": "07 December 2026 (10:56)",
    "times_died_pvp": 1,
    "kills": 1,
    "unjustified": 1,
    "justified": 0,
    "avg_victim_level": 8.0,
-   "level_gap": 49.0,
-   "danger_score": 17.6,
+   "level_gap": 50.0,
+   "danger_score": 17.8,
    "class": "Occasional PK",
    "victims": [
     {
@@ -11507,9 +11428,9 @@
   "Power Bolt": {
    "name": "Power Bolt",
    "level": 80,
-   "vocation": "Royal Paladin",
-   "residence": "Darashia",
-   "last_login": "26 November 2026 (17:44)",
+   "vocation": "Paladin",
+   "residence": "Thais",
+   "last_login": "07 December 2026 (05:22)",
    "times_died_pvp": 1,
    "kills": 2,
    "unjustified": 2,
@@ -11581,16 +11502,16 @@
   },
   "Peter": {
    "name": "Peter",
-   "level": 121,
+   "level": 134,
    "vocation": "Elite Knight",
    "residence": "Thais",
-   "last_login": "30 November 2026 (19:54)",
+   "last_login": "07 December 2026 (23:54)",
    "times_died_pvp": 1,
    "kills": 1,
    "unjustified": 0,
    "justified": 1,
    "avg_victim_level": 29.0,
-   "level_gap": 92.0,
+   "level_gap": 105.0,
    "danger_score": 1.5,
    "class": "Guild-war / justified",
    "victims": [
@@ -11627,35 +11548,6 @@
      "victim": "Sinistro Soul",
      "lv": 19,
      "date": "07 October 2026 (07:27)",
-     "unjustified": false
-    }
-   ]
-  },
-  "Netro": {
-   "name": "Netro",
-   "level": 23,
-   "vocation": "Master Sorcerer",
-   "residence": "Thais",
-   "last_login": "13 November 2026 (04:25)",
-   "times_died_pvp": 2,
-   "kills": 2,
-   "unjustified": 0,
-   "justified": 2,
-   "avg_victim_level": 22.5,
-   "level_gap": 0.5,
-   "danger_score": 3.0,
-   "class": "Guild-war / justified",
-   "victims": [
-    {
-     "victim": "Seelouco",
-     "lv": 17,
-     "date": "09 November 2026 (20:03)",
-     "unjustified": false
-    },
-    {
-     "victim": "Ondeadisimo",
-     "lv": 28,
-     "date": "02 November 2026 (04:07)",
      "unjustified": false
     }
    ]
@@ -11786,7 +11678,7 @@
    "level": 10,
    "vocation": "Druid",
    "residence": "Thais",
-   "last_login": "27 November 2026 (20:16)",
+   "last_login": "07 December 2026 (06:10)",
    "times_died_pvp": 5,
    "kills": 1,
    "unjustified": 1,
@@ -11991,16 +11883,16 @@
   },
   "Er Teto": {
    "name": "Er Teto",
-   "level": 105,
+   "level": 112,
    "vocation": "Royal Paladin",
    "residence": "Thais",
-   "last_login": "30 November 2026 (17:32)",
+   "last_login": "07 December 2026 (23:40)",
    "times_died_pvp": 0,
    "kills": 1,
    "unjustified": 0,
    "justified": 1,
    "avg_victim_level": 14.0,
-   "level_gap": 91.0,
+   "level_gap": 98.0,
    "danger_score": 1.5,
    "class": "Guild-war / justified",
    "victims": [
@@ -12040,7 +11932,7 @@
    "level": 63,
    "vocation": "Elder Druid",
    "residence": "Ankrahmun",
-   "last_login": "30 November 2026 (21:34)",
+   "last_login": "07 December 2026 (23:58)",
    "times_died_pvp": 4,
    "kills": 1,
    "unjustified": 0,
@@ -12109,7 +12001,7 @@
    "level": 42,
    "vocation": "Master Sorcerer",
    "residence": "Thais",
-   "last_login": "30 November 2026 (22:03)",
+   "last_login": "07 December 2026 (22:06)",
    "times_died_pvp": 1,
    "kills": 1,
    "unjustified": 1,
@@ -12247,7 +12139,7 @@
    "level": 81,
    "vocation": "Royal Paladin",
    "residence": "Venore",
-   "last_login": "30 November 2026 (09:33)",
+   "last_login": "01 December 2026 (21:54)",
    "times_died_pvp": 3,
    "kills": 1,
    "unjustified": 0,
