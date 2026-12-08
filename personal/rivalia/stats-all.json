@@ -1176,6 +1176,71 @@
       "Magic Plate Boots"
     ]
   },
+  "demon-overlord": {
+    "name": "Demon Overlord",
+    "health": 12300,
+    "experience": 9000,
+    "speed": 140,
+    "race": "undead",
+    "armor": 60,
+    "defense": 98,
+    "corpse": 0,
+    "summonable": false,
+    "convinceable": false,
+    "pushable": false,
+    "immunities": [
+      "Energy",
+      "Fire",
+      "Death",
+      "Invisible",
+      "Life Drain",
+      "Outfit",
+      "Paralyze",
+      "Poison"
+    ],
+    "attacks": [
+      "Melee",
+      "Energy (630-450)",
+      "Deathfield",
+      "Death (300-165)",
+      "Mana Drain (150-60)"
+    ],
+    "loot": [
+      "Gold Coin",
+      "Coconut",
+      "Fire Mushroom",
+      "Double Axe",
+      "Small Emerald",
+      "Demon Horn",
+      "Demonic Essence",
+      "Heavy Halberd",
+      "Talon",
+      "Orb",
+      "Vanquisher",
+      "Golden Sickle",
+      "Stealth Ring",
+      "Purple Tome",
+      "Devil Helmet",
+      "Gold Ring",
+      "Platinum Amulet",
+      "Ice Rapier",
+      "Ring Of Healing",
+      "Demon Shield",
+      "Tempest Shield",
+      "Might Ring",
+      "Demon's Heart",
+      "Revenant Mask",
+      "Revenant Legs",
+      "Revenant Boots",
+      "Revenant Armor",
+      "Magic Plate Boots",
+      "Magic Plate Legs"
+    ],
+    "summons": [
+      "Death Elemental"
+    ],
+    "melee_unknown": true
+  },
   "demon-skeleton": {
     "name": "Demon Skeleton",
     "health": 400,
@@ -2447,6 +2512,62 @@
       "Ancient Whisper"
     ]
   },
+  "glacial-wyrm": {
+    "name": "Glacial Wyrm",
+    "health": 10000,
+    "experience": 5600,
+    "speed": 140,
+    "race": "blood",
+    "armor": 60,
+    "defense": 70,
+    "corpse": 0,
+    "summonable": false,
+    "convinceable": false,
+    "pushable": false,
+    "immunities": [
+      "Ice",
+      "Invisible",
+      "Outfit",
+      "Paralyze",
+      "Poison",
+      "Life Drain"
+    ],
+    "attacks": [
+      "Melee",
+      "Ice (700-350)",
+      "Ice (400-200)",
+      "Ice (450-250)",
+      "Speed"
+    ],
+    "loot": [
+      "Gold Coin",
+      "Dragon Ham",
+      "Platinum Coin",
+      "Small Sapphire",
+      "Small Amethyst",
+      "Frost Dragon Claw",
+      "Crusader Helmet",
+      "Ice Rapier",
+      "Permafrost Longsword",
+      "Permafrost Morningstar",
+      "Frost Dragon Wing",
+      "Plate Armor",
+      "Steel Boots",
+      "Silver Mace",
+      "Glacier Kilt",
+      "Crystallized Crossbow",
+      "Ancient Armor",
+      "Frozen Shield",
+      "Frozen Heartstone",
+      "Dune Helmet",
+      "Dune Boots"
+    ],
+    "resist": {
+      "Fire": "115% resistant",
+      "Energy": "90% resistant"
+    },
+    "melee_unknown": true
+  },
   "goblin": {
     "name": "Goblin",
     "health": 50,
@@ -2843,6 +2964,63 @@
       "Vampire Shield",
       "Blue Robe"
     ]
+  },
+  "infernalist": {
+    "name": "Infernalist",
+    "health": 6400,
+    "experience": 8000,
+    "speed": 130,
+    "race": "blood",
+    "armor": 48,
+    "defense": 75,
+    "corpse": 0,
+    "summonable": false,
+    "convinceable": false,
+    "pushable": false,
+    "immunities": [
+      "Death",
+      "Fire",
+      "Invisible",
+      "Outfit",
+      "Paralyze",
+      "Poison"
+    ],
+    "attacks": [
+      "Melee",
+      "Death (410-290)",
+      "Deathfield",
+      "Deathfield",
+      "Death (340-180)",
+      "Speed",
+      "Mana Drain (150-70)",
+      "Death (210-90)"
+    ],
+    "loot": [
+      "Gold Coin",
+      "Cherry",
+      "Candlestick",
+      "Inkwell",
+      "Bread",
+      "Poison Dagger",
+      "Skull Staff",
+      "Energy Ring",
+      "Dark Mushroom",
+      "Mind Stone",
+      "Blue Robe",
+      "Small Sapphire",
+      "Talon",
+      "Crystal Ring",
+      "Stone Skin Amulet",
+      "Magician Hat",
+      "Red Tome",
+      "Golden Armor",
+      "Ring Of The Sky",
+      "Staff Of Might"
+    ],
+    "summons": [
+      "Stone Golem"
+    ],
+    "melee_unknown": true
   },
   "jothun": {
     "name": "Jothun",
@@ -4220,6 +4398,42 @@
     ],
     "loot": null
   },
+  "rimewing": {
+    "name": "Rimewing",
+    "health": 1500,
+    "experience": 1600,
+    "speed": 110,
+    "race": "blood",
+    "armor": 22,
+    "defense": 30,
+    "corpse": 0,
+    "summonable": false,
+    "convinceable": false,
+    "pushable": false,
+    "immunities": [
+      "Ice",
+      "Invisible",
+      "Paralyze"
+    ],
+    "attacks": [
+      "Melee",
+      "Ice (130-60)",
+      "Rimewingdive (220-120)",
+      "Glacialgust (180-100)",
+      "Shardrain (110-60)"
+    ],
+    "loot": [
+      "Gold Coin",
+      "Meat",
+      "Platinum Coin",
+      "Small Sapphire",
+      "Ice Rapier"
+    ],
+    "resist": {
+      "Fire": "115% resistant"
+    },
+    "melee_unknown": true
+  },
   "rotworm": {
     "name": "Rotworm",
     "health": 65,
@@ -5438,6 +5652,48 @@
       "Doll",
       "War Hammer"
     ]
+  },
+  "winter-dragon": {
+    "name": "Winter Dragon",
+    "health": 1450,
+    "experience": 950,
+    "speed": 50,
+    "race": "blood",
+    "armor": 27,
+    "defense": 40,
+    "corpse": 0,
+    "summonable": false,
+    "convinceable": false,
+    "pushable": false,
+    "immunities": [
+      "Ice",
+      "Invisible",
+      "Paralyze",
+      "Poison"
+    ],
+    "attacks": [
+      "Melee",
+      "Ice (180-110)",
+      "Ice (120-60)"
+    ],
+    "loot": [
+      "Gold Coin",
+      "Dragon Ham",
+      "Steel Shield",
+      "Power Bolt",
+      "Small Sapphire",
+      "Steel Helmet",
+      "Frost Dragon Claw",
+      "Plate Legs",
+      "Frost Dragon Wing",
+      "Permafrost Longsword",
+      "Dragon Shield",
+      "Life Crystal"
+    ],
+    "resist": {
+      "Fire": "110% resistant"
+    },
+    "melee_unknown": true
   },
   "winter-guardian": {
     "name": "Winter Guardian",
