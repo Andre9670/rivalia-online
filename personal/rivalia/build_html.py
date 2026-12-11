@@ -17,6 +17,8 @@ pkworld = json.loads(pkmap).get('world') or 'Aeternum'   # label used in the PK 
 rels = open('relationships.json').read()             # player relationship graph (build_relationships.py): allies/enemies/co-faction
 items_json = open('items-data.json', encoding='utf-8').read() if os.path.exists('items-data.json') else '{"cats":[],"pools":[],"items":[]}'   # item library (refresh_items.py + build_items.py); optional
 items_spr = open('items-sprites.json', encoding='utf-8').read() if os.path.exists('items-sprites.json') else '{}'     # {spriteId: base64 png}
+qg_json = open('quest-guides.json', encoding='utf-8').read() if os.path.exists('quest-guides.json') else '{"quests":[],"credit":""}'   # quest guides (build_quest_guides.py); optional
+qg_img = open('quest-guides-img.json', encoding='utf-8').read() if os.path.exists('quest-guides-img.json') else '{}'
 npcs = open('npcs.json').read() if os.path.exists('npcs.json') else '{"npcs":[],"n_with_coords":0,"n_with_offers":0}'  # NPC directory (build_npcs.py); optional, not in weekly cron
 # Rivalia hunting zones (wiki) -> monster lists per Ankrahmun tomb, for the Tombs layer popups
 _tomb_zones = {}
@@ -392,6 +394,48 @@ TEMPLATE = r'''<!DOCTYPE html>
   #itemBody .itbest{color:var(--acc);font-weight:700}
   #itemBody .itmore{color:var(--dim);font-size:12px;padding:8px 2px}
   @media (max-width:700px){ #itemBody .it-tbl .hm{display:none} #itemBody table.it-tbl{min-width:0} #itemBar label{margin-left:0;width:100%} }
+  /* ===== 📜 Quest guides ===== */
+  #qgTabs{display:flex;gap:6px;padding:10px 16px 0;flex-wrap:wrap}
+  .qgtab{flex:1;min-width:120px;padding:8px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;color:var(--dim);font-size:12.5px;cursor:pointer;font-weight:600}
+  .qgtab.on{background:var(--qc);color:#04121d;border-color:var(--qc)} .qgtab small{opacity:.7}
+  .qghead{border:1px solid var(--line);border-left:4px solid var(--qc);background:var(--panel2);border-radius:10px;padding:10px 12px;margin-bottom:10px}
+  .qgtitle{font-size:16px;font-weight:700} .qgsrc{font-size:11px;color:var(--dim);margin:2px 0 6px}
+  .qgmeta{width:100%;font-size:12px;border-collapse:collapse} .qgmeta th{text-align:left;color:var(--dim);font-weight:600;padding:2px 10px 2px 0;white-space:nowrap;vertical-align:top;width:1%} .qgmeta td{padding:2px 0;line-height:1.5}
+  .qgbring{margin-top:7px;font-size:12px} .qgbi{display:inline-block;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:1px 8px;margin:2px 4px 2px 0;font-size:11.5px}
+  .qgcheck,.qgdanger{border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin-bottom:10px;font-size:12px;line-height:1.7}
+  .qgch-h{font-weight:700;font-size:13px;margin-bottom:3px} .qgch-h small{font-weight:400;color:var(--dim);margin-left:6px}
+  .qgck{display:inline-block;border-radius:10px;padding:0 8px;margin:2px 4px 2px 0;font-size:11.5px;border:1px solid}
+  .qgck.ok{color:var(--ok);background:rgba(95,211,138,.12);border-color:rgba(95,211,138,.4)}
+  .qgck.no{color:#ffb347;background:rgba(255,179,71,.12);border-color:rgba(255,179,71,.45)}
+  .qgch-n{font-size:10.5px;color:var(--dim);line-height:1.5;margin-top:4px}
+  .qgrisk{border-radius:8px;padding:6px 10px;margin:6px 0;font-size:12px;line-height:1.5;border:1px solid;border-left-width:4px}
+  .r-time{background:rgba(255,179,71,.1);border-color:#ffb347} .r-warn{background:rgba(255,213,79,.08);border-color:#e6c84a}
+  .r-fight{background:rgba(255,125,60,.1);border-color:#ff7d3c} .r-noreturn,.r-loot{background:rgba(255,93,108,.13);border-color:#ff5d6c}
+  .qgdoubt{margin-bottom:10px;font-size:12px} .qgdoubt summary{cursor:pointer;color:var(--dim)} .qgdoubt ul{margin:6px 0 0 18px;padding:0;line-height:1.55}
+  .qgbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:12px;margin:4px 0 10px}
+  .qgchk{display:flex;gap:6px;align-items:center;cursor:pointer;color:var(--dim)} .qgchk small{opacity:.8}
+  .qga{background:var(--panel2);border:1px solid var(--line);color:var(--txt);border-radius:7px;padding:4px 9px;font-size:11.5px;cursor:pointer} .qga:hover{border-color:var(--acc2);background:#33405a} .qga small{color:var(--dim)}
+  .qgpart{margin-bottom:8px} .qgpart>summary{cursor:pointer;font-weight:700;font-size:13.5px;padding:7px 2px;position:sticky;top:0;background:var(--panel);z-index:2;border-bottom:1px solid var(--line)}
+  .qgstep{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid #222937} .qgstep.done{opacity:.55} .qgstep.flash{animation:qgflash 1.6s}
+  @keyframes qgflash{0%,60%{background:rgba(95,211,138,.18)}100%{background:transparent}}
+  .qgn{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--qc);background:transparent;color:var(--qc);font-weight:700;font-size:12px;cursor:pointer} .qgstep.done .qgn{background:var(--qc);color:#04121d}
+  .qgsb{flex:1;min-width:0} .qgt{font-size:13px;line-height:1.55} .qgt code{background:#1d2735;border:1px solid var(--line);border-radius:6px;padding:0 5px;font-size:12px;color:#cfe3ff}
+  .qgsay{margin:6px 0;display:flex;flex-wrap:wrap;gap:4px 3px;align-items:center}
+  .qgmsg{background:#1d2735;border:1px solid var(--line);border-radius:10px;padding:1px 9px;font-family:ui-monospace,Consolas,monospace;font-size:11.5px;color:#cfe3ff}
+  .qgar{color:var(--dim);font-size:11px} .qgsep{color:var(--dim);font-size:11px;font-style:italic;margin:0 4px}
+  .qgwho{font-size:11.5px;color:#ffb347;margin:5px 0}
+  .qgimgs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0} .qgimgs figure{margin:0;max-width:min(100%,330px);cursor:zoom-in}
+  .qgimgs img{max-width:100%;height:auto;border-radius:6px;border:1px solid var(--line);display:block} .qgimgs figcaption{font-size:10.5px;color:var(--dim);margin-top:2px;line-height:1.35}
+  .qgmiss{font-size:11px;color:var(--dim);border:1px dashed var(--line);border-radius:7px;padding:4px 8px;margin:6px 0}
+  .qgacts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px} .qgleg{font-size:11.5px;padding:2px 0} .qgleg.no{color:var(--dim)}
+  .qgpins{margin:12px 0 4px;font-size:12px} .qgpins summary{cursor:pointer;color:var(--dim)} .qgpinsb{display:flex;flex-direction:column;gap:6px;align-items:flex-start;margin-top:6px}
+  .qgpinsb textarea{width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--txt);border-radius:7px;padding:6px;font-size:11px}
+  .qgcredit{font-size:10.5px;color:var(--dim);line-height:1.5;margin-top:10px}
+  .qgstw .qgst{width:26px;height:26px;border-radius:50%;background:var(--qc);color:#04121d;font:700 12px/22px system-ui,sans-serif;text-align:center;border:2px solid #fff;box-shadow:0 1px 6px rgba(0,0,0,.7)} .qgstw .qgst.approx{border-style:dashed;opacity:.92}
+  #qgHint{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:2100;display:none;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--acc2);border-radius:10px;padding:8px 12px;font-size:12.5px;box-shadow:0 6px 24px rgba(0,0,0,.6);max-width:92vw} #qgHint.show{display:flex}
+  #qgLight{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:2200;display:none;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:zoom-out;padding:12px} #qgLight.show{display:flex}
+  #qgLight img{max-width:94vw;max-height:84vh;width:auto;height:auto;min-width:min(94vw,560px);object-fit:contain;background:#000;border-radius:6px;image-rendering:pixelated} #qgLight div{font-size:12px;color:#cdd6e6}
+  @media (max-width:700px){ .qgtab{min-width:0;font-size:11.5px;padding:7px 4px} .qgstep{gap:8px} }
   #pkBody tr.prow:hover{background:var(--panel2)}
   #pkBody .u{color:#ff5d6c;font-weight:700}
   #pkBody .pkb{display:inline-block;padding:1px 7px;border-radius:11px;font-size:10.5px;font-weight:700}
@@ -681,6 +725,7 @@ TEMPLATE = r'''<!DOCTYPE html>
         <button class="btn" id="taskBtn" title="Weekly-task helper: YOU pick a task (a monster) from the full list, one at a time, and it shows the best place & way to do it — densest floor / best hunting area, farmability for your char, with Show-on-map and route.">📋 Task Helper</button>
         <button class="btn" id="npcBtn" title="Rivalia NPC directory (355): by city, with what they buy/sell and at what price (authoritative Rivalia data). 📍 = approximate position from Tibiantis 7.7.">🧙 Directory</button>
         <button class="btn" id="itemBtn" title="Item library: every Rivalia item (stats, possible attributes, droppers, NPC prices) with a Knight / Paladin / Mage filter. The vocation tag is INFERRED from the item data — the official site lists no vocation requirement.">📦 Items</button>
+        <button class="btn" id="qgBtn" title="Step-by-step guides for Ape City, Explorer Society and Queen of the Banshees (Tibialatin wiki, with its photos): numbered stops on the map where a position is known, your own exact pins, route between stops. Source is Tibia Latina, NOT Rivalia — see the Rivalia check inside.">📜 Quest guides</button>
         <button class="btn" id="npcPinBtn" title="Show NPCs as pins on the map (APPROXIMATE position, ref Tibiantis 7.7 — verify in-game). Pins on the current floor, popup with offers.">📍 NPC: Off</button>
         <button class="btn" id="routeBtn" title="Find how to reach a point: click the START then the DESTINATION on the map">🧭 How to get there</button>
         <button class="btn on" id="cityBtn" title="Show city names (Thais, Carlin, Venore…) on the map as landmarks">🏰 Cities: On</button>
@@ -771,6 +816,21 @@ TEMPLATE = r'''<!DOCTYPE html>
       <details class="ins-note itnote"><summary>ⓘ Source &amp; how the vocation tag is inferred</summary><div style="margin-top:6px"><b>Source:</b> the official item library (rivaliaonline.com/items.php): stats, possible attributes, droppers and NPC prices are <b>Rivalia data</b>. <b>Vocation tags are inferred</b> — the site lists no vocation or level requirement for any item. A tag comes from an explicit skill bonus (+Distance / +Melee / +Magic Level), a skill attribute the item can roll, its class (swords/axes/clubs = Knight · bows/crossbows/spears/ammo = Paladin · wands/rods/spellbooks = Mage) or its name. Items with no such hint are <b>shared</b>. The filter hides what is aimed at the <i>other</i> vocations; hover a badge for the reason. Search also matches descriptions, droppers and NPC names.</div></details>
     </div>
   </div>
+  <div id="qgModal" class="ins-modal">
+    <div class="ins-card" style="width:min(940px,95vw)">
+      <div class="ins-hd">
+        <span>📜 Quest guides <small id="qgSub"></small></span>
+        <button id="qgClose" title="close">✕</button>
+      </div>
+      <div id="qgTabs"></div>
+      <div class="ins-body" id="qgBody"></div>
+      <details class="ins-note itnote"><summary>ⓘ Where this comes from and how to read it</summary><div style="margin-top:6px"><b>Source:</b> pages of the <b>Tibialatin Wiki</b> (Tibia Latina — a different server, last edited 2016/2020) translated to English. The photos are the ones that were visible in the PDF prints; some wiki maps loaded blank (marked 📷). <b>Rivalia check</b> = names looked up in Rivalia's own NPC directory and item library — it tells you what exists, not that the quest works. <b>Positions:</b> nothing is invented. <b>📍≈</b> = approximate (NPC directory, Tibiantis 7.7, or a hunt-area entrance). <b>📌 Pin exact spot</b> lets you click the exact tile; pins stay in this browser (export to share). The route uses the map's pathfinder: levers, digging, boats and teleports are not tracked.</div></details>
+    </div>
+  </div>
+  <div id="qgHint"><span></span><button class="qga">Cancel</button></div>
+  <div id="qgLight"></div>
+  <script type="application/json" id="qgJSON">__QGJSON__</script>
+  <script type="application/json" id="qgImgJSON">__QGIMGJSON__</script>
   <script type="application/json" id="itemsJSON">__ITEMSJSON__</script>
   <script type="application/json" id="itemSprJSON">__ITEMSPRJSON__</script>
   <div id="taskModal" class="ins-modal">
@@ -2942,6 +3002,199 @@ selectFloor=function(z,keepView){ _selFloorTomb(z,keepView); if(tombOn) drawTomb
   };
 })();
 
+// ===== 📜 Quest guides: Ape City · Explorer Society · Queen of the Banshees =====
+// Data = quest-guides.json (build_quest_guides.py) + quest-guides-img.json (lossy WebP data URIs), both embedded as
+// <script type="application/json"> and parsed lazily on first open. SOURCE IS TIBIA LATINA, NOT RIVALIA: the "Rivalia check"
+// is computed from the repo's own data. NO coordinates are invented: a stop exists only when the repo has a position for that
+// NPC / hunt-area entrance (approximate) or when the user pinned the exact tile themself (localStorage, exportable).
+(function(){
+  const btn=document.getElementById('qgBtn'); if(!btn) return;
+  const modal=document.getElementById('qgModal'), body=document.getElementById('qgBody'), tabs=document.getElementById('qgTabs');
+  let QG=null, IMG=null, curQ='ape', showStops=true, armed=null, legs={}, legBusy=false;
+  const COL={ban:'#b58cff',ape:'#ffb347',exp:'#5fd3d3'};
+  const RISK={time:['⏱','Timed'],noreturn:['⛔','No way back'],loot:['🎒','Loot before leaving'],fight:['⚔️','Hard fight'],warn:['⚠️','Careful']};
+  const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const store={
+    get(k,d){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } },
+    set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+  };
+  let pins=store.get('rv-qg-pins',{}), done=store.get('rv-qg-done',{});
+  const layer=L.layerGroup().addTo(map), routeLayer=L.layerGroup().addTo(map);
+  function load(){
+    if(QG) return;
+    QG=JSON.parse(document.getElementById('qgJSON').textContent);
+    IMG=JSON.parse(document.getElementById('qgImgJSON').textContent);
+    QG.quests.forEach(q=>{ q.steps=[]; q.parts.forEach(p=>p.steps.forEach(s=>q.steps.push(s))); });
+    tabs.innerHTML=QG.quests.map(q=>`<button class="qgtab" data-q="${q.id}" style="--qc:${COL[q.id]}">${q.emoji} ${esc(q.short)} <small>${q.nsteps}</small></button>`).join('');
+    document.getElementById('qgSub').textContent=QG.quests.length+' guides · '+IMG_COUNT()+' wiki photos';
+  }
+  function IMG_COUNT(){ return Object.keys(IMG).length; }
+  const Q=()=>QG.quests.find(q=>q.id===curQ);
+  // where a step sits on the map: the user's exact pin wins over the repo's approximate position
+  function coordOf(q,s){
+    const p=(pins[q.id]||{})[s.k];
+    if(p) return {px:p.px,py:p.py,z:p.z,exact:true,label:'your pin'};
+    if(s.stop) return {px:s.stop.px,py:s.stop.py,z:s.stop.z,exact:false,label:s.stop.label,src:s.stop.src};
+    return null;
+  }
+  function stepsWithCoords(q){ return q.steps.map(s=>({s,c:coordOf(q,s)})).filter(x=>x.c); }
+
+  // ---------- rendering ----------
+  function chipsCheck(arr,kind){
+    return arr.map(x=>`<span class="qgck ${x.ok?'ok':'no'}" title="${x.ok?(kind==='npc'?'In the Rivalia NPC directory'+(x.city?' ('+esc(x.city)+')':''):'Exists in the Rivalia item library'+(x.as?' as “'+esc(x.as)+'”':'')):(kind==='npc'?'NOT in the Rivalia NPC directory':'NOT in the Rivalia item library')}">${x.ok?'✓':'✗'} ${esc(x.n)}</span>`).join('');
+  }
+  function stepHTML(q,s){
+    const c=coordOf(q,s), d=(done[q.id]||{})[s.k];
+    let h=`<div class="qgstep${d?' done':''}" data-k="${s.k}"><button class="qgn" data-act="tick" title="Mark this step as done" style="--qc:${COL[q.id]}">${d?'✓':s.k}</button><div class="qgsb">`;
+    h+=`<div class="qgt">${s.t}</div>`;
+    if(s.say) h+=`<div class="qgsay">${s.say.map(m=>/^\(.*\)$/.test(m)?`<span class="qgsep">${esc(m)}</span>`:`<span class="qgmsg">${esc(m)}</span>`).join('<span class="qgar">→</span>')}</div>`;
+    if(s.who){ const miss=s.who.filter(w=>!w.ok); if(miss.length) h+=`<div class="qgwho">⚠ Not in the Rivalia NPC directory: <b>${miss.map(w=>esc(w.n)).join(', ')}</b> — may not exist on Rivalia</div>`; }
+    if(s.img) h+=`<div class="qgimgs">${s.img.map(([id,cap])=>{ const im=IMG[id]; return im?`<figure data-img="${id}"><img src="${im.u}" width="${im.w}" height="${im.h}" alt="${esc(cap)}"><figcaption>${esc(cap)}</figcaption></figure>`:''; }).join('')}</div>`;
+    if(s.miss && !s.img) h+=`<div class="qgmiss">📷 The wiki shows a map/photo here, but it was blank in the printed PDF — re-save the page with images loaded and I will add it.</div>`;
+    if(s.risk) h+=`<div class="qgrisk r-${s.risk}"><b>${RISK[s.risk][0]} ${RISK[s.risk][1]}</b>${s.rt?' — '+s.rt:''}</div>`;
+    h+=`<div class="qgacts">`;
+    if(c) h+=`<button class="qga" data-act="fly" title="${c.exact?'Your exact pin':'APPROXIMATE: '+esc(c.src||'')}">${c.exact?'📍':'📍≈'} ${esc(c.label)} <small>z${c.z}</small></button>`;
+    h+=`<button class="qga" data-act="pin" title="Then click the exact tile on the map (change floor first). The tile is saved in this browser and can be exported.">📌 ${(pins[q.id]||{})[s.k]?'Move pin':'Pin exact spot'}</button>`;
+    if((pins[q.id]||{})[s.k]) h+=`<button class="qga" data-act="unpin" title="Forget your pin for this step">✕</button>`;
+    h+=`</div></div></div>`;
+    return h;
+  }
+  function render(){
+    const q=Q(); const nd=Object.keys(done[q.id]||{}).length;
+    tabs.querySelectorAll('.qgtab').forEach(b=>b.classList.toggle('on',b.dataset.q===curQ));
+    const mk=Object.keys(pins[q.id]||{}).length;
+    let h=`<div class="qghead" style="--qc:${COL[q.id]}"><div class="qgtitle">${q.emoji} ${esc(q.title)}</div><div class="qgsrc">Source: ${esc(q.src)} · <b>Tibia Latina</b>, not Rivalia</div>`;
+    h+=`<table class="qgmeta">${q.meta.map(([k,v])=>`<tr><th>${esc(k)}</th><td>${v}</td></tr>`).join('')}</table>`;
+    h+=`<div class="qgbring"><b>Bring:</b> ${q.bring.map(b=>`<span class="qgbi">${esc(b)}</span>`).join('')}</div></div>`;
+    // Rivalia check (computed from the repo data)
+    const cn=q.check.npcs.filter(x=>x.ok).length, ci=q.check.items.filter(x=>x.ok).length;
+    h+=`<div class="qgcheck"><div class="qgch-h">🔎 Rivalia check <small>computed from Rivalia's NPC directory and item library</small></div>`+
+       `<div><b>NPCs</b> ${cn}/${q.check.npcs.length} found: ${chipsCheck(q.check.npcs,'npc')}</div>`+
+       `<div><b>Items</b> ${ci}/${q.check.items.length} found: ${chipsCheck(q.check.items,'item')}</div>`+
+       `<div class="qgch-n">A ✓ only means the name exists in Rivalia's data — <b>not</b> that this quest, its keywords or its rewards work the same on Rivalia. A ✗ means the name is absent from the directory/library (the NPC list has 355 entries; some quest NPCs may simply not be listed). Verify in game.</div></div>`;
+    // danger
+    h+=`<div class="qgdanger"><div class="qgch-h">⚠️ High-risk points</div>${q.danger.map(d=>`<div class="qgrisk r-${d.k}"><b>${RISK[d.k][0]} ${esc(d.h)}</b> — ${d.t}</div>`).join('')}</div>`;
+    h+=`<details class="qgdoubt"><summary>🧐 Inconsistencies & open questions (${q.doubts.length})</summary><ul>${q.doubts.map(x=>`<li>${x}</li>`).join('')}</ul></details>`;
+    // toolbar
+    const nc=stepsWithCoords(q).length;
+    h+=`<div class="qgbar"><span><b>${nd}</b>/${q.nsteps} steps done</span>`+
+       `<label class="qgchk"><input type="checkbox" id="qgShow" ${showStops?'checked':''}> numbered stops on the map <small>(${nc} with a position${mk?', '+mk+' pinned':''})</small></label>`+
+       `<button class="qga" data-act="route" title="Walk-route between consecutive stops that have a position, using the map's pathfinder. Legs that need a boat/teleport/dig are drawn as dotted straight lines.">🧭 Route between stops</button>`+
+       `<button class="qga" data-act="reset" title="Clear the done ticks of this guide">↺ Reset ticks</button></div>`;
+    h+=`<div id="qgLegs"></div>`;
+    q.parts.forEach(p=>{ h+=`<details class="qgpart" open><summary>${esc(p.title)}</summary>${p.steps.map(s=>stepHTML(q,s)).join('')}</details>`; });
+    // pins export/import
+    h+=`<details class="qgpins"><summary>📌 My pins — export / import</summary><div class="qgpinsb"><div class="cfg-note">Pins are exact tiles YOU clicked, stored in this browser only. Export them to send me the coordinates and I will bake them into the guide for everybody.</div><button class="qga" data-act="exp">Copy my pins (JSON)</button><textarea id="qgPinTxt" rows="3" placeholder="Paste a pins JSON here, then press Import"></textarea><button class="qga" data-act="imp">Import</button></div></details>`;
+    h+=`<div class="qgcredit">${esc(QG.credit)}</div>`;
+    const st=body.scrollTop; body.innerHTML=h; body.scrollTop=st;
+    legsRender();
+  }
+
+  // ---------- map layer: numbered stops ----------
+  function drawStops(){
+    layer.clearLayers(); if(!QG||!showStops) return;
+    const q=Q();
+    stepsWithCoords(q).forEach(({s,c})=>{
+      if(c.z!==curFloor) return;
+      const m=L.marker([IMGH-c.py,c.px],{icon:L.divIcon({className:'qgstw',html:`<div class="qgst ${c.exact?'exact':'approx'}" style="--qc:${COL[q.id]}">${s.k}</div>`,iconSize:[26,26],iconAnchor:[13,13]})});
+      m.bindTooltip(`<b>${q.emoji} step ${s.k}</b> · ${esc(c.label)}<br><i>${c.exact?'your exact pin':'approximate position — '+esc(c.src||'')}</i>`,{direction:'top',opacity:.95});
+      m.on('click',()=>{ openAt(s.k); });
+      layer.addLayer(m);
+    });
+  }
+  function openAt(k){
+    modal.classList.add('show');
+    const el=body.querySelector(`.qgstep[data-k="${k}"]`); if(el){ el.scrollIntoView({block:'center'}); el.classList.add('flash'); setTimeout(()=>el.classList.remove('flash'),1600); }
+  }
+  function fly(c){
+    modal.classList.remove('show'); showStops=true; const sh=document.getElementById('qgShow'); if(sh) sh.checked=true;
+    selectFloor(c.z,true); map.setView([IMGH-c.py,c.px],3); drawStops(); drawLegs();
+  }
+
+  // ---------- routing between consecutive stops (existing pathfinder) ----------
+  function snap(c){ const b=llToBlock(c.z,L.latLng(IMGH-c.py,c.px)); return pwalk(...b)?b:nearestWalk(...b); }
+  function legsRender(){
+    const box=document.getElementById('qgLegs'); if(!box) return;
+    const q=Q(), L_=legs[q.id];
+    if(legBusy){ box.innerHTML='<div class="qgleg">🧭 Computing routes…</div>'; return; }
+    if(!L_){ box.innerHTML=''; return; }
+    box.innerHTML='<div class="qgcheck"><div class="qgch-h">🧭 Route between stops</div>'+L_.map(l=>{
+      const a=`<b>${l.a.k}</b> ${esc(l.a.c.label)}`, b=`<b>${l.b.k}</b> ${esc(l.b.c.label)}`;
+      if(l.res){ const fl=[...new Set(l.res.path.map(p=>p[0]))]; return `<div class="qgleg ok">${a} → ${b}: ${l.res.path.length.toLocaleString()} steps · floors ${fl.join(', ')}${(l.a.c.exact&&l.b.c.exact)?'':' <i>(≈ at least one end is approximate)</i>'}</div>`; }
+      return `<div class="qgleg no">${a} → ${b}: no walkable route found (boat, teleport, hole to dig, or an unmapped gap) — drawn as a dotted straight line</div>`;
+    }).join('')+'<div class="qgch-n">A guide, not a guarantee: levers, digging and boats are not tracked. Green = walkable route on the current floor, faint = other floors.</div></div>';
+  }
+  function drawLegs(){
+    routeLayer.clearLayers(); const q=Q(), L_=legs[q.id]; if(!L_||!showStops) return;
+    L_.forEach(l=>{
+      if(l.res){
+        segmentsByFloor(l.res.path).forEach(seg=>{
+          const on=seg.fl===curFloor;
+          routeLayer.addLayer(L.polyline(seg.pts,{color:COL[q.id],weight:on?4:2,opacity:on?.9:.3,dashArray:on?null:'4 5',interactive:false}));
+        });
+      } else if(l.a.c.z===curFloor && l.b.c.z===curFloor){
+        routeLayer.addLayer(L.polyline([[IMGH-l.a.c.py,l.a.c.px],[IMGH-l.b.c.py,l.b.c.px]],{color:COL[q.id],weight:2,opacity:.8,dashArray:'2 7',interactive:false}));
+      }
+    });
+  }
+  function computeLegs(){
+    const q=Q(), st=stepsWithCoords(q).map(x=>({k:x.s.k,c:x.c}));
+    if(st.length<2){ legs[q.id]=[]; legsRender(); alert('Need at least 2 steps with a position (approximate NPC/area or your pins) to route between.'); return; }
+    legBusy=true; legsRender(); const out=[]; let i=0;
+    (function next(){
+      if(i>=st.length-1){ legs[q.id]=out; legBusy=false; legsRender(); drawLegs(); return; }
+      const a=st[i], b=st[i+1]; i++;
+      let res=null; const sa=snap(a.c), sb=snap(b.c);
+      if(sa&&sb){ try{ res=findPath(sa,sb); }catch(e){ res=null; } }
+      out.push({a,b,res}); setTimeout(next,15);
+    })();
+  }
+
+  // ---------- pin capture ----------
+  const hint=document.getElementById('qgHint');
+  function arm(k){
+    armed={q:curQ,k}; modal.classList.remove('show'); hint.classList.add('show');
+    hint.querySelector('span').innerHTML=`📌 <b>${Q().emoji} step ${k}</b> — change to the right floor, then <b>click the exact tile</b> on the map. <small>(Esc to cancel)</small>`;
+    map.getContainer().style.cursor='crosshair';
+  }
+  function disarm(){ armed=null; hint.classList.remove('show'); map.getContainer().style.cursor=''; }
+  map.on('click',e=>{
+    if(!armed||routeMode) return;
+    const px=Math.round(e.latlng.lng), py=Math.round(IMGH-e.latlng.lat);
+    (pins[armed.q]=pins[armed.q]||{})[armed.k]={px,py,z:curFloor}; store.set('rv-qg-pins',pins);
+    delete legs[armed.q]; const k=armed.k; disarm(); showStops=true; drawStops(); drawLegs(); render(); modal.classList.add('show'); openAt(k);
+  });
+  hint.querySelector('button').onclick=()=>{ disarm(); modal.classList.add('show'); };
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&armed){ disarm(); modal.classList.add('show'); } });
+
+  // ---------- events ----------
+  const lb=document.getElementById('qgLight');
+  body.addEventListener('click',e=>{
+    const fg=e.target.closest('figure[data-img]');
+    if(fg){ const im=IMG[fg.dataset.img]; lb.innerHTML=`<img src="${im.u}"><div>${esc(fg.querySelector('figcaption').textContent)} — click to close</div>`; lb.classList.add('show'); return; }
+    const a=e.target.closest('[data-act]'); if(!a) return;
+    const q=Q(), stp=e.target.closest('.qgstep'), k=stp?+stp.dataset.k:null, s=stp?q.steps.find(x=>x.k===k):null;
+    switch(a.dataset.act){
+      case 'tick': { const d=(done[q.id]=done[q.id]||{}); if(d[k]) delete d[k]; else d[k]=1; store.set('rv-qg-done',done); render(); break; }
+      case 'fly': fly(coordOf(q,s)); break;
+      case 'pin': arm(k); break;
+      case 'unpin': delete (pins[q.id]||{})[k]; store.set('rv-qg-pins',pins); delete legs[q.id]; drawStops(); drawLegs(); render(); break;
+      case 'route': computeLegs(); break;
+      case 'reset': done[q.id]={}; store.set('rv-qg-done',done); render(); break;
+      case 'exp': { const out={}; for(const qid in pins){ out[qid]={}; for(const kk in pins[qid]){ const p=pins[qid][kk]; out[qid][kk]={x:p.px+OX,y:p.py+OY,z:p.z}; } }
+        const txt=JSON.stringify(out); (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>alert('Copied. Paste it in the chat.')).catch(()=>{ document.getElementById('qgPinTxt').value=txt; alert('Copy the text from the box below.'); }); break; }
+      case 'imp': { try{ const o=JSON.parse(document.getElementById('qgPinTxt').value); for(const qid in o){ pins[qid]=pins[qid]||{}; for(const kk in o[qid]){ const p=o[qid][kk]; pins[qid][kk]={px:p.x-OX,py:p.y-OY,z:p.z}; } } store.set('rv-qg-pins',pins); legs={}; drawStops(); render(); }catch(err){ alert('Not a valid pins JSON.'); } break; }
+    }
+  });
+  body.addEventListener('change',e=>{ if(e.target.id==='qgShow'){ showStops=e.target.checked; drawStops(); drawLegs(); } });
+  lb.onclick=()=>lb.classList.remove('show');
+  tabs.addEventListener('click',e=>{ const b=e.target.closest('.qgtab'); if(!b) return; curQ=b.dataset.q; body.scrollTop=0; render(); drawStops(); drawLegs(); });
+  btn.onclick=()=>{ load(); modal.classList.add('show'); if(!body.innerHTML) render(); drawStops(); drawLegs(); };
+  document.getElementById('qgClose').onclick=()=>modal.classList.remove('show');
+  modal.onclick=e=>{ if(e.target===modal) modal.classList.remove('show'); };
+  const _selQg=selectFloor; selectFloor=function(z,keep){ _selQg(z,keep); if(QG){ drawStops(); drawLegs(); } };
+})();
+
 // ===== 📋 TASK HELPER: user picks a weekly task (a monster) → best spot + how, for their char =====
 (function(){
   const $=id=>document.getElementById(id);
@@ -3115,6 +3368,7 @@ selectFloor=function(z,keepView){ _selFloorTomb(z,keepView); if(tombOn) drawTomb
   row(PANES.hunt,'insBtn','💎','Insights');
   row(PANES.hunt,'taskBtn','📋','Task Helper');
   row(PANES.hunt,'itemBtn','📦','Items');
+  row(PANES.hunt,'qgBtn','📜','Quest guides');
 
   PANES.npc.appendChild(mk('div','msec','Directory'));
   row(PANES.npc,'npcBtn','🧙','NPC directory');
@@ -3285,6 +3539,8 @@ html = (TEMPLATE.replace('__MAPDATA__', mapdata).replace('__IMGS__', imgs)
         .replace('__TOMBZONES__', tombzones)
         .replace('__TOMBLEVELS__', tomblevels)
         .replace('__ITEMSJSON__', items_json.replace('</', '<\\/'))   # '</' can't appear inside a <script> block
-        .replace('__ITEMSPRJSON__', items_spr))
+        .replace('__ITEMSPRJSON__', items_spr)
+        .replace('__QGJSON__', qg_json.replace('</', '<\\/'))
+        .replace('__QGIMGJSON__', qg_img))
 open(OUTFILE,'w').write(html)
 print("HTML written:", OUTFILE, len(html), "bytes", "(INLINE)" if INLINE else "(external sprites)")

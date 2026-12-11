@@ -102,3 +102,7 @@ Primo run Destiny (27 nov): 513 profili Destiny, 261 killer, 1.277 kill.
 
 **La mappa resta generica, NON customizzata per Andrea** (istruzione esplicita 27 nov): niente stat/rate/quest/accessi NPC suoi nella mappa (es. cosa può vendere a Zarith/djinn blu). Quelle cose stanno solo nella skill `rivalia` (contesto di gioco). I default del PG (`CHAR_DEF`/`CHAR`) non vanno aggiornati.
 
+
+
+## Quest guides (11 dic 2026)
+Il modale 📜 Quest guides (Banshee / Ape City / Explorer Society) è tradotto da pagine **Tibialatin Wiki = Tibia Latina, non Rivalia**. Evidenze nei dati Rivalia: Hairycles/Padreia/Dermot (vende Wooden Key 2.000 gp)/Blind Prophet/Dalbrect/Angus/Mortimer/Uzgod sono nell'NPC directory; Lurik, Berenice, Captain Max, Buddel e la Queen of the Banshees NO; item: Vial of Blood, Orc Powder, Resonance Crystal, Giant Smith Hammer, Crown Backpack, Atlas NO (item Explorer Society come Butterfly Kit, Damaged Logbook, Explorer Brooch SÌ). Nessuna conferma in-game: l'utente deve dire se le quest esistono su Rivalia. Coordinate: mai inventate (pin utente o posizioni già nel repo).
