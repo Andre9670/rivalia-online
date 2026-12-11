@@ -15,6 +15,8 @@ insights = open('insights-data.json').read()       # loot-value / quests / farm 
 pkmap = open('pk-map-data.json').read()
 pkworld = json.loads(pkmap).get('world') or 'Aeternum'   # label used in the PK / Relations UI             # who-kills-who PK graph for the world in its "world" field (from scrape_pk.py + aggregation)
 rels = open('relationships.json').read()             # player relationship graph (build_relationships.py): allies/enemies/co-faction
+items_json = open('items-data.json', encoding='utf-8').read() if os.path.exists('items-data.json') else '{"cats":[],"pools":[],"items":[]}'   # item library (refresh_items.py + build_items.py); optional
+items_spr = open('items-sprites.json', encoding='utf-8').read() if os.path.exists('items-sprites.json') else '{}'     # {spriteId: base64 png}
 npcs = open('npcs.json').read() if os.path.exists('npcs.json') else '{"npcs":[],"n_with_coords":0,"n_with_offers":0}'  # NPC directory (build_npcs.py); optional, not in weekly cron
 # Rivalia hunting zones (wiki) -> monster lists per Ankrahmun tomb, for the Tombs layer popups
 _tomb_zones = {}
@@ -341,6 +343,55 @@ TEMPLATE = r'''<!DOCTYPE html>
   #pkBody td.n{text-align:right;font-variant-numeric:tabular-nums;font-family:ui-monospace,Menlo,monospace}
   #pkBody a{color:var(--txt);text-decoration:none;border-bottom:1px dotted var(--dim)} #pkBody a:hover{color:var(--acc2)}
   #relBody a,#relSuggest a,#npcBody a{color:var(--acc2);text-decoration:none;border-bottom:1px dotted var(--dim)} #relBody a:hover,#relSuggest a:hover,#npcBody a:hover{color:var(--txt)}
+  /* ---- 📦 Items modal (official item library + inferred vocation filter) ---- */
+  .itnote summary{cursor:pointer;color:var(--txt);list-style:none} .itnote summary::-webkit-details-marker{display:none}
+  #itemBar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 16px 0}
+  .ivoc{background:var(--panel2);border:1px solid var(--line);color:var(--txt);border-radius:16px;padding:4px 11px;font-size:12px;cursor:pointer}
+  .ivoc:hover{border-color:var(--acc2)} .ivoc.on{background:#2b3b5c;border-color:var(--acc2);color:#fff} .ivoc small{color:var(--dim);margin-left:3px}
+  #itemBar label{font-size:12px;color:var(--dim);display:flex;gap:5px;align-items:center;margin-left:auto;cursor:pointer}
+  #itemBody .itgrp{font-size:11.5px;color:var(--acc);font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin:12px 0 4px}
+  #itemBody .ittiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(124px,1fr));gap:8px;margin-bottom:8px}
+  #itemBody .ittile{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 6px 8px;text-align:center;cursor:pointer}
+  #itemBody .ittile:hover{border-color:var(--acc2)} #itemBody .ittile.empty{opacity:.35}
+  #itemBody .ittile b{display:block;font-size:12.5px;margin-top:5px;font-weight:600} #itemBody .ittile small{color:var(--dim);font-size:11px}
+  #itemBody .itico{width:32px;height:32px;image-rendering:pixelated;vertical-align:middle;object-fit:contain}
+  #itemBody .it-tbl .itico{width:28px;height:28px;margin-right:8px}
+  #itemBody .itnone{display:inline-block;width:28px;margin-right:8px;text-align:center;color:var(--dim);opacity:.35}
+  #itemBody .it-wrap{overflow-x:auto}
+  #itemBody table.it-tbl{min-width:560px}
+  #itemBody .it-tbl td.c,#itemBody .it-tbl th.c{text-align:center;white-space:nowrap}
+  #itemBody .it-tbl td.s{white-space:normal;color:var(--dim);font-size:11.5px}
+  #itemBody .itrow{cursor:pointer}
+  #itemBody th.itsort{cursor:pointer;user-select:none;white-space:nowrap}
+  #itemBody th.itsort:hover{color:var(--txt)} #itemBody th.itsort.on::after{content:" ▼";color:var(--acc2)} #itemBody th.itsort.on.asc::after{content:" ▲"}
+  #itemBody .vb{display:inline-block;min-width:17px;text-align:center;border-radius:9px;font-size:10px;font-weight:700;padding:0 5px;margin-right:2px;border:1px solid}
+  #itemBody .vb-k{color:#ff8f7a;border-color:#ff8f7a} #itemBody .vb-p{color:#6fd694;border-color:#6fd694} #itemBody .vb-m{color:#6db3ff;border-color:#6db3ff}
+  #itemBody .vb-none{color:var(--dim);opacity:.45}
+  #itemBody .itcl{display:inline-block;min-width:20px;text-align:center;border-radius:9px;font-size:11px;padding:0 6px;border:1px solid}
+  #itemBody .itcl-1{color:#98a2b8;border-color:#5b6579} #itemBody .itcl-2{color:#6fd694;border-color:#6fd694} #itemBody .itcl-3{color:#6db3ff;border-color:#6db3ff}
+  #itemBody .itcl-4{color:#b48cff;border-color:#b48cff} #itemBody .itcl-5{color:#ff9d3d;border-color:#ff9d3d}
+  #itemBody .ithead{display:flex;align-items:center;gap:10px;margin:2px 0 8px;flex-wrap:wrap}
+  #itemBody .ithead h3{margin:0;font-size:15px}
+  #itemBody .itback{background:var(--panel2);border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:4px 10px;font-size:12px;cursor:pointer}
+  #itemBody .itback:hover{border-color:var(--acc2)}
+  #itemBody .itdet-top{display:flex;gap:14px;align-items:flex-start}
+  #itemBody .itdet-top .itico{width:56px;height:56px}
+  #itemBody .itdet-top h2{margin:0 0 3px;font-size:18px}
+  #itemBody .itdesc{font-style:italic;color:var(--dim);margin:4px 0 6px}
+  #itemBody .itpanel{border:1px solid var(--line);border-radius:10px;padding:8px 11px;margin:10px 0;background:var(--panel2)}
+  #itemBody .itpanel h4{margin:0 0 6px;font-size:12px;color:var(--acc);text-transform:uppercase;letter-spacing:.05em}
+  #itemBody .itstats{display:flex;flex-wrap:wrap;gap:6px}
+  #itemBody .itstat{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:3px 9px;font-size:12px}
+  #itemBody .itstat b{color:var(--txt)} #itemBody .itstat span{color:var(--dim)}
+  #itemBody .itvoc{font-size:12.5px;line-height:1.6}
+  #itemBody .itchip{display:inline-block;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:2px 9px;margin:2px 3px 2px 0;font-size:11.5px;color:var(--txt)}
+  #itemBody .itchip.go{cursor:pointer} #itemBody .itchip.go:hover{background:#33405a;border-color:var(--acc2);color:#fff}
+  #itemBody .itchip.off{color:var(--dim)}
+  #itemBody .it-attr td{vertical-align:top} #itemBody .it-attr .amt{color:var(--dim);font-size:11.5px}
+  #itemBody a{color:var(--acc2);text-decoration:none;border-bottom:1px dotted var(--dim)}
+  #itemBody .itbest{color:var(--acc);font-weight:700}
+  #itemBody .itmore{color:var(--dim);font-size:12px;padding:8px 2px}
+  @media (max-width:700px){ #itemBody .it-tbl .hm{display:none} #itemBody table.it-tbl{min-width:0} #itemBar label{margin-left:0;width:100%} }
   #pkBody tr.prow:hover{background:var(--panel2)}
   #pkBody .u{color:#ff5d6c;font-weight:700}
   #pkBody .pkb{display:inline-block;padding:1px 7px;border-radius:11px;font-size:10.5px;font-weight:700}
@@ -629,6 +680,7 @@ TEMPLATE = r'''<!DOCTYPE html>
         <button class="btn" id="areaBtn" title="Highlight TibiaWiki 7.4 hunting places on the map as zones colored by efficiency (xp/hit). Click a zone for its card + creatures">🎯 Hunt areas: Off</button>
         <button class="btn" id="taskBtn" title="Weekly-task helper: YOU pick a task (a monster) from the full list, one at a time, and it shows the best place & way to do it — densest floor / best hunting area, farmability for your char, with Show-on-map and route.">📋 Task Helper</button>
         <button class="btn" id="npcBtn" title="Rivalia NPC directory (355): by city, with what they buy/sell and at what price (authoritative Rivalia data). 📍 = approximate position from Tibiantis 7.7.">🧙 Directory</button>
+        <button class="btn" id="itemBtn" title="Item library: every Rivalia item (stats, possible attributes, droppers, NPC prices) with a Knight / Paladin / Mage filter. The vocation tag is INFERRED from the item data — the official site lists no vocation requirement.">📦 Items</button>
         <button class="btn" id="npcPinBtn" title="Show NPCs as pins on the map (APPROXIMATE position, ref Tibiantis 7.7 — verify in-game). Pins on the current floor, popup with offers.">📍 NPC: Off</button>
         <button class="btn" id="routeBtn" title="Find how to reach a point: click the START then the DESTINATION on the map">🧭 How to get there</button>
         <button class="btn on" id="cityBtn" title="Show city names (Thais, Carlin, Venore…) on the map as landmarks">🏰 Cities: On</button>
@@ -707,6 +759,20 @@ TEMPLATE = r'''<!DOCTYPE html>
       <div class="ins-note">Name · city · buy/sell lists = <b>Rivalia data</b> rebuilt from the item pages (full names; 💰 = he pays you, 🛒 = you pay him). 📍 = <b>approximate position</b> (Tibiantis 7.7, geography ≈ 7.4) — <b>verify in-game</b>. <b id="npcNcoord"></b> NPCs with a position.</div>
     </div>
   </div>
+  <div id="itemModal" class="ins-modal">
+    <div class="ins-card" style="width:min(1080px,95vw)">
+      <div class="ins-hd">
+        <span>📦 Items — Rivalia <small id="itemSub"></small></span>
+        <button id="itemClose" title="close">✕</button>
+      </div>
+      <div style="padding:8px 16px 0"><input type="search" id="itemQ" placeholder="Search every item…" style="width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:8px 11px;font-size:13px;outline:none" autocomplete="off"></div>
+      <div id="itemBar"></div>
+      <div class="ins-body" id="itemBody"></div>
+      <details class="ins-note itnote"><summary>ⓘ Source &amp; how the vocation tag is inferred</summary><div style="margin-top:6px"><b>Source:</b> the official item library (rivaliaonline.com/items.php): stats, possible attributes, droppers and NPC prices are <b>Rivalia data</b>. <b>Vocation tags are inferred</b> — the site lists no vocation or level requirement for any item. A tag comes from an explicit skill bonus (+Distance / +Melee / +Magic Level), a skill attribute the item can roll, its class (swords/axes/clubs = Knight · bows/crossbows/spears/ammo = Paladin · wands/rods/spellbooks = Mage) or its name. Items with no such hint are <b>shared</b>. The filter hides what is aimed at the <i>other</i> vocations; hover a badge for the reason. Search also matches descriptions, droppers and NPC names.</div></details>
+    </div>
+  </div>
+  <script type="application/json" id="itemsJSON">__ITEMSJSON__</script>
+  <script type="application/json" id="itemSprJSON">__ITEMSPRJSON__</script>
   <div id="taskModal" class="ins-modal">
     <div class="ins-card" style="width:min(1080px,95vw)">
       <div class="ins-hd">
@@ -2545,6 +2611,232 @@ document.getElementById('tombBtn').onclick=function(){
 const _selFloorTomb=selectFloor;
 selectFloor=function(z,keepView){ _selFloorTomb(z,keepView); if(tombOn) drawTombs(); };
 
+// ===== 📦 Items: official item library (items.php) + INFERRED vocation filter =====
+// Data = items-data.json (build_items.py), sprites = items-sprites.json; both embedded as <script type="application/json">
+// and parsed lazily on first open. Vocation letters per item: k Knight · p Paladin · m Mage; none = shared.
+(function(){
+  const btn=document.getElementById('itemBtn'); if(!btn) return;
+  const modal=document.getElementById('itemModal'), body=document.getElementById('itemBody'),
+        qIn=document.getElementById('itemQ'), bar=document.getElementById('itemBar');
+  let IT=null, SPR=null, CREA=null;
+  const VOC={k:{n:'Knight',e:'⚔️'},p:{n:'Paladin',e:'🏹'},m:{n:'Mage',e:'🔮'}};
+  const FIELD={atk:'a',def:'d',arm:'r',hands:'h',w:'w',cls:'k',nattr:'na'};
+  const HEAD={atk:'Atk',def:'Def',arm:'Arm',hands:'Hands',w:'Weight',cls:'Class',nattr:'Attr'};
+  const HIDE_MOBILE={hands:1,cls:1,nattr:1};
+  let vocF='', tailored=false, catOpen=null, itemOpen=null, sortK='n', sortDir=1, sortUser=false, q='', backLabel='';
+  const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const gp=n=>n==null?'—':n.toLocaleString()+' gp';
+  function load(){
+    if(IT) return;
+    IT=JSON.parse(document.getElementById('itemsJSON').textContent);
+    SPR=JSON.parse(document.getElementById('itemSprJSON').textContent);
+    CREA={}; DATA.display.forEach((d,i)=>{CREA[d.toLowerCase()]=i;});
+    IT.items.forEach((o,i)=>{
+      o._i=i; o._sell=null; o._npc='';
+      for(const t of (o.tr||[])) if(t[3]!=null && (o._sell==null||t[3]>o._sell)){ o._sell=t[3]; o._npc=t[0]; }
+    });
+    IT.cnt={k:0,p:0,m:0};
+    IT.items.forEach(o=>{ for(const l of (o.v||'')) IT.cnt[l]++; });
+    document.getElementById('itemSub').textContent=IT.items.length.toLocaleString()+' items · '+IT.cats.length+' categories';
+    bar.innerHTML=
+      '<button class="ivoc on" data-v="">All</button>'+
+      ['k','p','m'].map(l=>`<button class="ivoc" data-v="${l}" title="Hide items aimed at the other vocations. Inferred — see note below.">${VOC[l].e} ${VOC[l].n} <small>${IT.cnt[l]}</small></button>`).join('')+
+      '<label title="Show only items tailored to a vocation (hides shared gear, loot, food…)"><input type="checkbox" id="itTail"> only vocation-specific</label>';
+    document.getElementById('itTail').onchange=e=>{ tailored=e.target.checked; render(); };
+  }
+  function syncBar(){ bar.querySelectorAll('.ivoc').forEach(b=>b.classList.toggle('on',b.dataset.v===vocF)); }
+  function pass(o){
+    const v=o.v||'';
+    if(tailored && !v) return false;
+    if(vocF && v && v.indexOf(vocF)<0) return false;
+    return true;
+  }
+  function ico(o){ const d=o.s&&SPR[o.s]; return d?`<img class="itico" src="data:image/png;base64,${d}" alt="">`:'<span class="itnone">▫</span>'; }
+  function icoSp(id){ const d=id&&SPR[id]; return d?`<img class="itico" src="data:image/png;base64,${d}" alt="">`:'<span class="itnone">▫</span>'; }
+  function vbadge(o){
+    if(!o.v) return '<span class="vb-none" title="Shared — nothing in the data ties this item to a vocation">·</span>';
+    return [...o.v].map(l=>`<span class="vb vb-${l}" title="${esc(o.y)}">${l.toUpperCase()}</span>`).join('');
+  }
+  const SHORT={'Range':'Range','Hit Chance':'Hit','Distance Bonus':'Dist','Melee Bonus':'Melee','Magic Level':'ML','Speed Bonus':'Speed','Charges':'Chg','Extra Defense':'ExtDef','Container Size':'Slots'};
+  const SIGNED={'Hit Chance':1,'Distance Bonus':1,'Melee Bonus':1,'Magic Level':1,'Speed Bonus':1};
+  function bonus(o){
+    return (o.st||[]).map(([k,v])=>{
+      if(k.indexOf('Resist ')===0) return k.slice(7).replace(' %','')+' '+v+'%';
+      if(SHORT[k]) return SHORT[k]+' '+((SIGNED[k]&&!/^[-+]/.test(v))?'+':'')+v;
+      return k+' '+v;
+    });
+  }
+  function cell(o,col){
+    const v=o[FIELD[col]];
+    if(v==null) return '<span style="color:var(--dim);opacity:.4">—</span>';
+    if(col==='w') return v+' <small style="color:var(--dim)">oz</small>';
+    if(col==='cls') return `<span class="itcl itcl-${v}">${v}</span>`;
+    return v;
+  }
+  function sortVal(o,k){
+    if(k==='n') return o.n.toLowerCase();
+    if(k==='sell') return o._sell;
+    if(k==='v') return o.v||'~';
+    if(k==='cat') return IT.cats[o.c].n;
+    return o[FIELD[k]];
+  }
+  function sorted(rows){
+    const k=sortK, d=sortDir;
+    return rows.slice().sort((a,b)=>{
+      const x=sortVal(a,k), y=sortVal(b,k);
+      if(x==null&&y==null) return a.n.localeCompare(b.n);
+      if(x==null) return 1; if(y==null) return -1;
+      const c=(typeof x==='string')?x.localeCompare(y):(x-y);
+      return c? c*d : a.n.localeCompare(b.n);
+    });
+  }
+  let _act=true;       // false while a search shows its relevance order (no header is "active")
+  function th(k,label,cls){ return `<th class="itsort ${cls||''} ${_act&&sortK===k?'on'+(sortDir>0?' asc':''):''}" data-k="${k}">${label}</th>`; }
+  function table(rows,cols,showCat){
+    const rel=showCat&&!sortUser;       // search results: keep relevance order until a header is clicked
+    _act=!rel;
+    let h='<div class="it-wrap"><table class="itab-tbl it-tbl"><thead><tr>'+th('n','Name')+(showCat?th('cat','Category','hm'):'');
+    for(const c of cols) h+=th(c,HEAD[c],'c'+(HIDE_MOBILE[c]?' hm':''));
+    h+='<th class="hm">Bonus</th>'+th('sell','Best sell','c')+th('v','Voc','c')+'</tr></thead><tbody>';
+    for(const o of (rel?rows:sorted(rows))){
+      h+=`<tr class="itrow" data-i="${o._i}"><td>${ico(o)}${esc(o.n)}</td>`+(showCat?`<td class="s hm">${esc(IT.cats[o.c].n)}</td>`:'');
+      for(const c of cols) h+=`<td class="c${HIDE_MOBILE[c]?' hm':''}">${cell(o,c)}</td>`;
+      h+=`<td class="s hm">${esc(bonus(o).slice(0,3).join(' · '))}</td>`+
+         `<td class="c" title="${esc(o._npc)}">${o._sell!=null?o._sell.toLocaleString():'<span style="color:var(--dim);opacity:.4">—</span>'}</td>`+
+         `<td class="c">${vbadge(o)}</td></tr>`;
+    }
+    return h+'</tbody></table></div>';
+  }
+  function filterNote(){
+    if(!vocF && !tailored) return '';
+    const who=vocF?VOC[vocF].n:'any vocation';
+    return `<div class="itmore">Filter: ${tailored?'only items tailored to ':'items for '}<b>${who}</b>${vocF&&!tailored?' + shared items':''} — hidden: items aimed at other vocations${tailored?' and shared ones':''}.</div>`;
+  }
+  // ---- views ---------------------------------------------------------------------------------
+  function viewTiles(){
+    const groups=[]; const by={};
+    IT.cats.forEach((c,i)=>{ if(!(c.g in by)){by[c.g]=[];groups.push(c.g);} by[c.g].push(i); });
+    const counts=IT.cats.map(()=>[0,0]);
+    IT.items.forEach(o=>{ counts[o.c][1]++; if(pass(o)) counts[o.c][0]++; });
+    let h=filterNote();
+    for(const g of groups){
+      h+=`<div class="itgrp">${esc(g)}</div><div class="ittiles">`;
+      for(const i of by[g]){
+        const c=IT.cats[i], n=counts[i];
+        h+=`<div class="ittile ${n[0]?'':'empty'}" data-c="${c.s}">${icoSp(c.sp)}<b>${esc(c.n)}</b><small>${(vocF||tailored)?n[0]+' / '+n[1]:n[1]} items</small></div>`;
+      }
+      h+='</div>';
+    }
+    return h;
+  }
+  function viewList(){
+    const ci=IT.cats.findIndex(c=>c.s===catOpen), c=IT.cats[ci];
+    const all=IT.items.filter(o=>o.c===ci), rows=all.filter(pass);
+    return `<div class="ithead"><button class="itback" id="itAll">← All categories</button><h3>${esc(c.n)}</h3>`+
+      `<span style="color:var(--dim);font-size:12px">${rows.length}${rows.length!==all.length?' / '+all.length:''} items · click a column to sort, a row for details</span></div>`+
+      filterNote()+table(rows,c.cols,false);
+  }
+  function viewSearch(){
+    const toks=q.toLowerCase().split(/\s+/).filter(Boolean);
+    const hits=IT.items.filter(o=>{
+      if(!pass(o)) return false;
+      if(!o._hay) o._hay=(o.n+' '+(o.ds||'')+' '+(o.dr||[]).join(' ')+' '+(o.tr||[]).map(t=>t[0]).join(' ')).toLowerCase();
+      return toks.every(t=>o._hay.indexOf(t)>=0);
+    });
+    const ql=q.toLowerCase();
+    hits.sort((a,b)=>{
+      const ra=a.n.toLowerCase().startsWith(ql)?0:a.n.toLowerCase().includes(ql)?1:2, rb=b.n.toLowerCase().startsWith(ql)?0:b.n.toLowerCase().includes(ql)?1:2;
+      return ra-rb||a.n.localeCompare(b.n);
+    });
+    const CAP=300, shown=hits.slice(0,CAP);
+    const cols=['atk','def','arm','w'].filter(c=>shown.some(o=>o[FIELD[c]]!=null));
+    let h=`<div class="itmore">${hits.length} result${hits.length===1?'':'s'} for “${esc(q)}”${hits.length>CAP?' — showing the first '+CAP:''}</div>`+filterNote();
+    return h+(shown.length?table(shown,cols,true):'');
+  }
+  function viewDetail(o){
+    const c=IT.cats[o.c];
+    let h=`<div class="ithead"><button class="itback" id="itBack">← ${esc(backLabel)}</button></div>`;
+    h+=`<div class="itdet-top">${ico(o)}<div><h2>${esc(o.n)}</h2><div style="font-size:12px;color:var(--dim)">`+
+       `<a href="#" class="itcat" data-c="${c.s}">${esc(c.n)}</a>${o.w!=null?' · '+o.w+' oz':''}${o.k?` · class <span class="itcl itcl-${o.k}">${o.k}</span>`:''}`+
+       ` · <a href="https://rivaliaonline.com/items.php?item=${encodeURIComponent(o.l)}" target="_blank" rel="noopener" title="open the item on the Rivalia site">official page ↗</a></div>`+
+       (o.ds?`<div class="itdesc">${esc(o.ds)}</div>`:'')+`</div></div>`;
+    // vocation
+    h+='<div class="itpanel"><h4>Vocation <span style="text-transform:none;letter-spacing:0;color:var(--dim);font-weight:400">(inferred)</span></h4><div class="itvoc">';
+    if(o.v){
+      h+=[...o.v].map(l=>`<span class="vb vb-${l}">${l.toUpperCase()}</span> <b>${VOC[l].n}</b>`).join(' · ')+
+         `<br><span style="color:var(--dim)">${esc(o.y)}</span>`;
+    } else h+='<span class="vb-none">·</span> <b>Shared</b> <span style="color:var(--dim)">— nothing in the data ties this item to a vocation (the official site lists no restriction).</span>';
+    h+='</div></div>';
+    // stats
+    const LBL={atk:'Attack',def:'Defense',arm:'Armor',hands:'Hands'};
+    const stats=[]; for(const col of ['atk','def','arm','hands']) if(o[FIELD[col]]!=null) stats.push([LBL[col],o[FIELD[col]]]);
+    for(const s of (o.st||[])) stats.push(s);
+    if(stats.length) h+='<div class="itpanel"><h4>Stats</h4><div class="itstats">'+stats.map(s=>`<div class="itstat"><span>${esc(s[0])}</span> <b>${esc(s[1])}</b></div>`).join('')+'</div></div>';
+    // possible attributes
+    if(o.p!=null){
+      const pool=IT.pools[o.p];
+      h+=`<div class="itpanel"><h4>Possible attributes (${pool.length}) <span style="text-transform:none;letter-spacing:0;color:var(--dim);font-weight:400">· class ${o.k||'—'} · rolled with Aethernite at the upgrading table</span></h4>`+
+         '<table class="trd-tbl it-attr"><tr><th>Attribute</th><th class="tn">Chance</th><th>Amount (chance)</th></tr>'+
+         pool.map(a=>`<tr><td><b>${esc(a[0])}</b></td><td class="tn">${a[1]!=null?a[1]+'%':'—'}</td><td class="amt">${a[2].map(x=>esc(x[0])+' ('+esc(x[1])+')').join(' · ')}</td></tr>`).join('')+'</table></div>';
+    }
+    // droppers
+    const dr=o.dr||[];
+    h+=`<div class="itpanel"><h4>Dropped by (${dr.length})</h4>`+(dr.length?dr.map(n=>{
+        const i=CREA[n.toLowerCase()];
+        return i!=null?`<span class="itchip go" data-ci="${i}" title="Click: highlight ${esc(n)} on the map">${esc(n)}</span>`:`<span class="itchip off" title="No fixed spawn on the map (boss / raid / event creature)">${esc(n)}</span>`;
+      }).join(''):'<span style="color:var(--dim);font-size:12px">No creature drops this item.</span>')+'</div>';
+    // traders
+    const tr=(o.tr||[]).slice().sort((a,b)=>(b[3]||0)-(a[3]||0));
+    h+=`<div class="itpanel"><h4>Traded by (${tr.length})</h4>`;
+    if(tr.length){
+      h+='<table class="trd-tbl"><tr><th>NPC</th><th>City</th><th class="tn">You buy for</th><th class="tn">You sell for</th></tr>'+
+        tr.map(t=>`<tr><td>${esc(t[0])}${gateChip(t[0])} <a href="https://rivaliaonline.com/npcs.php?npc=${encodeURIComponent(t[0])}" target="_blank" rel="noopener" title="NPC card on the Rivalia site">↗</a></td><td class="tc">${esc(t[1])}</td>`+
+          `<td class="tn">${t[2]!=null?t[2].toLocaleString()+' gp':'—'}</td><td class="tn ${t[3]!=null&&t[3]===o._sell?'itbest':''}">${t[3]!=null?t[3].toLocaleString()+' gp':'—'}</td></tr>`).join('')+'</table>'+
+        '<div style="color:var(--dim);font-size:11px;margin-top:4px">Buy = what you pay the NPC · sell = what the NPC pays you. Zarith and the djinn need a quest/faction first (tag next to the name).</div>';
+    } else h+='<span style="color:var(--dim);font-size:12px">No NPC trades this item.</span>';
+    return h+'</div>';
+  }
+  function render(keepScroll){
+    load(); syncBar();
+    let h;
+    if(itemOpen!=null) h=viewDetail(IT.items[itemOpen]);
+    else if(q.length>=2) h=viewSearch();
+    else if(catOpen) h=viewList();
+    else h=viewTiles();
+    body.innerHTML=h;
+    if(!keepScroll) body.scrollTop=0;
+  }
+  function open(i){
+    backLabel=q.length>=2?'Search results':(catOpen?IT.cats.find(c=>c.s===catOpen).n:'All categories');
+    itemOpen=i; render();
+  }
+  // ---- events --------------------------------------------------------------------------------
+  bar.addEventListener('click',e=>{
+    const b=e.target.closest('.ivoc'); if(!b) return;
+    vocF=(b.dataset.v===vocF)?'':b.dataset.v; render(true);
+  });
+  let _t=null;
+  qIn.addEventListener('input',()=>{
+    clearTimeout(_t); _t=setTimeout(()=>{ q=qIn.value.trim(); itemOpen=null; sortK='n'; sortDir=1; sortUser=false; render(); },110);
+  });
+  body.addEventListener('click',e=>{
+    const t=e.target;
+    const tile=t.closest('.ittile'); if(tile){ catOpen=tile.dataset.c; sortK='n'; sortDir=1; sortUser=false; render(); return; }
+    if(t.id==='itAll'){ catOpen=null; render(); return; }
+    if(t.id==='itBack'){ itemOpen=null; render(); return; }
+    const cat=t.closest('.itcat'); if(cat){ e.preventDefault(); catOpen=cat.dataset.c; itemOpen=null; q=''; qIn.value=''; sortK='n'; sortDir=1; sortUser=false; render(); return; }
+    const chip=t.closest('.itchip.go');
+    if(chip){ const i=+chip.dataset.ci; modal.classList.remove('show'); selectCreature(i); map.setZoom(Math.max(map.getZoom(),1)); return; }
+    const h=t.closest('th.itsort'); if(h){
+      const k=h.dataset.k; if(sortUser&&sortK===k) sortDir=-sortDir; else { sortK=k; sortDir=(k==='n'||k==='cat'||k==='v')?1:-1; }
+      sortUser=true; render(true); return; }
+    const row=t.closest('.itrow'); if(row){ open(+row.dataset.i); return; }
+  });
+  btn.onclick=()=>{ modal.classList.add('show'); load(); if(!body.innerHTML) render(); };
+  document.getElementById('itemClose').onclick=()=>modal.classList.remove('show');
+  modal.onclick=e=>{ if(e.target===modal) modal.classList.remove('show'); };
+})();
+
 // ===== 🧙 NPC: directory modal (Rivalia authoritative) + approximate 7.7 map pins =====
 (function(){
   const N=(NPCS&&NPCS.npcs)||[];
@@ -2822,6 +3114,7 @@ selectFloor=function(z,keepView){ _selFloorTomb(z,keepView); if(tombOn) drawTomb
   PANES.hunt.appendChild(mk('div','msec','Tools'));
   row(PANES.hunt,'insBtn','💎','Insights');
   row(PANES.hunt,'taskBtn','📋','Task Helper');
+  row(PANES.hunt,'itemBtn','📦','Items');
 
   PANES.npc.appendChild(mk('div','msec','Directory'));
   row(PANES.npc,'npcBtn','🧙','NPC directory');
@@ -2990,6 +3283,8 @@ html = (TEMPLATE.replace('__MAPDATA__', mapdata).replace('__IMGS__', imgs)
         .replace('__RELS__', rels)
         .replace('__NPCS__', npcs)
         .replace('__TOMBZONES__', tombzones)
-        .replace('__TOMBLEVELS__', tomblevels))
+        .replace('__TOMBLEVELS__', tomblevels)
+        .replace('__ITEMSJSON__', items_json.replace('</', '<\\/'))   # '</' can't appear inside a <script> block
+        .replace('__ITEMSPRJSON__', items_spr))
 open(OUTFILE,'w').write(html)
 print("HTML written:", OUTFILE, len(html), "bytes", "(INLINE)" if INLINE else "(external sprites)")
