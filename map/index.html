@@ -66336,6 +66336,18 @@ setFloorImg(7);
 
 // ---- marker drawing ----
 function pts(z){return DATA.byfloor[String(z)]||[];}
+// "Name ×N" tooltip of the clicked spawn must survive the redraw that a click triggers (see draw()).
+// On desktop the mouse is still over the new marker and reopens it anyway; on touch nothing would.
+let tipMarker=null, tipAt=0;
+function closeTip(){ if(tipMarker){ try{tipMarker.closeTooltip();}catch(e){} tipMarker=null; } }
+function reopenTipFor(ci,px,py){
+  let hit=null;
+  layer.eachLayer(l=>{ if(!hit && l.__k && l.__k[0]===ci && l.__k[1]===px && l.__k[2]===py) hit=l; });
+  if(hit){ hit.openTooltip(); tipMarker=hit; tipAt=Date.now(); } else tipMarker=null;
+}
+// closes on: tapping empty map (ignoring the click that bubbles up from the marker itself), dragging, zooming
+map.on('click',()=>{ if(tipMarker && Date.now()-tipAt>400) closeTip(); });
+map.on('dragstart zoomstart',closeTip);
 
 function draw(){
   layer.clearLayers(); ghostLayer.clearLayers();
@@ -66379,8 +66391,12 @@ function draw(){
       });
     }
     m.bindTooltip(DATA.display[ci]+' ×'+amt,{direction:'top',opacity:.9});
+    m.__k=[ci,px,py];
     // click sullo sprite/pallino = come cliccare nella lista a sx (stats + confidence)
-    m.on('click',()=>selectCreature(ci===selected?null:ci));
+    m.on('click',()=>{
+      selectCreature(ci===selected?null:ci);    // redraws EVERY marker, so the one under the finger is destroyed…
+      reopenTipFor(ci,px,py);                   // …and its "Name ×N" tooltip with it: re-open it on the new marker (touch has no hover to do it)
+    });
     layer.addLayer(m);
   }
   document.getElementById('ro-spawn').textContent=shown;
