@@ -175,6 +175,21 @@ TEMPLATE = r'''<!DOCTYPE html>
   /* readout */
   #readout{position:absolute;bottom:12px;left:12px;z-index:500;background:rgba(22,26,35,.94);border:1px solid var(--line);border-radius:9px;padding:7px 12px;font-size:12px;color:var(--dim)}
   #readout b{color:var(--txt)}
+  /* 🔗 deep links: copy-link button in the readout, 📍 shared-point pin + popup, toast */
+  #readout .dlbtn{margin-left:6px;padding:1px 8px;background:var(--panel2);border:1px solid var(--line);border-radius:6px;color:var(--txt);font-size:inherit;cursor:pointer}
+  #readout .dlbtn:hover{border-color:var(--acc2)}
+  #map{-webkit-touch-callout:none}
+  .dl-pin{background:none;border:none}
+  .dl-pin .dlp{font-size:26px;line-height:1;filter:drop-shadow(0 2px 2px rgba(0,0,0,.6))}
+  .dl-pop{min-width:230px;font-size:12px}
+  .dl-pop .dl-hd{margin-bottom:6px}
+  .dl-pop .dl-in{width:100%;box-sizing:border-box;padding:6px 7px;background:var(--panel2);border:1px solid var(--line);border-radius:6px;color:var(--txt);font-size:11px;-webkit-user-select:text;user-select:text}
+  .dl-pop .dl-row{display:flex;gap:6px;margin-top:7px}
+  .dl-pop .dl-row button{flex:1;padding:6px 4px;background:var(--panel2);border:1px solid var(--line);border-radius:7px;color:var(--txt);font-size:12px;cursor:pointer}
+  .dl-pop .dl-row button.pri{background:var(--acc);border-color:var(--acc);color:#111;font-weight:600}
+  .dl-pop .dl-note{margin-top:6px;color:var(--dim);font-size:10.5px}
+  #dlToast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:3000;background:var(--panel);color:var(--txt);border:1px solid var(--acc);border-radius:9px;padding:8px 14px;font-size:13px;max-width:88vw;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
+  #dlToast.show{opacity:1}
   .pin{cursor:crosshair}
   .leaflet-container{background:#05070b}
   .cursor-ring{border:2px solid var(--acc);border-radius:50%;pointer-events:none}
@@ -741,6 +756,7 @@ TEMPLATE = r'''<!DOCTYPE html>
       • Move the mouse over the map → the right panel lists <b>ALL</b> monsters within the cursor radius.<br>
       • Click a creature to highlight it on every floor it appears on.<br>
       • Change floor with the numbered column (left). 7 = ground level.<br>
+      • <b>Share a spot:</b> right-click a point on the map (mobile: long-press) → a 📍 pin and a link to that exact tile. The <b>🔗 Link</b> button (bottom-left) copies a link to the current view.<br>
       • <span style="color:var(--danger)">Red</span> in the scanner = the monster is also on a floor other than the one you're viewing.<br>
       • <b>Floors above/below</b>: see <b>the real map</b> of the floor above (<span style="color:#6cc6ff">cyan</span> veil, above) and below (<span style="color:#ff9d3d">orange</span>, showing through the current floor) → understand stairs, holes and corridors to move between levels. Adjust "Floor opacity" to see below better.
       </div>
@@ -861,7 +877,7 @@ TEMPLATE = r'''<!DOCTYPE html>
       <div style="padding:0 12px 8px"><button class="btn" id="zoneToggle" style="width:100%" title="On: moving the mouse shows the zone confidence within the radius, updated live">🎯 Zone verdict: Off</button></div>
       <div id="scanhint">The scanner shows every spawn within the radius on the <b>current floor</b>, and flags if the same creature also spawns on nearby floors.</div>
     </div>
-    <div id="readout">Floor <b id="ro-floor">7</b> · <b id="ro-spawn">0</b> spawn · coord <b id="ro-xy">–</b></div>
+    <div id="readout">Floor <b id="ro-floor">7</b> · <b id="ro-spawn">0</b> spawn · coord <b id="ro-xy">–</b> <button class="dlbtn" id="dlBtn" title="Copy a link to the current view (floor, centre, zoom and the selected monster). To link one exact point: right-click it (desktop) or long-press it (mobile).">🔗 Link</button></div>
     <div id="ghostbox">
       <div class="btnrow" style="margin-top:0">
         <button class="btn" id="tAbove">▲ Above</button>
@@ -3395,6 +3411,7 @@ selectFloor=function(z,keepView){ _selFloorTomb(z,keepView); if(tombOn) drawTomb
     '• On the card, tap a <b>z-chip</b> to jump floor, or the card itself for full stats + verdict.<br>'+
     '• <b>Chips on top</b> switch map layers (areas, NPCs, chests, cities, icons, route).<br>'+
     '• <b>Floor pill</b> on the right: ▲▼ steps to the next floor that has spawns, tap the number for the grid. 7 = ground.<br>'+
+    '• <b>Share a spot:</b> long-press a point on the map → 📍 pin + link to that exact tile. <b>🔗 Link</b> (bottom-left) copies the current view.<br>'+
     '• Drag the sheet handle to resize it; pan the map and it gets out of the way.<br>'+
     '• The hover scanner and the floor-veil overlays are mouse-only — they stay on desktop.'));
 
@@ -3523,6 +3540,155 @@ selectFloor=function(z,keepView){ _selFloorTomb(z,keepView); if(tombOn) drawTomb
 buildDanger();   // initial per-tile danger from the default PG
 buildList();
 draw();
+
+// ================= 🔗 DEEP LINKS =================
+// A link is just the page URL + a fragment:   #x=32794&y=32346&z=13&zoom=3[&mob=giant-spider][&pin=1]
+//   x,y = GAME coordinates (the very numbers of the "coord" readout), z = floor, zoom = Leaflet zoom,
+//   mob = creature slug (highlighted like a click in the list), pin=1 = drop a 📍 on that tile.
+// The fragment never reaches the server (static GitHub Pages is enough). SECURITY: nothing but numbers
+// and a slug that must already exist in DATA.names is ever read from it — no free text reaches the DOM.
+(function(){
+  const ZMIN=map.getMinZoom(), ZMAX=map.getMaxZoom(), ZDEF=3;
+  const pinLayer=L.layerGroup().addTo(map);
+  let pin=null;                                           // {x,y,z} or null
+  const llOf=(x,y)=>L.latLng(IMGH-(y-OY), x-OX);          // game tile -> map latlng (same convention as the readout)
+  const xyOf=ll=>({x:Math.round(ll.lng+OX), y:Math.round(IMGH-ll.lat+OY)});
+  const snapZ=z=>Math.round(z*4)/4;                       // zoomSnap is .25
+  const selSlug=()=>(selected!=null&&DATA.names[selected])?DATA.names[selected]:'';
+
+  // ---- build / parse ----
+  function linkFor(o){
+    let h='x='+o.x+'&y='+o.y+'&z='+o.z+'&zoom='+o.zoom;
+    if(o.mob) h+='&mob='+o.mob;
+    if(o.pin) h+='&pin=1';
+    return location.href.split('#')[0]+'#'+h;
+  }
+  function parseHash(){
+    const raw=location.hash.replace(/^#\??/,'');
+    if(!raw) return null;
+    const q={};
+    for(const kv of raw.split('&')){ const i=kv.indexOf('='); if(i>0) q[kv.slice(0,i)]=kv.slice(i+1); }
+    const num=k=>(k in q && q[k]!=='')?Number(q[k]):NaN;
+    const o={}, x=num('x'), y=num('y');
+    if(Number.isFinite(x)&&Number.isFinite(y)&&x>=OX&&x<=OX+IMGW&&y>=OY&&y<=OY+IMGH){
+      o.x=Math.round(x); o.y=Math.round(y);
+      const z=num('z');    o.z=(Number.isInteger(z)&&z>=0&&z<=15)?z:7;
+      const zm=num('zoom'); o.zoom=Number.isFinite(zm)?Math.min(ZMAX,Math.max(ZMIN,zm)):ZDEF;
+      o.pin=(q.pin==='1');
+    }
+    if(/^[a-z0-9-]{1,60}$/.test(q.mob||'')){ const i=DATA.names.indexOf(q.mob); if(i>=0) o.mobIdx=i; }
+    return (o.x!==undefined||o.mobIdx!==undefined)?o:null;
+  }
+
+  // ---- toast + clipboard ----
+  const toastEl=document.createElement('div'); toastEl.id='dlToast'; document.body.appendChild(toastEl);
+  let toastT=null;
+  function toast(msg){ toastEl.textContent=msg; toastEl.classList.add('show'); clearTimeout(toastT);
+    toastT=setTimeout(()=>toastEl.classList.remove('show'),2200); }
+  async function copyText(t){
+    try{ if(navigator.clipboard&&window.isSecureContext){ await navigator.clipboard.writeText(t); return true; } }catch(e){}
+    try{                                                   // fallback: http / old browsers
+      const ta=document.createElement('textarea'); ta.value=t; ta.style.cssText='position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta); ta.focus(); ta.select(); ta.setSelectionRange(0,t.length);
+      const ok=document.execCommand('copy'); ta.remove(); return ok;
+    }catch(e){ return false; }
+  }
+
+  // ---- the pin ----
+  function drawPin(){
+    pinLayer.clearLayers();
+    if(!pin||pin.z!==curFloor) return;
+    const ll=llOf(pin.x,pin.y);
+    const m=L.marker(ll,{icon:L.divIcon({className:'dl-pin',html:'<div class="dlp">📍</div>',iconSize:[28,34],iconAnchor:[14,32]}),zIndexOffset:2000});
+    m.on('click',()=>openPointPopup(pin.x,pin.y));
+    pinLayer.addLayer(m);
+  }
+  function setPin(p){ pin=p; drawPin(); }
+  const _sfDl=selectFloor;
+  selectFloor=function(z,keepView){ _sfDl(z,keepView); drawPin(); };   // pin only shows on its own floor
+
+  // ---- popup: exact point + link ----
+  function mk(tag,cls,txt){ const e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; }
+  function openPointPopup(x,y){
+    const link=linkFor({x,y,z:curFloor,zoom:Math.max(snapZ(map.getZoom()),ZDEF),mob:selSlug(),pin:true});
+    const w=mk('div','dl-pop');
+    const hd=mk('div','dl-hd'); hd.append('📍 ',mk('b',null,x+', '+y),' · floor '+curFloor); w.appendChild(hd);
+    const inp=mk('input','dl-in'); inp.readOnly=true; inp.value=link; inp.addEventListener('focus',()=>inp.select()); w.appendChild(inp);
+    const row=mk('div','dl-row');
+    const bc=mk('button','pri','🔗 Copy link');
+    bc.onclick=async()=>{ if(await copyText(link)) toast('Link copied — paste it in the chat'); else { inp.focus(); inp.select(); toast('Copy blocked: press and hold the link to copy it'); } };
+    row.appendChild(bc);
+    if(navigator.share && _mob()){
+      const bs=mk('button',null,'Share…');
+      bs.onclick=()=>{ navigator.share({title:'Rivalia map',url:link}).catch(()=>{}); };
+      row.appendChild(bs);
+    }
+    const br=mk('button',null,'✕ Remove pin'); br.onclick=()=>{ setPin(null); map.closePopup(); }; row.appendChild(br);
+    w.appendChild(row);
+    if(selSlug()) w.appendChild(mk('div','dl-note','The selected monster is part of the link.'));
+    L.popup({className:'area-popup',closeOnClick:false,offset:[0,-30],maxWidth:300,
+             autoPanPaddingBottomRight:_mob()?[12,12]:[330,12]})   // desktop: keep clear of the scanner panel on the right
+      .setLatLng(llOf(x,y)).setContent(w).openOn(map);
+  }
+  let lastOpen=0;
+  function dropPinAt(ll){                                   // shared by right-click and long-press
+    if(Date.now()-lastOpen<1500) return;                    // Android fires BOTH a long-press and a contextmenu
+    lastOpen=Date.now();
+    const p=xyOf(ll);
+    setPin({x:p.x,y:p.y,z:curFloor});
+    openPointPopup(p.x,p.y);
+  }
+  const skip=el=>!!(el&&el.closest&&el.closest('.leaflet-marker-icon,.leaflet-popup,.leaflet-control,#readout,#mtop'));
+
+  // desktop: right-click
+  map.on('contextmenu',e=>{
+    const t=e.originalEvent&&e.originalEvent.target;
+    if(skip(t)) return;
+    e.originalEvent.preventDefault();
+    dropPinAt(e.latlng);
+  });
+  // mobile: long-press (600 ms, cancelled by movement or a second finger)
+  const cont=map.getContainer(); let lpT=null, lpXY=null;
+  cont.addEventListener('touchstart',e=>{
+    clearTimeout(lpT); lpT=null;
+    if(e.touches.length!==1||skip(e.target)) return;
+    const t=e.touches[0]; lpXY=[t.clientX,t.clientY];
+    lpT=setTimeout(()=>{ lpT=null;
+      dropPinAt(map.mouseEventToLatLng({clientX:lpXY[0],clientY:lpXY[1]}));
+      try{ if(navigator.vibrate) navigator.vibrate(15); }catch(_){}
+    },600);
+  },{passive:true});
+  cont.addEventListener('touchmove',e=>{
+    if(!lpT) return; const t=e.touches[0];
+    if(Math.hypot(t.clientX-lpXY[0],t.clientY-lpXY[1])>10){ clearTimeout(lpT); lpT=null; }
+  },{passive:true});
+  ['touchend','touchcancel'].forEach(ev=>cont.addEventListener(ev,()=>{ clearTimeout(lpT); lpT=null; },{passive:true}));
+  // the click some browsers synthesize right after a long-press must not trigger the map's other click tools
+  cont.addEventListener('click',e=>{ if(Date.now()-lastOpen<700&&!skip(e.target)){ e.stopImmediatePropagation(); e.preventDefault(); } },true);
+
+  // ---- 🔗 button: link to the current VIEW (centre/zoom/floor/monster, no pin) ----
+  document.getElementById('dlBtn').onclick=async()=>{
+    const c=xyOf(map.getCenter());
+    const link=linkFor({x:c.x,y:c.y,z:curFloor,zoom:snapZ(map.getZoom()),mob:selSlug(),pin:false});
+    if(await copyText(link)) toast('Link to this view copied');
+    else { openPointPopup(c.x,c.y); toast('Copy blocked: press and hold the link to copy it'); }
+  };
+
+  // ---- apply a link (on load and whenever the fragment changes in the open tab) ----
+  function apply(o){
+    if(o.mobIdx!==undefined && o.mobIdx!==selected) selectCreature(o.mobIdx);
+    if(o.x!==undefined){
+      selectFloor(o.z,true);
+      map.setView(llOf(o.x,o.y),o.zoom,{animate:false});
+      setPin(o.pin?{x:o.x,y:o.y,z:o.z}:null);
+    }
+  }
+  function applyHash(){ const o=parseHash(); if(o) apply(o); }
+  window.addEventListener('hashchange',applyHash);
+  applyHash();
+  // the mobile shell resizes the map right after boot: re-centre once if a link set the view
+  if(parseHash()&&parseHash().x!==undefined) setTimeout(()=>{ const o=parseHash(); if(o){ map.invalidateSize(); map.setView(llOf(o.x,o.y),o.zoom,{animate:false}); } },450);
+})();
 </script>
 </body>
 </html>'''
