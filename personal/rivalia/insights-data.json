@@ -125,23 +125,23 @@
      "score": 0.1
     },
     {
-     "mob": "Apocalypse",
-     "slug": "apocalypse",
-     "hp": 125000,
-     "spawns": 0,
-     "score": 0.0
-    },
-    {
-     "mob": "Mad Santa",
-     "slug": "mad-santa",
-     "hp": 250000,
-     "spawns": 0,
-     "score": 0.0
-    },
-    {
      "mob": "Infernatil",
      "slug": "infernatil",
      "hp": 110000,
+     "spawns": 0,
+     "score": 0.0
+    },
+    {
+     "mob": "Bazir",
+     "slug": "bazir",
+     "hp": 110000,
+     "spawns": 0,
+     "score": 0.0
+    },
+    {
+     "mob": "Morgaroth",
+     "slug": "morgaroth",
+     "hp": 55000,
      "spawns": 0,
      "score": 0.0
     }
@@ -403,23 +403,23 @@
      "score": 0.1
     },
     {
-     "mob": "Undead Dragon",
-     "slug": "undead-dragon",
-     "hp": 26500,
-     "spawns": 1,
-     "score": 0.0
-    },
-    {
-     "mob": "Apocalypse",
-     "slug": "apocalypse",
-     "hp": 125000,
+     "mob": "Infernatil",
+     "slug": "infernatil",
+     "hp": 110000,
      "spawns": 0,
      "score": 0.0
     },
     {
-     "mob": "Infernatil",
-     "slug": "infernatil",
+     "mob": "Bazir",
+     "slug": "bazir",
      "hp": 110000,
+     "spawns": 0,
+     "score": 0.0
+    },
+    {
+     "mob": "Morgaroth",
+     "slug": "morgaroth",
+     "hp": 55000,
      "spawns": 0,
      "score": 0.0
     }
@@ -555,8 +555,8 @@
      "score": 0.6
     },
     {
-     "mob": "Demodras",
-     "slug": "demodras",
+     "mob": "Chaos Hydra",
+     "slug": "chaos-hydra",
      "hp": 3750,
      "spawns": 0,
      "score": 0.0
@@ -650,39 +650,6 @@
    "top_spawns": 30
   },
   {
-   "item": "Crystal Wand",
-   "value": 40000,
-   "sell_npc": "Zarith The Accredited (Kazordoon)",
-   "buy": null,
-   "traders": [
-    {
-     "npc": "Zarith The Accredited",
-     "city": "Kazordoon",
-     "buy": null,
-     "sell": 40000
-    }
-   ],
-   "droppers": 2,
-   "mobs": [
-    {
-     "mob": "Rahemos",
-     "slug": "rahemos",
-     "hp": 3700,
-     "spawns": 1,
-     "score": 0.0
-    },
-    {
-     "mob": "Mad Santa",
-     "slug": "mad-santa",
-     "hp": 250000,
-     "spawns": 0,
-     "score": 0.0
-    }
-   ],
-   "easiest_hp": 3700,
-   "top_spawns": 1
-  },
-  {
    "item": "Dragon Slayer",
    "value": 40000,
    "sell_npc": "Zarith The Accredited (Kazordoon)",
@@ -707,6 +674,39 @@
    ],
    "easiest_hp": 26500,
    "top_spawns": 1
+  },
+  {
+   "item": "Crystal Wand",
+   "value": 40000,
+   "sell_npc": "Zarith The Accredited (Kazordoon)",
+   "buy": null,
+   "traders": [
+    {
+     "npc": "Zarith The Accredited",
+     "city": "Kazordoon",
+     "buy": null,
+     "sell": 40000
+    }
+   ],
+   "droppers": 2,
+   "mobs": [
+    {
+     "mob": "Mad Santa",
+     "slug": "mad-santa",
+     "hp": 250000,
+     "spawns": 0,
+     "score": 0.0
+    },
+    {
+     "mob": "Rahemos",
+     "slug": "rahemos",
+     "hp": 3700,
+     "spawns": 1,
+     "score": 0.0
+    }
+   ],
+   "easiest_hp": 3700,
+   "top_spawns": 0
   },
   {
    "item": "Hellforged Shield",
@@ -837,8 +837,8 @@
      "score": 0.6
     },
     {
-     "mob": "Demodras",
-     "slug": "demodras",
+     "mob": "Chaos Hydra",
+     "slug": "chaos-hydra",
      "hp": 3750,
      "spawns": 0,
      "score": 0.0
@@ -937,23 +937,23 @@
      "score": 0.1
     },
     {
-     "mob": "Apocalypse",
-     "slug": "apocalypse",
-     "hp": 125000,
-     "spawns": 0,
-     "score": 0.0
-    },
-    {
-     "mob": "Mad Santa",
-     "slug": "mad-santa",
-     "hp": 250000,
-     "spawns": 0,
-     "score": 0.0
-    },
-    {
      "mob": "Infernatil",
      "slug": "infernatil",
      "hp": 110000,
+     "spawns": 0,
+     "score": 0.0
+    },
+    {
+     "mob": "Bazir",
+     "slug": "bazir",
+     "hp": 110000,
+     "spawns": 0,
+     "score": 0.0
+    },
+    {
+     "mob": "Morgaroth",
+     "slug": "morgaroth",
+     "hp": 55000,
      "spawns": 0,
      "score": 0.0
     }
@@ -990,20 +990,6 @@
      "score": 0.9
     },
     {
-     "mob": "Apocalypse",
-     "slug": "apocalypse",
-     "hp": 125000,
-     "spawns": 0,
-     "score": 0.0
-    },
-    {
-     "mob": "Mad Santa",
-     "slug": "mad-santa",
-     "hp": 250000,
-     "spawns": 0,
-     "score": 0.0
-    },
-    {
      "mob": "Infernatil",
      "slug": "infernatil",
      "hp": 110000,
@@ -1011,8 +997,22 @@
      "score": 0.0
     },
     {
-     "mob": "Orshabaal",
-     "slug": "orshabaal",
+     "mob": "Bazir",
+     "slug": "bazir",
+     "hp": 110000,
+     "spawns": 0,
+     "score": 0.0
+    },
+    {
+     "mob": "Morgaroth",
+     "slug": "morgaroth",
+     "hp": 55000,
+     "spawns": 0,
+     "score": 0.0
+    },
+    {
+     "mob": "Mad Santa",
+     "slug": "mad-santa",
      "hp": 250000,
      "spawns": 0,
      "score": 0.0
@@ -1105,13 +1105,6 @@
      "score": 0.1
     },
     {
-     "mob": "Apocalypse",
-     "slug": "apocalypse",
-     "hp": 125000,
-     "spawns": 0,
-     "score": 0.0
-    },
-    {
      "mob": "Infernatil",
      "slug": "infernatil",
      "hp": 110000,
@@ -1119,9 +1112,16 @@
      "score": 0.0
     },
     {
-     "mob": "Orshabaal",
-     "slug": "orshabaal",
-     "hp": 250000,
+     "mob": "Morgaroth",
+     "slug": "morgaroth",
+     "hp": 55000,
+     "spawns": 0,
+     "score": 0.0
+    },
+    {
+     "mob": "Bazir",
+     "slug": "bazir",
+     "hp": 110000,
      "spawns": 0,
      "score": 0.0
     }
@@ -1428,13 +1428,6 @@
    "droppers": 11,
    "mobs": [
     {
-     "mob": "Abomination",
-     "slug": "abomination",
-     "hp": 4000,
-     "spawns": 48,
-     "score": 1.2
-    },
-    {
      "mob": "Behemoth",
      "slug": "behemoth",
      "hp": 4000,
@@ -1442,11 +1435,11 @@
      "score": 1.2
     },
     {
-     "mob": "Frozemoth",
-     "slug": "frozemoth",
-     "hp": 6500,
-     "spawns": 56,
-     "score": 0.9
+     "mob": "Abomination",
+     "slug": "abomination",
+     "hp": 4000,
+     "spawns": 48,
+     "score": 1.2
     },
     {
      "mob": "Demon",
@@ -1456,15 +1449,22 @@
      "score": 0.9
     },
     {
-     "mob": "Undead Dragon",
-     "slug": "undead-dragon",
-     "hp": 26500,
-     "spawns": 1,
+     "mob": "Frozemoth",
+     "slug": "frozemoth",
+     "hp": 6500,
+     "spawns": 56,
+     "score": 0.9
+    },
+    {
+     "mob": "Infernatil",
+     "slug": "infernatil",
+     "hp": 110000,
+     "spawns": 0,
      "score": 0.0
     }
    ],
    "easiest_hp": 4000,
-   "top_spawns": 48
+   "top_spawns": 49
   },
   {
    "item": "Elven Wand",
@@ -2227,20 +2227,6 @@
      "score": 0.9
     },
     {
-     "mob": "Mahrdis",
-     "slug": "mahrdis",
-     "hp": 3900,
-     "spawns": 1,
-     "score": 0.0
-    },
-    {
-     "mob": "Apocalypse",
-     "slug": "apocalypse",
-     "hp": 125000,
-     "spawns": 0,
-     "score": 0.0
-    },
-    {
      "mob": "Infernatil",
      "slug": "infernatil",
      "hp": 110000,
@@ -2248,9 +2234,23 @@
      "score": 0.0
     },
     {
-     "mob": "Orshabaal",
-     "slug": "orshabaal",
-     "hp": 250000,
+     "mob": "Bazir",
+     "slug": "bazir",
+     "hp": 110000,
+     "spawns": 0,
+     "score": 0.0
+    },
+    {
+     "mob": "Mahrdis",
+     "slug": "mahrdis",
+     "hp": 3900,
+     "spawns": 1,
+     "score": 0.0
+    },
+    {
+     "mob": "Morgaroth",
+     "slug": "morgaroth",
+     "hp": 55000,
      "spawns": 0,
      "score": 0.0
     }
@@ -3029,13 +3029,6 @@
      "score": 3.8
     },
     {
-     "mob": "Apocalypse",
-     "slug": "apocalypse",
-     "hp": 125000,
-     "spawns": 0,
-     "score": 0.0
-    },
-    {
      "mob": "Infernatil",
      "slug": "infernatil",
      "hp": 110000,
@@ -3043,9 +3036,16 @@
      "score": 0.0
     },
     {
-     "mob": "Orshabaal",
-     "slug": "orshabaal",
-     "hp": 250000,
+     "mob": "Thalas",
+     "slug": "thalas",
+     "hp": 4100,
+     "spawns": 1,
+     "score": 0.0
+    },
+    {
+     "mob": "Bazir",
+     "slug": "bazir",
+     "hp": 110000,
      "spawns": 0,
      "score": 0.0
     }
@@ -3234,16 +3234,16 @@
      "score": 0.7
     },
     {
-     "mob": "Dipthrah",
-     "slug": "dipthrah",
-     "hp": 4200,
-     "spawns": 1,
+     "mob": "Infernatil",
+     "slug": "infernatil",
+     "hp": 110000,
+     "spawns": 0,
      "score": 0.0
     },
     {
-     "mob": "Apocalypse",
-     "slug": "apocalypse",
-     "hp": 125000,
+     "mob": "Bazir",
+     "slug": "bazir",
+     "hp": 110000,
      "spawns": 0,
      "score": 0.0
     }
@@ -3489,8 +3489,8 @@
      "score": 0.6
     },
     {
-     "mob": "Demodras",
-     "slug": "demodras",
+     "mob": "Chaos Hydra",
+     "slug": "chaos-hydra",
      "hp": 3750,
      "spawns": 0,
      "score": 0.0
@@ -3900,9 +3900,9 @@
      "score": 1.3
     },
     {
-     "mob": "Apocalypse",
-     "slug": "apocalypse",
-     "hp": 125000,
+     "mob": "Infernatil",
+     "slug": "infernatil",
+     "hp": 110000,
      "spawns": 0,
      "score": 0.0
     }
@@ -4186,22 +4186,22 @@
    "droppers": 2,
    "mobs": [
     {
-     "mob": "Cold Ambusher",
-     "slug": "cold-ambusher",
-     "hp": 1180,
-     "spawns": 48,
-     "score": 4.1
-    },
-    {
      "mob": "Hellforged Devil",
      "slug": "hellforged-devil",
      "hp": 1000,
      "spawns": 41,
      "score": 4.1
+    },
+    {
+     "mob": "Cold Ambusher",
+     "slug": "cold-ambusher",
+     "hp": 1180,
+     "spawns": 48,
+     "score": 4.1
     }
    ],
    "easiest_hp": 1000,
-   "top_spawns": 48
+   "top_spawns": 41
   },
   {
    "item": "Beholder Shield",
@@ -4350,17 +4350,17 @@
      "score": 80.4
     },
     {
-     "mob": "Frozemoth",
-     "slug": "frozemoth",
-     "hp": 6500,
-     "spawns": 56,
-     "score": 0.9
-    },
-    {
      "mob": "Demon",
      "slug": "demon",
      "hp": 8200,
      "spawns": 71,
+     "score": 0.9
+    },
+    {
+     "mob": "Frozemoth",
+     "slug": "frozemoth",
+     "hp": 6500,
+     "spawns": 56,
      "score": 0.9
     },
     {
@@ -4488,17 +4488,17 @@
      "score": 45.9
     },
     {
-     "mob": "Grorlam",
-     "slug": "grorlam",
-     "hp": 2700,
-     "spawns": 0,
-     "score": 0.0
-    },
-    {
      "mob": "Mahrdis",
      "slug": "mahrdis",
      "hp": 3900,
      "spawns": 1,
+     "score": 0.0
+    },
+    {
+     "mob": "Grorlam",
+     "slug": "grorlam",
+     "hp": 2700,
+     "spawns": 0,
      "score": 0.0
     }
    ],
@@ -4617,13 +4617,6 @@
      "score": 0.1
     },
     {
-     "mob": "Apocalypse",
-     "slug": "apocalypse",
-     "hp": 125000,
-     "spawns": 0,
-     "score": 0.0
-    },
-    {
      "mob": "Infernatil",
      "slug": "infernatil",
      "hp": 110000,
@@ -4631,9 +4624,16 @@
      "score": 0.0
     },
     {
-     "mob": "Orshabaal",
-     "slug": "orshabaal",
-     "hp": 250000,
+     "mob": "Bazir",
+     "slug": "bazir",
+     "hp": 110000,
+     "spawns": 0,
+     "score": 0.0
+    },
+    {
+     "mob": "Morgaroth",
+     "slug": "morgaroth",
+     "hp": 55000,
      "spawns": 0,
      "score": 0.0
     }
@@ -5012,10 +5012,10 @@
      "score": 0.1
     },
     {
-     "mob": "Rahemos",
-     "slug": "rahemos",
-     "hp": 3700,
-     "spawns": 1,
+     "mob": "Infernatil",
+     "slug": "infernatil",
+     "hp": 110000,
+     "spawns": 0,
      "score": 0.0
     }
    ],
@@ -5284,13 +5284,6 @@
      "score": 2.2
     },
     {
-     "mob": "Apocalypse",
-     "slug": "apocalypse",
-     "hp": 125000,
-     "spawns": 0,
-     "score": 0.0
-    },
-    {
      "mob": "Infernatil",
      "slug": "infernatil",
      "hp": 110000,
@@ -5298,9 +5291,16 @@
      "score": 0.0
     },
     {
-     "mob": "Orshabaal",
-     "slug": "orshabaal",
-     "hp": 250000,
+     "mob": "Bazir",
+     "slug": "bazir",
+     "hp": 110000,
+     "spawns": 0,
+     "score": 0.0
+    },
+    {
+     "mob": "Morgaroth",
+     "slug": "morgaroth",
+     "hp": 55000,
      "spawns": 0,
      "score": 0.0
     }
@@ -5720,17 +5720,17 @@
      "score": 2.7
     },
     {
-     "mob": "Abomination",
-     "slug": "abomination",
-     "hp": 4000,
-     "spawns": 48,
-     "score": 1.2
-    },
-    {
      "mob": "Behemoth",
      "slug": "behemoth",
      "hp": 4000,
      "spawns": 49,
+     "score": 1.2
+    },
+    {
+     "mob": "Abomination",
+     "slug": "abomination",
+     "hp": 4000,
+     "spawns": 48,
      "score": 1.2
     },
     {
@@ -6771,10 +6771,10 @@
      "score": 0.9
     },
     {
-     "mob": "Demon Overlord",
-     "slug": "demon-overlord",
-     "hp": 12300,
-     "spawns": 15,
+     "mob": "Shadow Drake",
+     "slug": "shadow-drake",
+     "hp": 21400,
+     "spawns": 28,
      "score": 0.1
     }
    ],
@@ -6980,13 +6980,6 @@
      "score": 8.3
     },
     {
-     "mob": "Apocalypse",
-     "slug": "apocalypse",
-     "hp": 125000,
-     "spawns": 0,
-     "score": 0.0
-    },
-    {
      "mob": "Infernatil",
      "slug": "infernatil",
      "hp": 110000,
@@ -6994,9 +6987,16 @@
      "score": 0.0
     },
     {
-     "mob": "Orshabaal",
-     "slug": "orshabaal",
-     "hp": 250000,
+     "mob": "Bazir",
+     "slug": "bazir",
+     "hp": 110000,
+     "spawns": 0,
+     "score": 0.0
+    },
+    {
+     "mob": "Morgaroth",
+     "slug": "morgaroth",
+     "hp": 55000,
      "spawns": 0,
      "score": 0.0
     },
@@ -7092,13 +7092,6 @@
      "score": 10.3
     },
     {
-     "mob": "Apocalypse",
-     "slug": "apocalypse",
-     "hp": 125000,
-     "spawns": 0,
-     "score": 0.0
-    },
-    {
      "mob": "Infernatil",
      "slug": "infernatil",
      "hp": 110000,
@@ -7106,9 +7099,16 @@
      "score": 0.0
     },
     {
-     "mob": "Orshabaal",
-     "slug": "orshabaal",
-     "hp": 250000,
+     "mob": "Morgaroth",
+     "slug": "morgaroth",
+     "hp": 55000,
+     "spawns": 0,
+     "score": 0.0
+    },
+    {
+     "mob": "Bazir",
+     "slug": "bazir",
+     "hp": 110000,
      "spawns": 0,
      "score": 0.0
     },
@@ -7233,9 +7233,9 @@
      "score": 3.9
     },
     {
-     "mob": "Skullar",
-     "slug": "skullar",
-     "hp": 580,
+     "mob": "High Necromancer",
+     "slug": "high-necromancer",
+     "hp": 750,
      "spawns": 0,
      "score": 0.0
     }
@@ -8562,9 +8562,9 @@
      "score": 1.6
     },
     {
-     "mob": "Apocalypse",
-     "slug": "apocalypse",
-     "hp": 125000,
+     "mob": "Infernatil",
+     "slug": "infernatil",
+     "hp": 110000,
      "spawns": 0,
      "score": 0.0
     }
@@ -10082,9 +10082,9 @@
      "score": 36.2
     },
     {
-     "mob": "Fernfang",
-     "slug": "fernfang",
-     "hp": 400,
+     "mob": "Grorlam",
+     "slug": "grorlam",
+     "hp": 2700,
      "spawns": 0,
      "score": 0.0
     }
@@ -10518,16 +10518,16 @@
      "score": 71.4
     },
     {
-     "mob": "General Murius",
-     "slug": "general-murius",
-     "hp": 550,
+     "mob": "The Horned Fox",
+     "slug": "the-horned-fox",
+     "hp": 265,
      "spawns": 0,
      "score": 0.0
     },
     {
-     "mob": "The Horned Fox",
-     "slug": "the-horned-fox",
-     "hp": 265,
+     "mob": "General Murius",
+     "slug": "general-murius",
+     "hp": 550,
      "spawns": 0,
      "score": 0.0
     }
@@ -10639,9 +10639,9 @@
      "score": 3.9
     },
     {
-     "mob": "Apocalypse",
-     "slug": "apocalypse",
-     "hp": 125000,
+     "mob": "Infernatil",
+     "slug": "infernatil",
+     "hp": 110000,
      "spawns": 0,
      "score": 0.0
     }
@@ -11456,16 +11456,16 @@
      "score": 10.5
     },
     {
-     "mob": "General Murius",
-     "slug": "general-murius",
-     "hp": 550,
+     "mob": "The Horned Fox",
+     "slug": "the-horned-fox",
+     "hp": 265,
      "spawns": 0,
      "score": 0.0
     },
     {
-     "mob": "The Horned Fox",
-     "slug": "the-horned-fox",
-     "hp": 265,
+     "mob": "General Murius",
+     "slug": "general-murius",
+     "hp": 550,
      "spawns": 0,
      "score": 0.0
     }
@@ -13212,15 +13212,15 @@
      "score": 19.2
     },
     {
-     "mob": "Necropharus",
-     "slug": "necropharus",
+     "mob": "High Necromancer",
+     "slug": "high-necromancer",
      "hp": 750,
      "spawns": 0,
      "score": 0.0
     },
     {
-     "mob": "High Necromancer",
-     "slug": "high-necromancer",
+     "mob": "Necropharus",
+     "slug": "necropharus",
      "hp": 750,
      "spawns": 0,
      "score": 0.0
@@ -16435,9 +16435,9 @@
      "score": 0.0
     },
     {
-     "mob": "Dharalion",
-     "slug": "dharalion",
-     "hp": 390,
+     "mob": "Vampire Viscount",
+     "slug": "vampire-viscount",
+     "hp": 450,
      "spawns": 0,
      "score": 0.0
     }
@@ -18145,10 +18145,10 @@
      "score": 1.7
     },
     {
-     "mob": "Elder Wyrm",
-     "slug": "elder-wyrm",
-     "hp": 2700,
-     "spawns": 34,
+     "mob": "Forsaken Knight",
+     "slug": "forsaken-knight",
+     "hp": 2400,
+     "spawns": 32,
      "score": 1.3
     }
    ],
@@ -18192,9 +18192,9 @@
      "score": 0.6
     },
     {
-     "mob": "Demodras",
-     "slug": "demodras",
-     "hp": 3750,
+     "mob": "Infernatil",
+     "slug": "infernatil",
+     "hp": 110000,
      "spawns": 0,
      "score": 0.0
     }
@@ -19667,9 +19667,9 @@
      "score": 0.9
     },
     {
-     "mob": "Apocalypse",
-     "slug": "apocalypse",
-     "hp": 125000,
+     "mob": "Infernatil",
+     "slug": "infernatil",
+     "hp": 110000,
      "spawns": 0,
      "score": 0.0
     }
@@ -19707,15 +19707,15 @@
      "score": 0.9
     },
     {
-     "mob": "Apocalypse",
-     "slug": "apocalypse",
-     "hp": 125000,
+     "mob": "Infernatil",
+     "slug": "infernatil",
+     "hp": 110000,
      "spawns": 0,
      "score": 0.0
     },
     {
-     "mob": "Infernatil",
-     "slug": "infernatil",
+     "mob": "Bazir",
+     "slug": "bazir",
      "hp": 110000,
      "spawns": 0,
      "score": 0.0
@@ -19740,13 +19740,6 @@
      "score": 106.2
     },
     {
-     "mob": "Apocalypse",
-     "slug": "apocalypse",
-     "hp": 125000,
-     "spawns": 0,
-     "score": 0.0
-    },
-    {
      "mob": "Infernatil",
      "slug": "infernatil",
      "hp": 110000,
@@ -19754,9 +19747,16 @@
      "score": 0.0
     },
     {
-     "mob": "Orshabaal",
-     "slug": "orshabaal",
-     "hp": 250000,
+     "mob": "Bazir",
+     "slug": "bazir",
+     "hp": 110000,
+     "spawns": 0,
+     "score": 0.0
+    },
+    {
+     "mob": "Morgaroth",
+     "slug": "morgaroth",
+     "hp": 55000,
      "spawns": 0,
      "score": 0.0
     },
@@ -19905,9 +19905,9 @@
      "score": 0.9
     },
     {
-     "mob": "Apocalypse",
-     "slug": "apocalypse",
-     "hp": 125000,
+     "mob": "Infernatil",
+     "slug": "infernatil",
+     "hp": 110000,
      "spawns": 0,
      "score": 0.0
     }
@@ -20325,13 +20325,6 @@
      "score": 0.1
     },
     {
-     "mob": "Apocalypse",
-     "slug": "apocalypse",
-     "hp": 125000,
-     "spawns": 0,
-     "score": 0.0
-    },
-    {
      "mob": "Infernatil",
      "slug": "infernatil",
      "hp": 110000,
@@ -20339,9 +20332,16 @@
      "score": 0.0
     },
     {
-     "mob": "Orshabaal",
-     "slug": "orshabaal",
-     "hp": 250000,
+     "mob": "Bazir",
+     "slug": "bazir",
+     "hp": 110000,
+     "spawns": 0,
+     "score": 0.0
+    },
+    {
+     "mob": "Morgaroth",
+     "slug": "morgaroth",
+     "hp": 55000,
      "spawns": 0,
      "score": 0.0
     }
@@ -21799,9 +21799,9 @@
      "score": 0.1
     },
     {
-     "mob": "Apocalypse",
-     "slug": "apocalypse",
-     "hp": 125000,
+     "mob": "Infernatil",
+     "slug": "infernatil",
+     "hp": 110000,
      "spawns": 0,
      "score": 0.0
     }
@@ -23255,13 +23255,6 @@
    "droppers": 6,
    "mobs": [
     {
-     "mob": "Apocalypse",
-     "slug": "apocalypse",
-     "hp": 125000,
-     "spawns": 0,
-     "score": 0.0
-    },
-    {
      "mob": "Infernatil",
      "slug": "infernatil",
      "hp": 110000,
@@ -23269,9 +23262,16 @@
      "score": 0.0
     },
     {
-     "mob": "Orshabaal",
-     "slug": "orshabaal",
-     "hp": 250000,
+     "mob": "Morgaroth",
+     "slug": "morgaroth",
+     "hp": 55000,
+     "spawns": 0,
+     "score": 0.0
+    },
+    {
+     "mob": "Bazir",
+     "slug": "bazir",
+     "hp": 110000,
      "spawns": 0,
      "score": 0.0
     },
@@ -23283,9 +23283,9 @@
      "score": 0.0
     },
     {
-     "mob": "Morgaroth",
-     "slug": "morgaroth",
-     "hp": 55000,
+     "mob": "Orshabaal",
+     "slug": "orshabaal",
+     "hp": 250000,
      "spawns": 0,
      "score": 0.0
     }
@@ -23302,13 +23302,6 @@
    "droppers": 6,
    "mobs": [
     {
-     "mob": "Apocalypse",
-     "slug": "apocalypse",
-     "hp": 125000,
-     "spawns": 0,
-     "score": 0.0
-    },
-    {
      "mob": "Infernatil",
      "slug": "infernatil",
      "hp": 110000,
@@ -23316,9 +23309,16 @@
      "score": 0.0
     },
     {
-     "mob": "Orshabaal",
-     "slug": "orshabaal",
-     "hp": 250000,
+     "mob": "Morgaroth",
+     "slug": "morgaroth",
+     "hp": 55000,
+     "spawns": 0,
+     "score": 0.0
+    },
+    {
+     "mob": "Bazir",
+     "slug": "bazir",
+     "hp": 110000,
      "spawns": 0,
      "score": 0.0
     },
@@ -23330,9 +23330,9 @@
      "score": 0.0
     },
     {
-     "mob": "Morgaroth",
-     "slug": "morgaroth",
-     "hp": 55000,
+     "mob": "Orshabaal",
+     "slug": "orshabaal",
+     "hp": 250000,
      "spawns": 0,
      "score": 0.0
     }
@@ -24211,10 +24211,10 @@
     "score": 1.7
    },
    {
-    "mob": "Elder Wyrm",
-    "slug": "elder-wyrm",
-    "hp": 2700,
-    "mobs": 34,
+    "mob": "Forsaken Knight",
+    "slug": "forsaken-knight",
+    "hp": 2400,
+    "mobs": 32,
     "score": 1.3
    }
   ],
@@ -24391,17 +24391,17 @@
     "score": 2.7
    },
    {
-    "mob": "Abomination",
-    "slug": "abomination",
-    "hp": 4000,
-    "mobs": 48,
-    "score": 1.2
-   },
-   {
     "mob": "Behemoth",
     "slug": "behemoth",
     "hp": 4000,
     "mobs": 49,
+    "score": 1.2
+   },
+   {
+    "mob": "Abomination",
+    "slug": "abomination",
+    "hp": 4000,
+    "mobs": 48,
     "score": 1.2
    },
    {
@@ -24451,13 +24451,6 @@
   ],
   "Giant Sword": [
    {
-    "mob": "Abomination",
-    "slug": "abomination",
-    "hp": 4000,
-    "mobs": 48,
-    "score": 1.2
-   },
-   {
     "mob": "Behemoth",
     "slug": "behemoth",
     "hp": 4000,
@@ -24465,11 +24458,11 @@
     "score": 1.2
    },
    {
-    "mob": "Frozemoth",
-    "slug": "frozemoth",
-    "hp": 6500,
-    "mobs": 56,
-    "score": 0.9
+    "mob": "Abomination",
+    "slug": "abomination",
+    "hp": 4000,
+    "mobs": 48,
+    "score": 1.2
    },
    {
     "mob": "Demon",
@@ -24479,10 +24472,17 @@
     "score": 0.9
    },
    {
-    "mob": "Undead Dragon",
-    "slug": "undead-dragon",
-    "hp": 26500,
-    "mobs": 1,
+    "mob": "Frozemoth",
+    "slug": "frozemoth",
+    "hp": 6500,
+    "mobs": 56,
+    "score": 0.9
+   },
+   {
+    "mob": "Infernatil",
+    "slug": "infernatil",
+    "hp": 110000,
+    "mobs": 0,
     "score": 0.0
    }
   ],
@@ -24553,10 +24553,10 @@
     "score": 0.9
    },
    {
-    "mob": "Demon Overlord",
-    "slug": "demon-overlord",
-    "hp": 12300,
-    "mobs": 15,
+    "mob": "Shadow Drake",
+    "slug": "shadow-drake",
+    "hp": 21400,
+    "mobs": 28,
     "score": 0.1
    }
   ],
@@ -24832,9 +24832,9 @@
     "score": 0.9
    },
    {
-    "mob": "Apocalypse",
-    "slug": "apocalypse",
-    "hp": 125000,
+    "mob": "Infernatil",
+    "slug": "infernatil",
+    "hp": 110000,
     "mobs": 0,
     "score": 0.0
    }
@@ -24977,13 +24977,6 @@
     "score": 8.3
    },
    {
-    "mob": "Apocalypse",
-    "slug": "apocalypse",
-    "hp": 125000,
-    "mobs": 0,
-    "score": 0.0
-   },
-   {
     "mob": "Infernatil",
     "slug": "infernatil",
     "hp": 110000,
@@ -24991,9 +24984,16 @@
     "score": 0.0
    },
    {
-    "mob": "Orshabaal",
-    "slug": "orshabaal",
-    "hp": 250000,
+    "mob": "Bazir",
+    "slug": "bazir",
+    "hp": 110000,
+    "mobs": 0,
+    "score": 0.0
+   },
+   {
+    "mob": "Morgaroth",
+    "slug": "morgaroth",
+    "hp": 55000,
     "mobs": 0,
     "score": 0.0
    },
@@ -25062,9 +25062,9 @@
     "score": 3.9
    },
    {
-    "mob": "Apocalypse",
-    "slug": "apocalypse",
-    "hp": 125000,
+    "mob": "Infernatil",
+    "slug": "infernatil",
+    "hp": 110000,
     "mobs": 0,
     "score": 0.0
    }
@@ -25152,20 +25152,6 @@
     "score": 0.9
    },
    {
-    "mob": "Mahrdis",
-    "slug": "mahrdis",
-    "hp": 3900,
-    "mobs": 1,
-    "score": 0.0
-   },
-   {
-    "mob": "Apocalypse",
-    "slug": "apocalypse",
-    "hp": 125000,
-    "mobs": 0,
-    "score": 0.0
-   },
-   {
     "mob": "Infernatil",
     "slug": "infernatil",
     "hp": 110000,
@@ -25173,9 +25159,23 @@
     "score": 0.0
    },
    {
-    "mob": "Orshabaal",
-    "slug": "orshabaal",
-    "hp": 250000,
+    "mob": "Bazir",
+    "slug": "bazir",
+    "hp": 110000,
+    "mobs": 0,
+    "score": 0.0
+   },
+   {
+    "mob": "Mahrdis",
+    "slug": "mahrdis",
+    "hp": 3900,
+    "mobs": 1,
+    "score": 0.0
+   },
+   {
+    "mob": "Morgaroth",
+    "slug": "morgaroth",
+    "hp": 55000,
     "mobs": 0,
     "score": 0.0
    }
@@ -25196,13 +25196,6 @@
     "score": 2.2
    },
    {
-    "mob": "Apocalypse",
-    "slug": "apocalypse",
-    "hp": 125000,
-    "mobs": 0,
-    "score": 0.0
-   },
-   {
     "mob": "Infernatil",
     "slug": "infernatil",
     "hp": 110000,
@@ -25210,9 +25203,16 @@
     "score": 0.0
    },
    {
-    "mob": "Orshabaal",
-    "slug": "orshabaal",
-    "hp": 250000,
+    "mob": "Bazir",
+    "slug": "bazir",
+    "hp": 110000,
+    "mobs": 0,
+    "score": 0.0
+   },
+   {
+    "mob": "Morgaroth",
+    "slug": "morgaroth",
+    "hp": 55000,
     "mobs": 0,
     "score": 0.0
    }
@@ -25233,23 +25233,23 @@
     "score": 0.1
    },
    {
-    "mob": "Apocalypse",
-    "slug": "apocalypse",
-    "hp": 125000,
-    "mobs": 0,
-    "score": 0.0
-   },
-   {
-    "mob": "Mad Santa",
-    "slug": "mad-santa",
-    "hp": 250000,
-    "mobs": 0,
-    "score": 0.0
-   },
-   {
     "mob": "Infernatil",
     "slug": "infernatil",
     "hp": 110000,
+    "mobs": 0,
+    "score": 0.0
+   },
+   {
+    "mob": "Bazir",
+    "slug": "bazir",
+    "hp": 110000,
+    "mobs": 0,
+    "score": 0.0
+   },
+   {
+    "mob": "Morgaroth",
+    "slug": "morgaroth",
+    "hp": 55000,
     "mobs": 0,
     "score": 0.0
    }
@@ -25293,13 +25293,6 @@
   ],
   "Teddy Bear": [
    {
-    "mob": "Apocalypse",
-    "slug": "apocalypse",
-    "hp": 125000,
-    "mobs": 0,
-    "score": 0.0
-   },
-   {
     "mob": "Infernatil",
     "slug": "infernatil",
     "hp": 110000,
@@ -25307,9 +25300,16 @@
     "score": 0.0
    },
    {
-    "mob": "Orshabaal",
-    "slug": "orshabaal",
-    "hp": 250000,
+    "mob": "Morgaroth",
+    "slug": "morgaroth",
+    "hp": 55000,
+    "mobs": 0,
+    "score": 0.0
+   },
+   {
+    "mob": "Bazir",
+    "slug": "bazir",
+    "hp": 110000,
     "mobs": 0,
     "score": 0.0
    },
@@ -25321,9 +25321,9 @@
     "score": 0.0
    },
    {
-    "mob": "Morgaroth",
-    "slug": "morgaroth",
-    "hp": 55000,
+    "mob": "Orshabaal",
+    "slug": "orshabaal",
+    "hp": 250000,
     "mobs": 0,
     "score": 0.0
    }
@@ -25367,13 +25367,6 @@
   ],
   "Thunder Hammer": [
    {
-    "mob": "Apocalypse",
-    "slug": "apocalypse",
-    "hp": 125000,
-    "mobs": 0,
-    "score": 0.0
-   },
-   {
     "mob": "Infernatil",
     "slug": "infernatil",
     "hp": 110000,
@@ -25381,9 +25374,16 @@
     "score": 0.0
    },
    {
-    "mob": "Orshabaal",
-    "slug": "orshabaal",
-    "hp": 250000,
+    "mob": "Morgaroth",
+    "slug": "morgaroth",
+    "hp": 55000,
+    "mobs": 0,
+    "score": 0.0
+   },
+   {
+    "mob": "Bazir",
+    "slug": "bazir",
+    "hp": 110000,
     "mobs": 0,
     "score": 0.0
    },
@@ -25395,9 +25395,9 @@
     "score": 0.0
    },
    {
-    "mob": "Morgaroth",
-    "slug": "morgaroth",
-    "hp": 55000,
+    "mob": "Orshabaal",
+    "slug": "orshabaal",
+    "hp": 250000,
     "mobs": 0,
     "score": 0.0
    }
@@ -25617,10 +25617,10 @@
     "score": 0.1
    },
    {
-    "mob": "Rahemos",
-    "slug": "rahemos",
-    "hp": 3700,
-    "mobs": 1,
+    "mob": "Infernatil",
+    "slug": "infernatil",
+    "hp": 110000,
+    "mobs": 0,
     "score": 0.0
    }
   ],
@@ -25640,13 +25640,6 @@
     "score": 0.1
    },
    {
-    "mob": "Apocalypse",
-    "slug": "apocalypse",
-    "hp": 125000,
-    "mobs": 0,
-    "score": 0.0
-   },
-   {
     "mob": "Infernatil",
     "slug": "infernatil",
     "hp": 110000,
@@ -25654,9 +25647,16 @@
     "score": 0.0
    },
    {
-    "mob": "Orshabaal",
-    "slug": "orshabaal",
-    "hp": 250000,
+    "mob": "Bazir",
+    "slug": "bazir",
+    "hp": 110000,
+    "mobs": 0,
+    "score": 0.0
+   },
+   {
+    "mob": "Morgaroth",
+    "slug": "morgaroth",
+    "hp": 55000,
     "mobs": 0,
     "score": 0.0
    }
@@ -25765,9 +25765,9 @@
     "score": 0.9
    },
    {
-    "mob": "Apocalypse",
-    "slug": "apocalypse",
-    "hp": 125000,
+    "mob": "Infernatil",
+    "slug": "infernatil",
+    "hp": 110000,
     "mobs": 0,
     "score": 0.0
    }
@@ -25825,23 +25825,23 @@
     "score": 0.1
    },
    {
-    "mob": "Undead Dragon",
-    "slug": "undead-dragon",
-    "hp": 26500,
-    "mobs": 1,
-    "score": 0.0
-   },
-   {
-    "mob": "Apocalypse",
-    "slug": "apocalypse",
-    "hp": 125000,
+    "mob": "Infernatil",
+    "slug": "infernatil",
+    "hp": 110000,
     "mobs": 0,
     "score": 0.0
    },
    {
-    "mob": "Infernatil",
-    "slug": "infernatil",
+    "mob": "Bazir",
+    "slug": "bazir",
     "hp": 110000,
+    "mobs": 0,
+    "score": 0.0
+   },
+   {
+    "mob": "Morgaroth",
+    "slug": "morgaroth",
+    "hp": 55000,
     "mobs": 0,
     "score": 0.0
    }
@@ -25855,17 +25855,17 @@
     "score": 80.4
    },
    {
-    "mob": "Frozemoth",
-    "slug": "frozemoth",
-    "hp": 6500,
-    "mobs": 56,
-    "score": 0.9
-   },
-   {
     "mob": "Demon",
     "slug": "demon",
     "hp": 8200,
     "mobs": 71,
+    "score": 0.9
+   },
+   {
+    "mob": "Frozemoth",
+    "slug": "frozemoth",
+    "hp": 6500,
+    "mobs": 56,
     "score": 0.9
    },
    {
@@ -25913,9 +25913,9 @@
     "score": 0.6
    },
    {
-    "mob": "Demodras",
-    "slug": "demodras",
-    "hp": 3750,
+    "mob": "Infernatil",
+    "slug": "infernatil",
+    "hp": 110000,
     "mobs": 0,
     "score": 0.0
    }
@@ -26003,20 +26003,6 @@
     "score": 0.9
    },
    {
-    "mob": "Apocalypse",
-    "slug": "apocalypse",
-    "hp": 125000,
-    "mobs": 0,
-    "score": 0.0
-   },
-   {
-    "mob": "Mad Santa",
-    "slug": "mad-santa",
-    "hp": 250000,
-    "mobs": 0,
-    "score": 0.0
-   },
-   {
     "mob": "Infernatil",
     "slug": "infernatil",
     "hp": 110000,
@@ -26024,8 +26010,22 @@
     "score": 0.0
    },
    {
-    "mob": "Orshabaal",
-    "slug": "orshabaal",
+    "mob": "Bazir",
+    "slug": "bazir",
+    "hp": 110000,
+    "mobs": 0,
+    "score": 0.0
+   },
+   {
+    "mob": "Morgaroth",
+    "slug": "morgaroth",
+    "hp": 55000,
+    "mobs": 0,
+    "score": 0.0
+   },
+   {
+    "mob": "Mad Santa",
+    "slug": "mad-santa",
     "hp": 250000,
     "mobs": 0,
     "score": 0.0
@@ -26061,9 +26061,9 @@
     "score": 1.6
    },
    {
-    "mob": "Apocalypse",
-    "slug": "apocalypse",
-    "hp": 125000,
+    "mob": "Infernatil",
+    "slug": "infernatil",
+    "hp": 110000,
     "mobs": 0,
     "score": 0.0
    }
@@ -26121,13 +26121,6 @@
     "score": 0.1
    },
    {
-    "mob": "Apocalypse",
-    "slug": "apocalypse",
-    "hp": 125000,
-    "mobs": 0,
-    "score": 0.0
-   },
-   {
     "mob": "Infernatil",
     "slug": "infernatil",
     "hp": 110000,
@@ -26135,9 +26128,16 @@
     "score": 0.0
    },
    {
-    "mob": "Orshabaal",
-    "slug": "orshabaal",
-    "hp": 250000,
+    "mob": "Bazir",
+    "slug": "bazir",
+    "hp": 110000,
+    "mobs": 0,
+    "score": 0.0
+   },
+   {
+    "mob": "Morgaroth",
+    "slug": "morgaroth",
+    "hp": 55000,
     "mobs": 0,
     "score": 0.0
    }
@@ -26172,9 +26172,9 @@
     "score": 1.3
    },
    {
-    "mob": "Apocalypse",
-    "slug": "apocalypse",
-    "hp": 125000,
+    "mob": "Infernatil",
+    "slug": "infernatil",
+    "hp": 110000,
     "mobs": 0,
     "score": 0.0
    }
@@ -26269,13 +26269,6 @@
     "score": 0.1
    },
    {
-    "mob": "Apocalypse",
-    "slug": "apocalypse",
-    "hp": 125000,
-    "mobs": 0,
-    "score": 0.0
-   },
-   {
     "mob": "Infernatil",
     "slug": "infernatil",
     "hp": 110000,
@@ -26283,9 +26276,16 @@
     "score": 0.0
    },
    {
-    "mob": "Orshabaal",
-    "slug": "orshabaal",
-    "hp": 250000,
+    "mob": "Morgaroth",
+    "slug": "morgaroth",
+    "hp": 55000,
+    "mobs": 0,
+    "score": 0.0
+   },
+   {
+    "mob": "Bazir",
+    "slug": "bazir",
+    "hp": 110000,
     "mobs": 0,
     "score": 0.0
    }
@@ -26306,23 +26306,23 @@
     "score": 0.1
    },
    {
-    "mob": "Apocalypse",
-    "slug": "apocalypse",
-    "hp": 125000,
-    "mobs": 0,
-    "score": 0.0
-   },
-   {
-    "mob": "Mad Santa",
-    "slug": "mad-santa",
-    "hp": 250000,
-    "mobs": 0,
-    "score": 0.0
-   },
-   {
     "mob": "Infernatil",
     "slug": "infernatil",
     "hp": 110000,
+    "mobs": 0,
+    "score": 0.0
+   },
+   {
+    "mob": "Bazir",
+    "slug": "bazir",
+    "hp": 110000,
+    "mobs": 0,
+    "score": 0.0
+   },
+   {
+    "mob": "Morgaroth",
+    "slug": "morgaroth",
+    "hp": 55000,
     "mobs": 0,
     "score": 0.0
    }
@@ -26357,9 +26357,9 @@
     "score": 0.1
    },
    {
-    "mob": "Apocalypse",
-    "slug": "apocalypse",
-    "hp": 125000,
+    "mob": "Infernatil",
+    "slug": "infernatil",
+    "hp": 110000,
     "mobs": 0,
     "score": 0.0
    }
@@ -26387,15 +26387,15 @@
     "score": 0.9
    },
    {
-    "mob": "Apocalypse",
-    "slug": "apocalypse",
-    "hp": 125000,
+    "mob": "Infernatil",
+    "slug": "infernatil",
+    "hp": 110000,
     "mobs": 0,
     "score": 0.0
    },
    {
-    "mob": "Infernatil",
-    "slug": "infernatil",
+    "mob": "Bazir",
+    "slug": "bazir",
     "hp": 110000,
     "mobs": 0,
     "score": 0.0
@@ -26410,13 +26410,6 @@
     "score": 10.3
    },
    {
-    "mob": "Apocalypse",
-    "slug": "apocalypse",
-    "hp": 125000,
-    "mobs": 0,
-    "score": 0.0
-   },
-   {
     "mob": "Infernatil",
     "slug": "infernatil",
     "hp": 110000,
@@ -26424,9 +26417,16 @@
     "score": 0.0
    },
    {
-    "mob": "Orshabaal",
-    "slug": "orshabaal",
-    "hp": 250000,
+    "mob": "Morgaroth",
+    "slug": "morgaroth",
+    "hp": 55000,
+    "mobs": 0,
+    "score": 0.0
+   },
+   {
+    "mob": "Bazir",
+    "slug": "bazir",
+    "hp": 110000,
     "mobs": 0,
     "score": 0.0
    },
@@ -26454,13 +26454,6 @@
     "score": 3.8
    },
    {
-    "mob": "Apocalypse",
-    "slug": "apocalypse",
-    "hp": 125000,
-    "mobs": 0,
-    "score": 0.0
-   },
-   {
     "mob": "Infernatil",
     "slug": "infernatil",
     "hp": 110000,
@@ -26468,9 +26461,16 @@
     "score": 0.0
    },
    {
-    "mob": "Orshabaal",
-    "slug": "orshabaal",
-    "hp": 250000,
+    "mob": "Thalas",
+    "slug": "thalas",
+    "hp": 4100,
+    "mobs": 1,
+    "score": 0.0
+   },
+   {
+    "mob": "Bazir",
+    "slug": "bazir",
+    "hp": 110000,
     "mobs": 0,
     "score": 0.0
    }
@@ -26498,16 +26498,16 @@
     "score": 0.7
    },
    {
-    "mob": "Dipthrah",
-    "slug": "dipthrah",
-    "hp": 4200,
-    "mobs": 1,
+    "mob": "Infernatil",
+    "slug": "infernatil",
+    "hp": 110000,
+    "mobs": 0,
     "score": 0.0
    },
    {
-    "mob": "Apocalypse",
-    "slug": "apocalypse",
-    "hp": 125000,
+    "mob": "Bazir",
+    "slug": "bazir",
+    "hp": 110000,
     "mobs": 0,
     "score": 0.0
    }
@@ -26558,13 +26558,6 @@
     "score": 106.2
    },
    {
-    "mob": "Apocalypse",
-    "slug": "apocalypse",
-    "hp": 125000,
-    "mobs": 0,
-    "score": 0.0
-   },
-   {
     "mob": "Infernatil",
     "slug": "infernatil",
     "hp": 110000,
@@ -26572,9 +26565,16 @@
     "score": 0.0
    },
    {
-    "mob": "Orshabaal",
-    "slug": "orshabaal",
-    "hp": 250000,
+    "mob": "Bazir",
+    "slug": "bazir",
+    "hp": 110000,
+    "mobs": 0,
+    "score": 0.0
+   },
+   {
+    "mob": "Morgaroth",
+    "slug": "morgaroth",
+    "hp": 55000,
     "mobs": 0,
     "score": 0.0
    },
@@ -28418,15 +28418,15 @@
     "score": 19.2
    },
    {
-    "mob": "Necropharus",
-    "slug": "necropharus",
+    "mob": "High Necromancer",
+    "slug": "high-necromancer",
     "hp": 750,
     "mobs": 0,
     "score": 0.0
    },
    {
-    "mob": "High Necromancer",
-    "slug": "high-necromancer",
+    "mob": "Necropharus",
+    "slug": "necropharus",
     "hp": 750,
     "mobs": 0,
     "score": 0.0
@@ -29006,8 +29006,8 @@
     "score": 0.6
    },
    {
-    "mob": "Demodras",
-    "slug": "demodras",
+    "mob": "Chaos Hydra",
+    "slug": "chaos-hydra",
     "hp": 3750,
     "mobs": 0,
     "score": 0.0
@@ -29043,8 +29043,8 @@
     "score": 0.6
    },
    {
-    "mob": "Demodras",
-    "slug": "demodras",
+    "mob": "Chaos Hydra",
+    "slug": "chaos-hydra",
     "hp": 3750,
     "mobs": 0,
     "score": 0.0
@@ -29080,8 +29080,8 @@
     "score": 0.6
    },
    {
-    "mob": "Demodras",
-    "slug": "demodras",
+    "mob": "Chaos Hydra",
+    "slug": "chaos-hydra",
     "hp": 3750,
     "mobs": 0,
     "score": 0.0
@@ -29268,17 +29268,17 @@
   ],
   "Wooden Wand": [
    {
-    "mob": "Cold Ambusher",
-    "slug": "cold-ambusher",
-    "hp": 1180,
-    "mobs": 48,
-    "score": 4.1
-   },
-   {
     "mob": "Hellforged Devil",
     "slug": "hellforged-devil",
     "hp": 1000,
     "mobs": 41,
+    "score": 4.1
+   },
+   {
+    "mob": "Cold Ambusher",
+    "slug": "cold-ambusher",
+    "hp": 1180,
+    "mobs": 48,
     "score": 4.1
    }
   ],
@@ -30069,9 +30069,9 @@
     "score": 36.2
    },
    {
-    "mob": "Fernfang",
-    "slug": "fernfang",
-    "hp": 400,
+    "mob": "Grorlam",
+    "slug": "grorlam",
+    "hp": 2700,
     "mobs": 0,
     "score": 0.0
    }
@@ -30458,9 +30458,9 @@
     "score": 0.0
    },
    {
-    "mob": "Dharalion",
-    "slug": "dharalion",
-    "hp": 390,
+    "mob": "Vampire Viscount",
+    "slug": "vampire-viscount",
+    "hp": 450,
     "mobs": 0,
     "score": 0.0
    }
@@ -31071,9 +31071,9 @@
     "score": 3.9
    },
    {
-    "mob": "Skullar",
-    "slug": "skullar",
-    "hp": 580,
+    "mob": "High Necromancer",
+    "slug": "high-necromancer",
+    "hp": 750,
     "mobs": 0,
     "score": 0.0
    }
@@ -32375,16 +32375,16 @@
     "score": 10.5
    },
    {
-    "mob": "General Murius",
-    "slug": "general-murius",
-    "hp": 550,
+    "mob": "The Horned Fox",
+    "slug": "the-horned-fox",
+    "hp": 265,
     "mobs": 0,
     "score": 0.0
    },
    {
-    "mob": "The Horned Fox",
-    "slug": "the-horned-fox",
-    "hp": 265,
+    "mob": "General Murius",
+    "slug": "general-murius",
+    "hp": 550,
     "mobs": 0,
     "score": 0.0
    }
@@ -32405,16 +32405,16 @@
     "score": 71.4
    },
    {
-    "mob": "General Murius",
-    "slug": "general-murius",
-    "hp": 550,
+    "mob": "The Horned Fox",
+    "slug": "the-horned-fox",
+    "hp": 265,
     "mobs": 0,
     "score": 0.0
    },
    {
-    "mob": "The Horned Fox",
-    "slug": "the-horned-fox",
-    "hp": 265,
+    "mob": "General Murius",
+    "slug": "general-murius",
+    "hp": 550,
     "mobs": 0,
     "score": 0.0
    }
@@ -32765,17 +32765,17 @@
     "score": 45.9
    },
    {
-    "mob": "Grorlam",
-    "slug": "grorlam",
-    "hp": 2700,
-    "mobs": 0,
-    "score": 0.0
-   },
-   {
     "mob": "Mahrdis",
     "slug": "mahrdis",
     "hp": 3900,
     "mobs": 1,
+    "score": 0.0
+   },
+   {
+    "mob": "Grorlam",
+    "slug": "grorlam",
+    "hp": 2700,
+    "mobs": 0,
     "score": 0.0
    }
   ],
@@ -33176,17 +33176,17 @@
   ],
   "Crystal Wand": [
    {
-    "mob": "Rahemos",
-    "slug": "rahemos",
-    "hp": 3700,
-    "mobs": 1,
-    "score": 0.0
-   },
-   {
     "mob": "Mad Santa",
     "slug": "mad-santa",
     "hp": 250000,
     "mobs": 0,
+    "score": 0.0
+   },
+   {
+    "mob": "Rahemos",
+    "slug": "rahemos",
+    "hp": 3700,
+    "mobs": 1,
     "score": 0.0
    }
   ],
