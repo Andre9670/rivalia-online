@@ -55,7 +55,8 @@ for bn in _boss_names:
     # feed the stats panel: normalize catalog entry into the STATS shape (keyed by slug)
     c = _catalog[bn]
     _stats[sl] = {k: c.get(k) for k in ('health','experience','speed','race','armor','defense',
-                                        'summonable','convinceable','pushable','attacks','summons','loot')}
+                                        'summonable','convinceable','pushable','attacks','summons','loot',
+                                        'immunities','loot_detail','resist')}
     _next += 1
 mapdata = json.dumps(_md)
 stats = json.dumps(_stats)
@@ -227,6 +228,17 @@ TEMPLATE = r'''<!DOCTYPE html>
   .loot-list .lrow{display:flex;justify-content:space-between;gap:10px}
   .loot-list .lv{color:var(--acc);white-space:nowrap}
   .loot-list .lv.none{color:var(--dim)}
+  .loot-list .lamt{color:var(--dim);font-size:10.5px}
+  .loot-list .ln{display:flex;gap:6px;align-items:baseline;min-width:0}
+  .rar{flex:0 0 74px;box-sizing:border-box;text-align:center;font-size:9.5px;line-height:1.5;padding:0 4px;border-radius:8px;border:1px solid;white-space:nowrap}
+  .rar.r-always{color:#c9d1e0;border-color:#566079}
+  .rar.r-common{color:#aab3c5;border-color:#454d62}
+  .rar.r-uncommon{color:#7ee0a0;border-color:#2f6a46}
+  .rar.r-semi-rare{color:#6fd8d8;border-color:#2c6a6a}
+  .rar.r-rare{color:#7fb4ff;border-color:#34588f}
+  .rar.r-very-rare{color:#c79bff;border-color:#6a449a}
+  .rar.r-extremely-rare{color:#ffb454;border-color:#8f5a1c}
+  .rar.r-almost-never{color:#ff7b7b;border-color:#9a3434}
   .gt{font-size:10px;padding:0 5px;border-radius:8px;border:1px solid;white-space:nowrap;margin-left:2px}
   .npc-hint{font-size:10.5px;color:var(--dim);padding:2px 0 4px}
   .npc-need{font-size:11px;color:var(--dim);padding:2px 0 4px}
@@ -1360,10 +1372,13 @@ function renderStats(i){
     h+=`<div class="sblock"><div class="h">🛡️ Immunities</div><span class="meta" style="color:var(--dim);font-size:12px">None</span></div>`;
   }
   if(s.loot&&s.loot.length){
+    // loot_detail = [[name, rarity, amount|null], ...] in the order of the live creature page (ascending rarity); old data only has s.loot
+    const LD=(s.loot_detail&&s.loot_detail.length)?s.loot_detail:s.loot.map(n=>[n,null,null]);
     h+=`<div class="sblock"><div class="h">💰 Loot</div><div class="loot-list">`+
-       s.loot.map(l=>{
+       LD.map(([l,rar,amt])=>{
          const v=lootSell(l);
-         return `<div class="lrow"><span>• ${l}</span>`+(v?`<span class="lv">${v.best.sell.toLocaleString()} gp${gateChip(v.best.npc)}${(gateOf(v.best.npc)&&v.open&&v.open.sell<v.best.sell)?` <small class="lopen" title="best price from an NPC with no quest needed (${v.open.npc})">open ${v.open.sell.toLocaleString()}</small>`:''}</span>`:`<span class="lv none" title="No NPC buys this item">—</span>`)+`</div>`;
+         const badge=rar?`<span class="rar r-${String(rar).toLowerCase().replace(/[^a-z]+/g,'-')}">${rar}</span>`:'';
+         return `<div class="lrow"><span class="ln">${badge||'<span>•</span>'}<span>${l}${amt?` <span class="lamt">×${amt}</span>`:''}</span></span>`+(v?`<span class="lv">${v.best.sell.toLocaleString()} gp${gateChip(v.best.npc)}${(gateOf(v.best.npc)&&v.open&&v.open.sell<v.best.sell)?` <small class="lopen" title="best price from an NPC with no quest needed (${v.open.npc})">open ${v.open.sell.toLocaleString()}</small>`:''}</span>`:`<span class="lv none" title="No NPC buys this item">—</span>`)+`</div>`;
        }).join('')+`</div></div>`;
   }
   if(s.summons&&s.summons.length){
