@@ -17,6 +17,10 @@ no OneDrive, no Midway, no AIM package. Publishing is **GitHub Pages** (`map/ind
 - The PK/relationship crawl filters to **World == Destiny** (Andrea's world since 27 Nov 2026; was Aeternum). Don't
   confuse this with the *rate set* (that's about rates, not the world value).
 
+- **Commit + push to `main` right after finishing a change, without asking again** (Andrea, 21 Dec 2026: "fallo sempre il push").
+  Still no pull requests unless he asks. If upstream moved (weekly PK refresh), rebase and regenerate `map/index.html` /
+  `insights-data.json` instead of resolving conflicts by hand.
+
 ## Regenerating & publishing the map
 The full runbook (quick "map-only" update, full weekly PK refresh, the pipeline, the
 pathfinder rules, gotchas) lives in the **`rivalia-map`** skill — that's the single

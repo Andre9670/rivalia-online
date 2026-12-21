@@ -67718,8 +67718,8 @@ function findPath(start,goal,cap=1500000){
   return null;
 }
 // ---- Route state + UI ----
-let routeMode=false, routeStart=null, routeLayers=[];
-function clearRoute(){ routeLayers.forEach(l=>map.removeLayer(l)); routeLayers=[]; }
+let routeMode=false, routeStart=null, routeLayers=[], lastPath=null;   // lastPath = route being shown (re-styled when the floor changes)
+function clearRoute(){ routeLayers.forEach(l=>map.removeLayer(l)); routeLayers=[]; lastPath=null; }
 function segmentsByFloor(path){ // spezza il path in tratti per piano + punti transizione
   const segs=[]; let cur=null;
   for(let i=0;i<path.length;i++){ const [fl,gx,gy]=path[i];
@@ -67728,7 +67728,7 @@ function segmentsByFloor(path){ // spezza il path in tratti per piano + punti tr
   if(cur)segs.push(cur); return segs;
 }
 function drawRoute(path){
-  clearRoute();
+  clearRoute(); lastPath=path;
   const segs=segmentsByFloor(path);
   segs.forEach((seg,si)=>{
     const onCur=seg.fl===curFloor;
@@ -67737,15 +67737,19 @@ function drawRoute(path){
     // marker transizione all'inizio di ogni segmento (tranne il primo)
     if(si>0){ const prev=segs[si-1], up=seg.fl<prev.fl;
       const ll=seg.pts[0];
-      const m=L.marker(ll,{icon:L.divIcon({className:'route-tr',html:`<div class="rtr ${up?'up':'down'}">${up?'⬆':'⬇'}</div>`,iconSize:[24,24],iconAnchor:[12,12]})}).addTo(map);
+      // stairs/holes only at full strength when you are on one of the two floors they connect
+      const m=L.marker(ll,{opacity:(seg.fl===curFloor||prev.fl===curFloor)?1:.3,icon:L.divIcon({className:'route-tr',html:`<div class="rtr ${up?'up':'down'}">${up?'⬆':'⬇'}</div>`,iconSize:[24,24],iconAnchor:[12,12]})}).addTo(map);
       routeLayers.push(m);
     }
   });
   // start & goal
   const s=path[0], g=path[path.length-1];
-  routeLayers.push(L.marker(blockToLL(s[0],s[1],s[2]),{icon:L.divIcon({className:'route-pin',html:'<div class="rpin start">A</div>',iconSize:[22,22],iconAnchor:[11,11]})}).addTo(map));
-  routeLayers.push(L.marker(blockToLL(g[0],g[1],g[2]),{icon:L.divIcon({className:'route-pin',html:'<div class="rpin goal">B</div>',iconSize:[22,22],iconAnchor:[11,11]})}).addTo(map));
+  routeLayers.push(L.marker(blockToLL(s[0],s[1],s[2]),{opacity:s[0]===curFloor?1:.45,icon:L.divIcon({className:'route-pin',html:'<div class="rpin start">A</div>',iconSize:[22,22],iconAnchor:[11,11]})}).addTo(map));
+  routeLayers.push(L.marker(blockToLL(g[0],g[1],g[2]),{opacity:g[0]===curFloor?1:.45,icon:L.divIcon({className:'route-pin',html:'<div class="rpin goal">B</div>',iconSize:[22,22],iconAnchor:[11,11]})}).addTo(map));
 }
+// the highlighted part of the route is the one on the floor you are looking at: restyle when the floor changes
+const _selRoute=selectFloor;
+selectFloor=function(z,keepView){ _selRoute(z,keepView); if(lastPath) drawRoute(lastPath); };
 function routeSteps(path){
   const segs=segmentsByFloor(path); const steps=[];
   segs.forEach((seg,si)=>{
