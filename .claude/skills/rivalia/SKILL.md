@@ -199,6 +199,8 @@ Dati Rivalia REALI già estratti — **usali come fonte dei numeri invece di rif
 
 > 🗺️ **La reverse map interattiva** (zona→creature, insights, PK map, pathfinder "come ci arrivo") e **tutto il come rigenerarla/pubblicarla** vivono nella skill separata **`rivalia-map`** — quella è l'unica fonte per le operazioni sulla mappa; non duplicare qui i comandi di build.
 
+- **`references/PITS-OF-INFERNO-ACCESS.md`** — lo spawn da 28 Giant Spider è la Pits of Inferno (quest vanilla non verificata su Rivalia): walkthrough, split 4/14/8+2, alternative in superficie. Andrea ha scelto PoH.
+
 ### REFERENCE TIBIAWIKI 7.4 (in `references/` — dentro questa skill)
 Indicizzate da TibiaWiki (fandom), **filtrate a `implemented ≤ 7.4`** — 206 pagine. ⚠️ Sono **7.4 VANILLA, NON Rivalia**: geografia/struttura quest/layout spot sono in gran parte validi, ma **stats creature, loot, reward e NPC DIFFERISCONO** — incrocia sempre coi dati REALI locali (`catalog-stats.json`, `hunt-spots.json`) e wiki.rivaliaonline.com. Ogni file ha il banner di avviso.
 - **`references/INDEX.md`** — indice navigabile delle 3 sezioni (Routes con link; Quests e Hunting Places in tabella con livello consigliato + reward/location). **Parti SEMPRE da qui.**
