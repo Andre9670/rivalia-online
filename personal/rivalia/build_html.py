@@ -752,7 +752,7 @@ TEMPLATE = r'''<!DOCTYPE html>
         <button class="btn" id="taskBtn" title="Weekly-task helper: YOU pick a task (a monster) from the full list, one at a time, and it shows the best place & way to do it — densest floor / best hunting area, farmability for your char, with Show-on-map and route.">📋 Task Helper</button>
         <button class="btn" id="npcBtn" title="Rivalia NPC directory (355): by city, with what they buy/sell and at what price (authoritative Rivalia data). 📍 = approximate position from Tibiantis 7.7.">🧙 Directory</button>
         <button class="btn" id="itemBtn" title="Item library: every Rivalia item (stats, possible attributes, droppers, NPC prices) with a Knight / Paladin / Mage filter. The vocation tag is INFERRED from the item data — the official site lists no vocation requirement.">📦 Items</button>
-        <button class="btn" id="qgBtn" title="Step-by-step guides for Ape City, Explorer Society and Queen of the Banshees (Tibialatin wiki, with its photos): numbered stops on the map where a position is known, your own exact pins, route between stops. Source is Tibia Latina, NOT Rivalia — see the Rivalia check inside.">📜 Quest guides</button>
+        <button class="btn" id="qgBtn" title="Step-by-step guides for Ape City, Explorer Society, Queen of the Banshees (Tibialatin wiki, with its photos) and Pits of Inferno (TibiaWiki): numbered stops on the map where a position is known, your own exact pins, route between stops. Sources are other servers, NOT Rivalia — see the Rivalia check inside.">📜 Quest guides</button>
         <button class="btn" id="npcPinBtn" title="Show NPCs as pins on the map (APPROXIMATE position, ref Tibiantis 7.7 — verify in-game). Pins on the current floor, popup with offers.">📍 NPC: Off</button>
         <button class="btn" id="routeBtn" title="Find how to reach a point: click the START then the DESTINATION on the map">🧭 How to get there</button>
         <button class="btn on" id="cityBtn" title="Show city names (Thais, Carlin, Venore…) on the map as landmarks">🏰 Cities: On</button>
@@ -852,7 +852,7 @@ TEMPLATE = r'''<!DOCTYPE html>
       </div>
       <div id="qgTabs"></div>
       <div class="ins-body" id="qgBody"></div>
-      <details class="ins-note itnote"><summary>ⓘ Where this comes from and how to read it</summary><div style="margin-top:6px"><b>Source:</b> pages of the <b>Tibialatin Wiki</b> (Tibia Latina — a different server, last edited 2016/2020) translated to English. The photos are the ones that were visible in the PDF prints; some wiki maps loaded blank (marked 📷). <b>Rivalia check</b> = names looked up in Rivalia's own NPC directory and item library — it tells you what exists, not that the quest works. <b>Positions:</b> nothing is invented. <b>📍≈</b> = approximate (NPC directory, Tibiantis 7.7, or a hunt-area entrance). <b>📌 Pin exact spot</b> lets you click the exact tile; pins stay in this browser (export to share). The route uses the map's pathfinder: levers, digging, boats and teleports are not tracked.</div></details>
+      <details class="ins-note itnote"><summary>ⓘ Where this comes from and how to read it</summary><div style="margin-top:6px"><b>Source:</b> pages of the <b>Tibialatin Wiki</b> (Tibia Latina — a different server, last edited 2016/2020) and, for Pits of Inferno, the modern <b>TibiaWiki</b>, translated or condensed to English. The photos are the ones that were visible in the PDF prints; some wiki maps loaded blank (marked 📷). <b>Rivalia check</b> = names looked up in Rivalia's own NPC directory, item library and bestiary — it tells you what exists, not that the quest works. <b>Positions:</b> nothing is invented. <b>📍≈</b> = approximate (NPC directory, Tibiantis 7.7, a hunt-area entrance, wiki mapper coordinates converted to tiles, or the centre of Hunt Finder spawn points). <b>📌 Pin exact spot</b> lets you click the exact tile; pins stay in this browser (export to share). The route uses the map's pathfinder: levers, digging, boats and teleports are not tracked.</div></details>
     </div>
   </div>
   <div id="qgHint"><span></span><button class="qga">Cancel</button></div>
@@ -3062,7 +3062,7 @@ selectFloor=function(z,keepView){ _selFloorTomb(z,keepView); if(tombOn) drawTomb
   const btn=document.getElementById('qgBtn'); if(!btn) return;
   const modal=document.getElementById('qgModal'), body=document.getElementById('qgBody'), tabs=document.getElementById('qgTabs');
   let QG=null, IMG=null, curQ='ape', showStops=true, armed=null, legs={}, legBusy=false;
-  const COL={ban:'#b58cff',ape:'#ffb347',exp:'#5fd3d3'};
+  const COL={ban:'#b58cff',ape:'#ffb347',exp:'#5fd3d3',poi:'#ff6b4a'};
   const RISK={time:['⏱','Timed'],noreturn:['⛔','No way back'],loot:['🎒','Loot before leaving'],fight:['⚔️','Hard fight'],warn:['⚠️','Careful']};
   const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const store={
@@ -3092,7 +3092,7 @@ selectFloor=function(z,keepView){ _selFloorTomb(z,keepView); if(tombOn) drawTomb
 
   // ---------- rendering ----------
   function chipsCheck(arr,kind){
-    return arr.map(x=>`<span class="qgck ${x.ok?'ok':'no'}" title="${x.ok?(kind==='npc'?'In the Rivalia NPC directory'+(x.city?' ('+esc(x.city)+')':''):'Exists in the Rivalia item library'+(x.as?' as “'+esc(x.as)+'”':'')):(kind==='npc'?'NOT in the Rivalia NPC directory':'NOT in the Rivalia item library')}">${x.ok?'✓':'✗'} ${esc(x.n)}</span>`).join('');
+    return arr.map(x=>`<span class="qgck ${x.ok?'ok':'no'}" title="${x.ok?(kind==='npc'?'In the Rivalia NPC directory'+(x.city?' ('+esc(x.city)+')':''):kind==='mob'?'In the Rivalia bestiary':'Exists in the Rivalia item library'+(x.as?' as “'+esc(x.as)+'”':'')):(kind==='npc'?'NOT in the Rivalia NPC directory':kind==='mob'?'NOT in the Rivalia bestiary':'NOT in the Rivalia item library')}">${x.ok?'✓':'✗'} ${esc(x.n)}</span>`).join('');
   }
   function stepHTML(q,s){
     const c=coordOf(q,s), d=(done[q.id]||{})[s.k];
@@ -3114,14 +3114,15 @@ selectFloor=function(z,keepView){ _selFloorTomb(z,keepView); if(tombOn) drawTomb
     const q=Q(); const nd=Object.keys(done[q.id]||{}).length;
     tabs.querySelectorAll('.qgtab').forEach(b=>b.classList.toggle('on',b.dataset.q===curQ));
     const mk=Object.keys(pins[q.id]||{}).length;
-    let h=`<div class="qghead" style="--qc:${COL[q.id]}"><div class="qgtitle">${q.emoji} ${esc(q.title)}</div><div class="qgsrc">Source: ${esc(q.src)} · <b>Tibia Latina</b>, not Rivalia</div>`;
+    let h=`<div class="qghead" style="--qc:${COL[q.id]}"><div class="qgtitle">${q.emoji} ${esc(q.title)}</div><div class="qgsrc">Source: ${esc(q.src)} · <b>${esc(q.srcn||'Tibia Latina')}</b>, not Rivalia</div>`;
     h+=`<table class="qgmeta">${q.meta.map(([k,v])=>`<tr><th>${esc(k)}</th><td>${v}</td></tr>`).join('')}</table>`;
     h+=`<div class="qgbring"><b>Bring:</b> ${q.bring.map(b=>`<span class="qgbi">${esc(b)}</span>`).join('')}</div></div>`;
     // Rivalia check (computed from the repo data)
     const cn=q.check.npcs.filter(x=>x.ok).length, ci=q.check.items.filter(x=>x.ok).length;
-    h+=`<div class="qgcheck"><div class="qgch-h">🔎 Rivalia check <small>computed from Rivalia's NPC directory and item library</small></div>`+
-       `<div><b>NPCs</b> ${cn}/${q.check.npcs.length} found: ${chipsCheck(q.check.npcs,'npc')}</div>`+
+    h+=`<div class="qgcheck"><div class="qgch-h">🔎 Rivalia check <small>computed from Rivalia's NPC directory, item library and bestiary</small></div>`+
+       (q.check.npcs.length?`<div><b>NPCs</b> ${cn}/${q.check.npcs.length} found: ${chipsCheck(q.check.npcs,'npc')}</div>`:'')+
        `<div><b>Items</b> ${ci}/${q.check.items.length} found: ${chipsCheck(q.check.items,'item')}</div>`+
+       ((q.check.mobs&&q.check.mobs.length)?`<div><b>Creatures</b> ${q.check.mobs.filter(x=>x.ok).length}/${q.check.mobs.length} in the bestiary: ${chipsCheck(q.check.mobs,'mob')}</div>`:'')+
        `<div class="qgch-n">A ✓ only means the name exists in Rivalia's data — <b>not</b> that this quest, its keywords or its rewards work the same on Rivalia. A ✗ means the name is absent from the directory/library (the NPC list has 355 entries; some quest NPCs may simply not be listed). Verify in game.</div></div>`;
     // danger
     h+=`<div class="qgdanger"><div class="qgch-h">⚠️ High-risk points</div>${q.danger.map(d=>`<div class="qgrisk r-${d.k}"><b>${RISK[d.k][0]} ${esc(d.h)}</b> — ${d.t}</div>`).join('')}</div>`;

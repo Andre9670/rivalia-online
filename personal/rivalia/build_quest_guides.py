@@ -61,6 +61,9 @@ def main():
     items = load('items-data.json')['items']
     item_names = {i['n'].lower(): i for i in items}
     areas = {a['name']: a for a in load('insights-data.json')['areas']}
+    bestiary = set(load('catalog-stats.json'))
+    spawns = load('hunt-spots.json')
+    OX, OY = 31744, 30701   # px = x - 31744, py = y - 30701
 
     used, quests = set(), []
     for q in QUESTS:
@@ -74,6 +77,7 @@ def main():
         for label, cands in q['needs_items']:
             hit = next((c for c in cands if c.lower() in item_names), None)
             chk_item.append({'n': label, 'ok': bool(hit), 'as': hit if hit and hit.lower() != label.lower() else None})
+        chk_mob = [{'n': m, 'ok': m in bestiary} for m in q.get('needs_mobs', [])]
         steps_n = 0
         parts = []
         for p in q['parts']:
@@ -95,6 +99,18 @@ def main():
                         if n.get('px') is not None:
                             o['stop'] = {'label': n['name'], 'px': n['px'], 'py': n['py'], 'z': n['z'],
                                          'src': 'NPC directory (Tibiantis 7.7, approximate)'}
+                    elif 'xyz' in st_:
+                        x, y, z = st_['xyz']
+                        o['stop'] = {'label': st_['label'], 'px': x - OX, 'py': y - OY, 'z': z,
+                                     'src': 'TibiaWiki mapper coordinates (converted), approximate'}
+                    elif 'spawn' in st_:
+                        x0, y0, x1, y1 = st_['box']
+                        pts = [p for p in spawns.get(st_['spawn'], []) if p['z'] == st_['z'] and x0 <= p['x'] <= x1 and y0 <= p['y'] <= y1]
+                        if pts:
+                            n = sum(p['amount'] for p in pts)
+                            cx = round(sum(p['x'] * p['amount'] for p in pts) / n); cy = round(sum(p['y'] * p['amount'] for p in pts) / n)
+                            o['stop'] = {'label': '%s ×%d' % (st_['label'], n), 'px': cx - OX, 'py': cy - OY, 'z': st_['z'],
+                                         'src': 'Hunt Finder spawn data (centre of %d spawn points), approximate' % len(pts)}
                     elif 'area' in st_ and st_['area'] in areas:
                         a = areas[st_['area']]; e = a.get('entrance') or {}
                         if e.get('px') is not None:
@@ -103,15 +119,15 @@ def main():
                 st.append(o)
             parts.append({'id': p['id'], 'title': p['title'], 'steps': st})
         quests.append({
-            'id': q['id'], 'emoji': q['emoji'], 'title': q['title'], 'short': q['short'], 'src': q['src'],
+            'id': q['id'], 'emoji': q['emoji'], 'title': q['title'], 'short': q['short'], 'src': q['src'], 'srcn': q.get('srcn', 'Tibia Latina'),
             'meta': q['meta'], 'bring': q['bring'],
             'danger': [{'k': k, 'h': h, 't': t} for k, h, t in q['danger']],
             'doubts': q['doubts'], 'parts': parts, 'nsteps': steps_n,
-            'check': {'npcs': chk_npc, 'items': chk_item},
+            'check': {'npcs': chk_npc, 'items': chk_item, 'mobs': chk_mob},
         })
     imgs, total = process_images(used)
     json.dump({'quests': quests,
-               'credit': 'Steps and photos adapted from the Tibialatin Wiki (Fandom, CC BY-SA; images © their authors). '
+               'credit': 'Steps and photos adapted from the Tibialatin Wiki and the TibiaWiki (Fandom, CC BY-SA; images © their authors). '
                          'Wiki map labels are in Spanish (Baja = go down · Aqui = here · Comienzo = start · Destino = destination · Llave = key · Entrada = entrance).'},
               open(os.path.join(HERE, 'quest-guides.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     json.dump({k: v for k, v in imgs.items()}, open(os.path.join(HERE, 'quest-guides-img.json'), 'w'), separators=(',', ':'))
@@ -120,8 +136,11 @@ def main():
         c = q['check']
         print(' ', q['id'], 'NPC ok:', [x['n'] for x in c['npcs'] if x['ok']], '| NPC missing:', [x['n'] for x in c['npcs'] if not x['ok']])
         print('      items ok:', sum(x['ok'] for x in c['items']), '/', len(c['items']), '| missing:', [x['n'] for x in c['items'] if not x['ok']])
+        if c['mobs']: print('      mobs ok:', [x['n'] for x in c['mobs'] if x['ok']], '| missing:', [x['n'] for x in c['mobs'] if not x['ok']])
         print('      stops:', [(s['k'], s['stop']['label']) for p in q['parts'] for s in p['steps'] if s.get('stop')])
     for a, b in (('ban/i-003-012', 'ban/i-004-013'), ('exp/i-016-031', 'exp/i-017-032')):
+        if not all(os.path.exists(os.path.join(EXTRACT_DIR, x + '.png')) for x in (a, b)):
+            continue   # PDF extraction not on this machine: duplicate check is only a dev aid
         h = [hashlib.md5(open(os.path.join(EXTRACT_DIR, x + '.png'), 'rb').read()).hexdigest() for x in (a, b)]
         print('duplicate check', a, b, 'IDENTICAL' if h[0] == h[1] else 'different')
 

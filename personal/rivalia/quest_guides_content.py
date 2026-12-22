@@ -272,3 +272,74 @@ QUESTS.append(dict(
      dict(t='<b>The Giant Smith Hammer</b> (free accounts too): cyclops/minotaur camp at the <b>Plains of Havoc</b>. Go down and kill the monsters, south: 3 chests, one has the hammer. Deliver to Angus/Mortimer for 250 gp.', say=['giant smith hammer','yes'], who=['Angus','Mortimer'], miss=True),
    ]),
   ]))
+
+# --------------------------------------------------------------------------- PITS OF INFERNO
+# Source: TibiaWiki (Fandom, CC BY-SA) "The Pits of Inferno Quest/Spoiler" + "Pits of Inferno" + "Necromant House",
+# fetched 22 Dec 2026. Mapper coordinates on the wiki ("128.20|126.79|12") were converted with x = 256*a + b, y = 256*c + d
+# (the decimal part is the tile offset) and checked against the map: the wiki's "maze start" lands on a z15 labyrinth.
+# Stop dict extras (this guide only):  {'xyz': (x, y, z), 'label': ...}  and  {'spawn': slug, 'z': 15, 'box': (x0, y0, x1, y1)}
+QUESTS.append(dict(
+  id='poi', emoji='🔥', title='The Pits of Inferno Quest (route to the deep z15 caves)', short='Pits of Inferno',
+  srcn='TibiaWiki',
+  src='TibiaWiki (Fandom) · The Pits of Inferno Quest, spoiler page, fetched 22 Dec 2026',
+  meta=[('Level',"Quest page: <b>80</b> required, <b>130+</b> recommended, Premium. The Dragon Lair hunt page: Knights/Paladins 100, Mages 80"),
+        ('Where',"Venore → Plains of Havoc graveyard → Goshnar's grave → Dragon Lair → Hall of the Five Ways → Levers → Spa → Maze → Hub"),
+        ('Team',"<b>One player per vocation</b> (Knight, Paladin, Sorcerer, Druid, Monk) only for the Hall of the Five Ways. The Levers → Spa → Maze part also needs at least two people (one holds a tile, one pulls the lever)."),
+        ('Time',"2–6 hours (wiki)"),
+        ('Why it is here',"The big Giant Spider cave of the Hunt Finder (14 spiders on z15, x 32847–32860) lies exactly under the wiki's coordinate of the <b>PoI Levers</b> (z12 “and the 3 floors below”), so it is most likely the lowest floor of the Levers area: you need Parts 1–3. The wiki does <b>not</b> describe that floor — see the last part.")],
+  bring=['Shovel','Rope','Pick','The Holy Tible','Blood (several vials)','Oil','Destroy Field Rune','Stone Skin Amulet','Dwarven Ring','Levitate or 3 parcels','Key 3700 (final reward room only)'],
+  needs_npcs=[],
+  needs_items=[('Shovel',['Shovel']),('Rope',['Rope']),('Pick',['Pick']),('The Holy Tible',['The Holy Tible','Holy Tible']),
+               ('Destroy Field Rune',['Destroy Field Rune']),('Stone Skin Amulet',['Stone Skin Amulet']),('Dwarven Ring',['Dwarven Ring'])],
+  needs_mobs=['Dragon Lord','Giant Spider','Demon Skeleton','Ghoul','Spectre','Magicthrower','Hellfire Fighter','Diabolic Imp','Nightmare',
+              'Phantasm','Dark Torturer','Defiler','Destroyer','Plaguesmith','Blightwalker','Betrayed Wraith','Lost Soul'],
+  danger=[
+   ('warn','Hall of the Five Ways: the wrong path kills',"On the right path every fire tile does 300 damage. On a wrong path the physical part <b>doubles every tile</b>: tile 11 = 13,100 damage. A Stone Skin Amulet reduces the physical part, but take it <b>off</b> for the very last tile of your own path (then you only take 300). Wrong path = you get a message."),
+  ('warn','Free accounts cannot pass',"The magic wall of the Shrine of Wonders only lets you through with The Holy Tible in your backpack, and Free accounts cannot cross it at all."),
+   ('time','Timers that reset your progress',"The bridge before the Lair may be broken (oil on the lever south of it). The two rocks at the Levers return after <b>15 minutes</b>. At the maze exit the rocks return if the team leaves the ladder: wait on it while the lever player works."),
+   ('fight','Dragon Lair',"The largest Dragon Lair of the game: many Dragon Lords at once, and the floor is on fire after the server save. Go down the northern hole (closest to the quest area) and leave by the rope hole east of the landing."),
+   ('warn','Invisible teleport tiles in the maze',"Ten zones, each reached only through a teleport tile; some tiles throw you back to the start or next to the Demonguard hole. There is one correct route, so follow a picture (see the maze step), not guesses."),
+   ('noreturn','POINT OF NO RETURN',"After the maze a one-way path drops you one tile and you rope up. You cannot go back. North hole = Plains of Havoc slime cave (no way back in); south hole = the depths of the Pits. To return you must redo every step after the Levers (the spa shortcut helps)."),
+  ],
+  doubts=[
+   "This is the modern (7.9+) TibiaWiki walkthrough, including the Monk vocation. Rivalia is a custom 7.4-based server: the number of paths in the Hall of the Five Ways, the level requirements and even the existence of the quest are <b>not verified</b>. Rivalia's own questline list (Cult of the Queen, Nivarya Missions, Trade Faction, Djinn War, Postman) does not include it.",
+   "Rivalia check above: The Holy Tible and the tools exist in the item library, but most Pits of Inferno creatures do not exist in the bestiary (see the ✗ chips), while the Hunt Finder puts Giant Spiders, Demon Skeletons and Ghouls on this terrain. Rivalia may have re-populated the area, so the quest may have been changed or replaced.",
+   "Blood and oil are fluids in a vial, which the item library does not list, so the check cannot tell whether they exist.",
+   "Coordinates come from the wiki's mapper, converted to game tiles and cross-checked on this map (the maze start lands on a z15 labyrinth). They are <b>approximate</b>: use 📌 Pin exact spot once you stand there.",
+   "<b>The 14-Giant-Spider cave is an inference, not a wiki fact.</b> It is a separate cave on z15, about 20 tiles east of the maze, with no stairs or teleports drawn on the minimap. It sits right under the wiki's “PoI Levers” coordinate (z12 + 3 floors below), which is why it is placed in Part 3. How you get down to it, and whether the Levers puzzle is needed, the wiki does not say. Rivalia's monsters there (Giant Spiders, Demon Skeletons, Ghouls) are not the vanilla ones, so the area may have been rebuilt.",
+  ],
+  parts=[
+   dict(id='p0', title='Before you go', steps=[
+     dict(t="<b>The Holy Tible</b>: a chest inside a small mountain next to the Knightwatch Tower, south of the Plains of Havoc temple. You need Levitate or 3 parcels to climb the mountain.", stop={'xyz':(32828,32340,7),'label':'Holy Tible chest'}),
+     dict(t="<i>Optional:</i> <b>Key 3700</b> opens only the final reward room. From the south exit of Venore go south-west to a small body of water, dig the hole, drop to 2 Bonelords + 3 Ghouls, and open the chest to the north.", stop={'xyz':(32841,32231,7),'label':'Key 3700 hole'}),
+   ]),
+   dict(id='p1', title='Part 1 · Plains of Havoc → Goshnar → Dragon Lair', steps=[
+     dict(t="In the Plains of Havoc graveyard <b>dig a Loose Stone Pile</b> (there are many, all lead to the same narrow cave). In the east part of the cave there is a 3×4 room: use the <b>Pick on its north-west corner</b> and go down.", stop={'xyz':(32775,32344,7),'label':'Pick spot (Goshnar)'}),
+     dict(t="Goshnar's gravestone is directly west of where you land. Stand 1 tile south of it and use <b>Blood</b> on the gravestone: everyone on that tile is taken to the catacombs.", risk='warn', rt="Bring many vials of blood in case of a mistake. Demon Skeletons and Ghosts to the south are not part of the quest."),
+     dict(t="Go north and step on the inscribed floor tile in front of the <b>Magic Wall</b>: with the Holy Tible in your backpack you are moved to the other side.", risk='warn', rt="Free accounts cannot pass this wall."),
+     dict(t="To the east is a sign “To the Pits of Inferno”. Go down that hole and south to the <b>bridge</b>. If it is broken, use <b>Oil</b> on the lever south of the bridge (west side).", risk='time', rt="If the bridge collapses while you are across, the only way back is through the Dragon Lair. You can throw oil to the other side for your team."),
+     dict(t="If there is lava, use the <b>Pick on the stone</b> next to it to cool it, then cross to the <b>3 holes</b> that all lead to the Dragon Lair. Take the <b>northern hole</b> (closest to the quest area).", risk='fight', rt="Prepare for many Dragon Lords at once.", stop={'xyz':(32788,32335,12),'label':'Dragon Lair (wiki centre)'}),
+     dict(t="East of the landing there is a <b>rope hole</b>: it leads to the room full of purple fires.", ),
+   ]),
+   dict(id='p2', title='Part 2 · Hall of the Five Ways', steps=[
+     dict(t="Five paths of purple fire. <b>One player per vocation</b> walks their own: Paladins <b>south-east</b> (first flame), Knights <b>north</b> (second), Sorcerers <b>south</b> (third), Druids <b>north-east</b> (fourth), Monks <b>west</b> (fifth).", risk='warn', rt="Wrong path = death (damage doubles every tile). Take the Stone Skin Amulet off for the last tile.", stop={'xyz':(32834,32333,11),'label':'Hall of the Five Ways'}),
+     dict(t="At the end of each path <b>rope up</b> a hole into a room with 3 monsters and <b>pull the lever</b>. Paladin room: 1 Spectre + 2 Nightmares. You do not have to kill them; Knights and Paladins should run past the Spectre. Dwarven Rings are recommended."),
+     dict(t="When all five levers are pulled the fire walls disappear. Get the <b>whole team through</b> before the next part, because the walls close again. The other vocations do not need to join you afterwards. Emergency exit: east of the flames, it takes you back to the west side."),
+   ]),
+   dict(id='p3', title='Part 3 · The Levers (the spider cave is on their lowest floor) and the Spa', steps=[
+     dict(t="The <b>PoI Levers</b> area (and 3 floors below) is full of Spectres, Diabolic Imps, Defilers, Destroyers, Hellfire Fighters, Plaguesmiths and Lost Souls. 15 switches in the right order open the final switch for a short time and remove the <b>2 rocks</b> near the entrance, which gives you a ladder.", risk='time', rt="The rocks come back after 15 minutes. The teleport after the rocks only takes you to the other side of the rocks; the safer exit is south of the 2 Blightwalkers. Once you have finished the quest once (entered one throne room), the wiki says you no longer need the four other vocations to hunt here, thanks to the Hub Shortcut in the Necromant House.", stop={'xyz':(32863,32345,12),'label':'PoI Levers'}),
+     dict(t="Up the ladder: 2 Blightwalkers, 15 levers and a book with a riddle. <b>All the levers are useless</b>: read the first letter of every riddle line (it spells “levers useless”)."),
+     dict(t="Split the team. One part stays to handle the Defilers, Hellfire Fighters, Betrayed Wraiths and Blightwalkers. To reach the Spa, one person stands <b>1 tile south of the rock in the centre of the room</b> (the one with the skeleton corpse on it) and another goes north and pulls <b>both levers</b>: a hole to the Spa opens."),
+     dict(t="In the <b>Spa</b> go to the east part and find a floor tile. While someone stands on it, a ladder appears in the lever room where the others wait: they go up, clear the room, then go back to the ladder tile and rope you up.", stop={'xyz':(32907,32286,12),'label':'Spa east part'}),
+     dict(t="The NPC <b>Demonguard</b> has no purpose: talking to him sets you on fire. Rope up again at the hole <b>1 tile north</b> of the hole you came down; you are at the maze."),
+   ]),
+   dict(id='p4', title='Part 4 · The Maze and the point of no return', steps=[
+     dict(t="The maze has <b>10 zones</b>, and at least 9 are reached only through hidden teleport tiles (tile 1 → zone 2, tile 2 → zone 3, and so on). There is one real path; some tiles throw you back to the start. Reach the dead end in the <b>north-east</b> and, when the whole team is there, use a <b>Pick on the middle tile</b>. TibiaWiki has an annotated route picture named “Pits of Inferno Maze Path Optimized.png”.", risk='warn', rt="Do not improvise: the route picture on the wiki shows the order of the teleport tiles.", stop={'xyz':(32806,32328,15),'label':'Maze start (wiki)'}),
+     dict(t="After the maze: a few Hellfire Fighters and Magicthrowers. One player goes along the <b>east path</b> to the lever at the end (Destroy Field Runes may be needed) and pulls it to remove the rocks. The team waits at the ladder, because if they move the rocks return."),
+     dict(t="A short one-way path: keep walking until you fall one tile, then rope up. Two holes: <b>north</b> = Plains of Havoc slime cave, <b>south</b> = the depths of the Pits.", risk='noreturn', rt="You cannot come back after this point."),
+     dict(t="South hole: search the skeleton for the first installment of the reward (a Pirate Backpack). Then go through the <b>level 80 door</b>, down the ladder and north to the <b>main room (hub)</b> with the seven throne-room teleports. Once you have entered one throne room, the Necromant House gets a shortcut teleport to the hub."),
+   ]),
+   dict(id='p5', title='Where the Giant Spiders are (Hunt Finder data)', steps=[
+     dict(t="From the Hunt Finder: <b>14 Giant Spiders</b> in one big cave on <b>z15</b> (x 32847–32860, y 32326–32347; 6 spawn points, 360 s respawn), mixed with Demon Skeletons and Ghouls. On the minimap it is a separate cave east of the maze, directly under the wiki's PoI Levers marker, so most likely the lowest floor of the Levers area (Part 3), not the maze or the hub. <b>Unconfirmed:</b> the way down to it. Other Giant Spiders in the area: 4 around the Dragon Lair, and 8 + 2 in two sealed rooms further west.", stop={'spawn':'giant-spider','z':15,'box':(32840,32315,32870,32360),'label':'Giant Spider cave'}),
+   ]),
+  ]))
