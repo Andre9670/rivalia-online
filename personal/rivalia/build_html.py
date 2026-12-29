@@ -3744,5 +3744,19 @@ html = (TEMPLATE.replace('__MAPDATA__', mapdata).replace('__IMGS__', imgs)
         .replace('__ITEMSPRJSON__', items_spr)
         .replace('__QGJSON__', qg_json.replace('</', '<\\/'))
         .replace('__QGIMGJSON__', qg_img))
+# Leaflet is embedded in the INLINE (published) build: the page used to load it from unpkg.com, and when that CDN is
+# unreachable (phone network / DNS filter / outage) the page died with "L is not defined" and showed no map.
+# Source of the vendored files: unpkg + jsDelivr, same SHA-256 as Leaflet's published SRI hashes (see vendor/leaflet/README.md).
+LEAFLET_CSS_TAG = '<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>'
+LEAFLET_JS_TAG = '<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>'
+if INLINE:
+    import re as _re
+    _vd = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'vendor', 'leaflet')
+    _css = open(os.path.join(_vd, 'leaflet.css'), encoding='utf-8').read()
+    _css = _re.sub(r'background-image:\s*url\(images/[^)]*\)', 'background-image:none', _css)   # layers/marker PNGs: unused (all pins are divIcons)
+    _js = open(os.path.join(_vd, 'leaflet.js'), encoding='utf-8').read().replace('//# sourceMappingURL=leaflet.js.map', '')
+    assert '</script' not in _js.lower()
+    assert html.count(LEAFLET_CSS_TAG) == 1 and html.count(LEAFLET_JS_TAG) == 1, 'Leaflet tags not found in the template'
+    html = html.replace(LEAFLET_CSS_TAG, '<style>' + _css + '</style>').replace(LEAFLET_JS_TAG, '<script>' + _js + '</script>')
 open(OUTFILE,'w').write(html)
 print("HTML written:", OUTFILE, len(html), "bytes", "(INLINE)" if INLINE else "(external sprites)")
